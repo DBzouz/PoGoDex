@@ -7,7 +7,7 @@ import { renderCollection } from './ui/collection.js';
 import { askNewCollection, confirmDialog } from './ui/dialogs.js';
 import { toast, userMessage } from './ui/dom.js';
 // Import statique : le module écoute tout de suite la proposition d'installation d'Android.
-import { maybeShowInstallHint } from './ui/install-hint.js';
+import { maybeShowInstallHint, setupInstallLink } from './ui/install-hint.js';
 
 const root = document.getElementById('app');
 const CONFIG = await loadConfig();
@@ -261,5 +261,6 @@ if (store && !remote) {
 if (store && auth?.signedIn) await offerLocalMigration();
 if (store) await route({ focus: false });
 // Aide à l'installation sur téléphone, après un court délai pour ne pas gêner le premier affichage.
+setupInstallLink({ remote });
 setTimeout(() => maybeShowInstallHint({ remote }), 1500);
 if (store && passwordRecovery && auth.signedIn) await showAccount({ recovery: true });

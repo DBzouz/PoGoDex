@@ -53,17 +53,23 @@ const STEPS = {
   ],
 };
 
+/** Mode d'emploi pour ce navigateur ('ios', 'android' ou null). */
+const currentPlatform = (nav) => installPlatform({
+  ua: nav.userAgent, platform: nav.platform, maxTouchPoints: nav.maxTouchPoints,
+  standalone: matchMedia('(display-mode: standalone)').matches || nav.standalone === true,
+});
+
 /**
  * Affiche la carte si c'est utile.
- * @param {{ remote: boolean, storage?: Storage, nav?: Navigator }} ctx
+ * @param {{ remote: boolean, storage?: Storage, nav?: Navigator, force?: boolean }} ctx
  *   remote : l'app est en ligne, il faudra donc se reconnecter dans l'app installée.
+ *   force : demandée par le lien du bas de page, donc affichée même après « Plus tard ».
  */
-export function maybeShowInstallHint({ remote, storage = localStorage, nav = navigator }) {
-  const platform = installPlatform({
-    ua: nav.userAgent, platform: nav.platform, maxTouchPoints: nav.maxTouchPoints,
-    standalone: matchMedia('(display-mode: standalone)').matches || nav.standalone === true,
-  });
-  if (!platform || snoozed(storage) || document.querySelector('.install-hint')) return false;
+export function maybeShowInstallHint({ remote, storage = localStorage, nav = navigator, force = false }) {
+  const platform = currentPlatform(nav);
+  const existing = document.querySelector('.install-hint');
+  if (existing && force) existing.querySelector('.install-close').focus();
+  if (!platform || existing || (!force && snoozed(storage))) return false;
 
   const card = document.createElement('aside');
   card.className = 'install-hint';
@@ -105,5 +111,20 @@ export function maybeShowInstallHint({ remote, storage = localStorage, nav = nav
   });
 
   document.body.append(card);
+  // Ouverte à la demande : le focus va dans la carte (lecteur d'écran, clavier).
+  if (force) card.querySelector('.install-close').focus();
+  return true;
+}
+
+/**
+ * Lien permanent du bas de page « Installer sur l'écran d'accueil » : rouvre la carte,
+ * même après « Plus tard ». Visible seulement dans le navigateur d'un téléphone.
+ */
+export function setupInstallLink({ remote, nav = navigator }) {
+  const footer = document.getElementById('install-footer');
+  if (!footer || !currentPlatform(nav)) return false;
+  footer.hidden = false;
+  footer.querySelector('button').addEventListener('click', () => maybeShowInstallHint({ remote, nav, force: true }));
+  window.addEventListener('appinstalled', () => { footer.hidden = true; });
   return true;
 }
