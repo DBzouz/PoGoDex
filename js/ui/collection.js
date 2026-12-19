@@ -79,14 +79,23 @@ export async function renderCollection(root, ctx) {
     </section>
 
     <div class="toolbar">
-      <div class="search">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-        <label class="sr-only" for="search-input">Rechercher un Pokémon par nom ou numéro</label>
-        <input id="search-input" type="search" placeholder="Rechercher (nom ou n°)  /" autocomplete="off" enterkeyhint="search">
+      <div class="search-row">
+        <div class="search">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          <label class="sr-only" for="search-input">Rechercher un Pokémon par nom ou numéro</label>
+          <input id="search-input" type="search" placeholder="Rechercher (nom ou n°)  /" autocomplete="off" enterkeyhint="search">
+        </div>
+        <!-- Sur mobile, régions et options sont repliées derrière ce bouton (voir .filters dans le CSS). -->
+        <button type="button" class="btn filters-btn" data-action="toggle-filters"
+          aria-expanded="false" aria-controls="filters-panel">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M7 12h10M10 18h4"/></svg>
+          Filtres <span class="filter-badge" data-ref="filter-badge" hidden></span>
+        </button>
       </div>
       <div class="segmented" role="group" aria-label="Afficher">
         ${TABS.map((t) => `<button type="button" data-tab="${t.id}" aria-pressed="${t.id === 'all'}">${t.label} <span data-count="${t.id}"></span></button>`).join('')}
       </div>
+      <div class="filters" id="filters-panel">
       ${regions.length > 1 ? `
       <div class="chips" role="group" aria-label="Région">
         <button type="button" class="chip" data-region="" aria-pressed="true">Toutes</button>
@@ -109,6 +118,7 @@ export async function renderCollection(root, ctx) {
           Masquer les non sortis (${upcomingCount})
         </button>` : ''}
       </div>` : ''}
+      </div>
     </div>
 
     <p class="result-count" data-ref="result-count" role="status"></p>
@@ -169,7 +179,17 @@ export async function renderCollection(root, ctx) {
     $('[data-count="need"]').textContent = p.total - p.owned;
   }
 
+  /** Badge du bouton Filtres : combien de filtres sont actifs (utile quand le panneau est replié). */
+  function updateFilterBadge() {
+    const active = [view.region, view.form !== 'all', view.exclusiveOnly, view.hideUpcoming].filter(Boolean).length;
+    const badge = $('[data-ref="filter-badge"]');
+    badge.hidden = active === 0;
+    badge.textContent = String(active);
+    $('[data-action="toggle-filters"]').setAttribute('aria-label', active ? `Filtres, ${active} actif${active > 1 ? 's' : ''}` : 'Filtres');
+  }
+
   function renderGrid() {
+    updateFilterBadge();
     const list = visibleEntries();
     $('[data-ref="result-count"]').textContent = `${list.length} Pokémon affiché${list.length > 1 ? 's' : ''}`;
     if (list.length === 0) {
@@ -271,6 +291,21 @@ export async function renderCollection(root, ctx) {
     root.querySelectorAll('[data-region]').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
     renderGrid();
   }));
+
+  // Bouton Filtres (mobile) : ouvre ou replie le panneau ; Échap le replie et rend la main au bouton.
+  const toolbar = $('.toolbar');
+  const filtersBtn = $('[data-action="toggle-filters"]');
+  const setFiltersOpen = (open) => {
+    toolbar.classList.toggle('is-open', open);
+    filtersBtn.setAttribute('aria-expanded', String(open));
+  };
+  if (!$('#filters-panel').children.length) filtersBtn.hidden = true;
+  filtersBtn.addEventListener('click', () => setFiltersOpen(!toolbar.classList.contains('is-open')));
+  $('#filters-panel').addEventListener('keydown', (ev) => {
+    if (ev.key !== 'Escape') return;
+    setFiltersOpen(false);
+    filtersBtn.focus();
+  });
 
   let debounce;
   $('#search-input').addEventListener('input', (ev) => {

@@ -154,7 +154,26 @@ progress::-moz-progress-bar { background: var(--c); border-radius: 999px; }
   position: sticky; top: 61px; z-index: 4; display: flex; flex-wrap: wrap; gap: .6rem; align-items: center;
   padding: .6rem 0; background: var(--bg); margin-bottom: .6rem;
 }
-.search { position: relative; flex: 1 1 220px; }
+.search-row { display: flex; gap: .5rem; flex: 1 1 220px; }
+.search { position: relative; flex: 1; }
+/* Ordinateur : pas de bouton, les filtres restent visibles comme avant. */
+.filters-btn { display: none; }
+.filters { display: contents; }
+.filter-badge {
+  min-width: 1.35rem; height: 1.35rem; padding: 0 .35rem; border-radius: 999px; display: inline-grid; place-items: center;
+  background: var(--accent); color: var(--accent-text); font-size: .75rem; font-weight: 700; font-variant-numeric: tabular-nums;
+}
+.filters-btn svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
+/* Mobile : régions et options repliées derrière « Filtres », pour laisser 2/3 de l'écran aux Pokémon. */
+@media (max-width: 560px) {
+  .filters-btn { display: inline-flex; align-items: center; gap: .35rem; min-height: 42px; padding: .4rem .8rem; flex: none; }
+  .filters-btn[aria-expanded="true"] { border-color: var(--accent); }
+  .filters { display: none; }
+  .toolbar.is-open .filters {
+    display: flex; flex-direction: column; gap: .6rem; width: 100%;
+    max-height: 45dvh; overflow-y: auto; overscroll-behavior: contain;
+  }
+}
 .search svg { position: absolute; left: .8rem; top: 50%; translate: 0 -50%; width: 18px; height: 18px; fill: none; stroke: var(--text-2); stroke-width: 2; }
 .search input {
   width: 100%; min-height: 42px; padding: .5rem .9rem .5rem 2.4rem; border-radius: 999px;
