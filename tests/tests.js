@@ -123,6 +123,20 @@ test('Autres formes GO Hub : Motisma 6 cases, Deoxys 4, Arceus 18 à venir, Mét
   assert(spriteUrl(of(479)[1]) === 'https://db.pokemongohub.net/images/pokemon/479-fan.webp', spriteUrl(of(479)[1]));
 });
 
+test('Chromatique : retire les sortis sans chromatique, garde les non sortis et le reste', () => {
+  const normal = entriesFor(makeCollection({ name: 'n', type: 'normal' }));
+  const shiny = entriesFor(makeCollection({ name: 's', type: 'normal', shiny: true }));
+  const keys = new Set(shiny.map((e) => e.key));
+  const removed = normal.filter((e) => !keys.has(e.key));
+  assert(removed.length > 0 && removed.every((e) => e.shiny === false && e.released !== false),
+    `${removed.length} retirés, dont ${removed.filter((e) => e.shiny !== false || e.released === false).map((e) => e.name).join(', ')}`);
+  assert(shiny.every((e) => e.shiny !== false || e.released === false), 'un sorti sans chromatique est resté');
+  assert(normal.some((e) => e.released === false) && shiny.filter((e) => e.released === false).length === normal.filter((e) => e.released === false).length,
+    'les non sortis doivent rester affichés');
+  const mega = entriesFor(makeCollection({ name: 'm', type: 'mega', shiny: true }));
+  assert(mega.every((e) => e.shiny !== false || e.released === false), 'Méga chromatique sans chromatique');
+});
+
 test('Zarbi : 28 lettres, Spinda : 9 motifs, tous sortis et chromatiques, icônes du jeu GO Hub', () => {
   const list = entriesFor(makeCollection({ type: 'normal', variants: true }));
   const unown = list.filter((e) => e.dex === 201);

@@ -85,10 +85,12 @@ export function isEligible(entry, collection) {
   const onlyForms = [onlyRegional(collection) && 'regional', onlyVariants(collection) && 'variant'].filter(Boolean);
   if (onlyForms.length && !onlyForms.includes(entry.form)) return false;
 
-  // TODO(human): appliquer l'option Chromatique de la collection (collection.shiny)
-  // et les combinaisons impossibles dans le jeu. Retourner false pour exclure l'entrée.
-  // Champs utiles de entry : shiny, shadow, mythical, legendary, released,
-  // form ('base'|'regional'|'variant'|'mega'|'gmax'|'costume').
+  // Option Chromatique : on retire les Pokémon sortis dont la version chromatique n'existe pas
+  // encore dans le jeu (Zygarde, Marshadow…). Un Pokémon pas encore sorti reste affiché, grisé
+  // et hors pourcentage, comme dans les autres collections : il pourra arriver chromatique.
+  // Limite : GO Hub ne dit pas quels Obscurs ou Dynamax existent en chromatique, on suit donc
+  // la disponibilité chromatique générale de l'espèce (ou de la forme, Méga, Gigamax, costume).
+  if (collection.shiny && entry.shiny === false && entry.released !== false) return false;
   return true;
 }
 
