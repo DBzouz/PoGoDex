@@ -33,8 +33,8 @@
       </button>
       <input type="file" id="import-file" accept="application/json,.json" hidden>
       <button type="button" class="icon-btn" id="account-btn" hidden>
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4h4v16h-4M10 8l-4 4 4 4M6 12h10"/></svg>
-        <span class="btn-label">Déconnexion</span>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>
+        <span class="btn-label">Compte</span>
       </button>
       <button type="button" class="icon-btn" id="theme-btn" aria-label="Basculer le thème clair ou sombre">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 13.5A9 9 0 1 1 10.5 3a7 7 0 0 0 10.5 10.5z"/></svg>
@@ -48,6 +48,7 @@
 
   <dialog id="create-dialog" aria-labelledby="create-title"></dialog>
   <dialog id="confirm-dialog" aria-labelledby="confirm-title"></dialog>
+  <dialog id="account-dialog" aria-labelledby="account-title"></dialog>
 
   <div class="toasts" id="toasts" aria-live="polite"></div>
 

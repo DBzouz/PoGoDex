@@ -1,4 +1,6 @@
-// Connexion Supabase sans SDK : lien magique (e-mail, sans mot de passe) ou compte Google.
+// Connexion Supabase sans SDK : lien magique (e-mail), mot de passe, ou compte Google.
+// Le mot de passe sert surtout sur iPhone : une app d'écran d'accueil ne reçoit pas la
+// connexion d'un lien e-mail (ouvert dans Safari), mais on peut y taper un mot de passe.
 // Flux « implicite » : le lien reçu par e-mail, comme le retour de Google, ramène sur l'app
 // avec la session dans l'adresse (#access_token=…). On la range dans localStorage, puis on
 // efface l'adresse.
@@ -7,6 +9,8 @@ import { StorageError } from './storage/adapter.js';
 
 export const SESSION_KEY = 'pogodex:session';
 const MARGIN_S = 60; // renouvelle le jeton une minute avant son expiration
+/** Longueur minimale imposée par l'app (Supabase accepte 6 par défaut, on demande plus). */
+export const MIN_PASSWORD = 8;
 
 /**
  * Lit le retour de connexion (lien magique ou Google) dans l'adresse.
@@ -30,7 +34,8 @@ export function parseAuthHash(hash) {
   if (!access || !refresh) return null;
   const expiresAt = Number(params.get('expires_at'))
     || Math.floor(Date.now() / 1000) + (Number(params.get('expires_in')) || 3600);
-  return { session: { access_token: access, refresh_token: refresh, expires_at: expiresAt } };
+  // type « recovery » : lien « mot de passe oublié » ; l'app propose alors d'en choisir un nouveau.
+  return { session: { access_token: access, refresh_token: refresh, expires_at: expiresAt }, type: params.get('type') };
 }
 
 /** Contenu (non vérifié) d'un jeton JWT : sert seulement à afficher l'e-mail. */
@@ -57,12 +62,12 @@ export function createAuth({ url, key, fetch: doFetch = fetch.bind(globalThis), 
   }));
   const clear = () => storage.removeItem(SESSION_KEY);
 
-  async function call(path, body) {
+  async function call(path, body, { method = 'POST', token } = {}) {
     let res;
     try {
       res = await doFetch(`${url}/auth/v1/${path}`, {
-        method: 'POST',
-        headers: { apikey: key, 'Content-Type': 'application/json' },
+        method,
+        headers: { apikey: key, 'Content-Type': 'application/json', ...(token && { Authorization: `Bearer ${token}` }) },
         body: JSON.stringify(body),
       });
     } catch (err) {
@@ -79,13 +84,30 @@ export function createAuth({ url, key, fetch: doFetch = fetch.bind(globalThis), 
       if (res.status >= 400 && res.status < 500) clear();
       return null;
     }
-    const next = {
-      access_token: data.access_token,
-      refresh_token: data.refresh_token,
-      expires_at: data.expires_at ?? Math.floor(Date.now() / 1000) + (data.expires_in ?? 3600),
-    };
+    const next = sessionFrom(data);
     save(next);
     return next;
+  }
+
+  const sessionFrom = (data) => ({
+    access_token: data.access_token,
+    refresh_token: data.refresh_token,
+    expires_at: data.expires_at ?? Math.floor(Date.now() / 1000) + (data.expires_in ?? 3600),
+  });
+
+  /** Message lisible pour une erreur de Supabase Auth (codes documentés). */
+  function authError(res, data, fallback) {
+    const code = data.error_code ?? data.code;
+    if (res.status === 429) return new StorageError('Trop d’essais en peu de temps. Attends une minute, puis réessaie.');
+    if (code === 'invalid_credentials') {
+      return new StorageError("E-mail ou mot de passe incorrect. Pas encore de mot de passe ? Connecte-toi par lien, puis crée-le dans « Compte ».");
+    }
+    if (code === 'email_not_confirmed') return new StorageError('Adresse e-mail pas encore confirmée : utilise d’abord le lien reçu par e-mail.');
+    if (code === 'weak_password') return new StorageError('Mot de passe trop faible : choisis-en un plus long, avec des lettres et des chiffres.');
+    if (code === 'same_password') return new StorageError('C’est déjà ton mot de passe actuel.');
+    if (code === 'reauthentication_needed') return new StorageError('Pour des raisons de sécurité, reconnecte-toi par lien e-mail, puis réessaie.');
+    console.error('Supabase auth', res.status, data);
+    return new StorageError(`${fallback} (${res.status}). Réessaie.`);
   }
 
   return {
@@ -136,6 +158,30 @@ export function createAuth({ url, key, fetch: doFetch = fetch.bind(globalThis), 
     /** Adresse qui lance la connexion avec un fournisseur (Google) et revient sur l'app. */
     oauthUrl(provider, redirectTo) {
       return `${url}/auth/v1/authorize?provider=${encodeURIComponent(provider)}&redirect_to=${encodeURIComponent(redirectTo)}`;
+    },
+
+    /** Connexion par e-mail et mot de passe : la session reste dans ce navigateur (ou cette app). */
+    async signInWithPassword(email, password) {
+      const { res, data } = await call('token?grant_type=password', { email, password });
+      if (!res.ok || !data.access_token) throw authError(res, data, 'Connexion impossible');
+      save(sessionFrom(data));
+    },
+
+    /** Crée ou change le mot de passe du compte connecté. */
+    async updatePassword(password) {
+      if (password.length < MIN_PASSWORD) {
+        throw new StorageError(`Le mot de passe doit faire au moins ${MIN_PASSWORD} caractères.`);
+      }
+      const token = await this.getAccessToken();
+      if (!token) throw new StorageError('Ta session a expiré. Reconnecte-toi.');
+      const { res, data } = await call('user', { password }, { method: 'PUT', token });
+      if (!res.ok) throw authError(res, data, 'Mot de passe non enregistré');
+    },
+
+    /** Envoie l'e-mail « mot de passe oublié ». Ne dit pas si le compte existe (anti-repérage). */
+    async sendPasswordReset(email, redirectTo) {
+      const { res, data } = await call(`recover?redirect_to=${encodeURIComponent(redirectTo)}`, { email });
+      if (!res.ok) throw authError(res, data, 'Envoi impossible');
     },
 
     async signOut() {

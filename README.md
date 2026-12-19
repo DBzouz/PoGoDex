@@ -169,6 +169,14 @@ Avant de basculer : exporter une sauvegarde JSON depuis l'app (bouton Exporter).
 4. Recharger l'app : écran de connexion, lien magique par e-mail. À la première connexion,
    si le compte est vide, l'app propose d'y copier les collections du navigateur.
 
+Connexion par mot de passe (utile sur iPhone) :
+- Une app ajoutée à l'écran d'accueil de l'iPhone a son propre stockage, séparé de Safari ;
+  un lien e-mail s'ouvre toujours dans Safari, donc il ne peut pas la connecter.
+- Se connecter une fois par lien (sur ordinateur par exemple), ouvrir « Compte » et définir un
+  mot de passe (8 caractères minimum). Ensuite : e-mail + mot de passe sur n'importe quel appareil.
+- « Mot de passe oublié ? » envoie un e-mail ; son lien reconnecte et ouvre « Compte » pour en
+  choisir un nouveau (`type=recovery` dans l'adresse de retour).
+
 Connexion avec Google (facultative) :
 1. console.cloud.google.com > Google Auth Platform : écran de consentement (Branding), puis
    Data Access : ajouter le scope `openid`.
@@ -181,7 +189,7 @@ Connexion avec Google (facultative) :
    le montre que si Google est activé.
 
 Fonctionnement :
-- `js/auth.js` : connexion par lien magique ou Google (flux implicite, sans SDK), session dans
+- `js/auth.js` : connexion par lien magique, mot de passe ou Google (flux implicite, sans SDK), session dans
   `localStorage` (`pogodex:session`), jeton renouvelé automatiquement avant expiration.
 - `js/storage/supabase.js` : même contrat que le stockage local, via l'API REST. Lecture par
   pages de 1000 lignes (plafond de Supabase). L'import passe par la fonction SQL

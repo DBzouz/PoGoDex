@@ -324,3 +324,6 @@ input[type="checkbox"]:disabled + * , label:has(input:disabled) { opacity: .5; c
 .login-google { display: grid; gap: 1rem; }
 .login-or { display: flex; align-items: center; gap: .8rem; font-size: .85rem; }
 .login-or::before, .login-or::after { content: ''; flex: 1; border-top: 1px solid var(--border); }
+.login-forgot { justify-self: center; font-weight: 500; font-size: .9rem; }
+#account-dialog fieldset { display: grid; gap: .8rem; border: 0; padding: 0; margin: 0; }
+#account-dialog legend { font-weight: 700; margin-bottom: .2rem; }

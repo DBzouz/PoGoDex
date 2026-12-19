@@ -14,6 +14,8 @@ const remote = CONFIG.storage === 'supabase';
 let auth = null;
 /** Message à afficher sur l'écran de connexion (lien expiré…). */
 let authError = null;
+/** Retour d'un lien « mot de passe oublié » : ouvrir la fenêtre Compte pour en choisir un. */
+let passwordRecovery = false;
 
 async function createStore() {
   if (!remote) return createLocalAdapter();
@@ -32,8 +34,12 @@ async function createStore() {
   const back = parseAuthHash(location.hash) ?? parseAuthHash(location.search);
   if (back) {
     history.replaceState(null, '', `${location.pathname}${location.search}#/`);
-    if ('session' in back) auth.setSession(back.session);
-    else authError = back.error;
+    if ('session' in back) {
+      auth.setSession(back.session);
+      passwordRecovery = back.type === 'recovery';
+    } else {
+      authError = back.error;
+    }
   }
   return createSupabaseAdapter({ url, key, getAccessToken: () => auth.getAccessToken() });
 }
@@ -46,7 +52,7 @@ const accountBtn = document.getElementById('account-btn');
 function updateAccountUi() {
   const signedIn = Boolean(auth?.signedIn);
   accountBtn.hidden = !signedIn;
-  if (signedIn) accountBtn.title = `Connecté : ${auth.email ?? 'compte Supabase'}. Se déconnecter`;
+  if (signedIn) accountBtn.title = `Compte : ${auth.email ?? 'compte Supabase'}`;
   // Sans connexion, il n'y a rien à exporter ni où importer.
   for (const id of ['export-btn', 'import-btn']) document.getElementById(id).hidden = Boolean(auth) && !signedIn;
 }
@@ -54,8 +60,21 @@ function updateAccountUi() {
 async function showLogin(error) {
   const { renderLogin } = await import('./ui/login.js');
   updateAccountUi();
-  renderLogin(root, { auth, error });
+  renderLogin(root, { auth, error, onSignedIn: afterSignIn });
   document.title = 'Connexion · PoGo Dex';
+}
+
+/** Connexion par mot de passe réussie (pas de rechargement de page, contrairement au lien). */
+async function afterSignIn() {
+  updateAccountUi();
+  await offerLocalMigration();
+  location.hash = '#/';
+  await route();
+}
+
+async function showAccount({ recovery = false } = {}) {
+  const [{ openAccount }, { MIN_PASSWORD }] = await Promise.all([import('./ui/account.js'), import('./auth.js')]);
+  openAccount({ auth, minLength: MIN_PASSWORD, onSignOut: signOut, recovery });
 }
 
 async function signOut() {
@@ -207,7 +226,7 @@ function toggleTheme() {
 
 // ---------- Branchements ----------
 document.getElementById('theme-btn').addEventListener('click', toggleTheme);
-accountBtn.addEventListener('click', signOut);
+accountBtn.addEventListener('click', () => showAccount());
 document.getElementById('export-btn').addEventListener('click', exportBackup);
 const fileInput = document.getElementById('import-file');
 document.getElementById('import-btn').addEventListener('click', () => fileInput.click());
@@ -239,3 +258,4 @@ if (store && !remote) {
 }
 if (store && auth?.signedIn) await offerLocalMigration();
 if (store) await route({ focus: false });
+if (store && passwordRecovery && auth.signedIn) await showAccount({ recovery: true });

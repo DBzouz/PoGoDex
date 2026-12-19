@@ -488,6 +488,42 @@ test('Connexion Google : adresse de départ, erreur au retour, fournisseurs acti
   assert(JSON.stringify(await down.providers()) === '{}', 'hors ligne : pas de bouton Google, pas de plantage');
 });
 
+test('Mot de passe : connexion, erreurs claires, lien « oublié » reconnu', async () => {
+  const storage = memoryStorage();
+  const ok = fakeFetch(async () => [200, { access_token: 'a', refresh_token: 'r', expires_in: 3600 }]);
+  const auth = createAuth({ url: 'https://x', key: 'k', fetch: ok, storage });
+  await auth.signInWithPassword('moi@exemple.fr', 'secret123');
+  assert(auth.signedIn && ok.calls[0].url === 'https://x/auth/v1/token?grant_type=password'
+    && ok.calls[0].body.password === 'secret123', JSON.stringify(ok.calls[0]));
+  const bad = createAuth({ url: 'https://x', key: 'k', storage: memoryStorage(),
+    fetch: fakeFetch(async () => [400, { code: 400, error_code: 'invalid_credentials', msg: 'Invalid login credentials' }]) });
+  let err;
+  try { await bad.signInWithPassword('moi@exemple.fr', 'faux'); } catch (e) { err = e; }
+  assert(err?.name === 'StorageError' && /incorrect/.test(err.message) && !bad.signedIn, String(err));
+  const back = parseAuthHash('#access_token=a&refresh_token=r&expires_in=3600&type=recovery');
+  assert(back.type === 'recovery' && back.session.access_token === 'a', JSON.stringify(back));
+});
+
+test('Mot de passe : définition (PUT /user avec le jeton), trop court refusé sans appel', async () => {
+  const storage = memoryStorage();
+  const f = fakeFetch(async () => [200, { id: 'u' }]);
+  const auth = createAuth({ url: 'https://x', key: 'k', fetch: f, storage });
+  auth.setSession({ access_token: 'jeton', refresh_token: 'r', expires_at: Math.floor(Date.now() / 1000) + 3600 });
+  let err;
+  try { await auth.updatePassword('court'); } catch (e) { err = e; }
+  assert(/au moins 8/.test(err?.message) && f.calls.length === 0, `${err} / ${f.calls.length} appels`);
+  await auth.updatePassword('assez-long-1');
+  const c = f.calls[0];
+  assert(c.method === 'PUT' && c.url === 'https://x/auth/v1/user' && c.headers.Authorization === 'Bearer jeton'
+    && c.body.password === 'assez-long-1', JSON.stringify(c));
+  const weak = createAuth({ url: 'https://x', key: 'k', storage, fetch: fakeFetch(async () => [422, { error_code: 'weak_password' }]) });
+  try { await weak.updatePassword('motdepasse'); err = null; } catch (e) { err = e; }
+  assert(/trop faible/.test(err?.message), String(err));
+  const reset = fakeFetch(async () => [200, {}]);
+  await createAuth({ url: 'https://x', key: 'k', fetch: reset, storage: memoryStorage() }).sendPasswordReset('moi@exemple.fr', 'https://site/');
+  assert(reset.calls[0].url === 'https://x/auth/v1/recover?redirect_to=https%3A%2F%2Fsite%2F', reset.calls[0].url);
+});
+
 test('Supabase : plus de 1000 cases cochées sont toutes lues (pages successives)', async () => {
   const keys = Array.from({ length: PAGE + 5 }, (_, i) => ({ entry_key: `k${i}` }));
   const { f, store } = fakeStore('https://x', async (url) => {
