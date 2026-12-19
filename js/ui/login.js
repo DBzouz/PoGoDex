@@ -52,7 +52,7 @@ export function renderLogin(root, { auth, error }) {
     show('Envoi du lien…');
     try {
       await auth.sendMagicLink(email, location.origin + location.pathname);
-      show(`Lien envoyé à ${email}. Ouvre l'e-mail et touche le lien : tu seras connecté dans le navigateur qui l'ouvre.`);
+      show(`Lien envoyé à ${email}. Ouvre cet e-mail SUR CET APPAREIL et touche le lien : la connexion se fait dans le navigateur qui l'ouvre. Le lien ne sert qu'une fois.`);
     } catch (err) {
       show(userMessage(err), true);
     } finally {

@@ -21,7 +21,7 @@ export function parseAuthHash(hash) {
     const code = params.get('error_code');
     return {
       error: code === 'otp_expired'
-        ? 'Ce lien a expiré ou a déjà servi. Demande un nouveau lien.'
+        ? 'Ce lien a expiré ou a déjà servi (un lien ne marche qu’une fois, sur un seul appareil). Demande un nouveau lien.'
         : `Connexion impossible : ${params.get('error_description') ?? params.get('error')}.`,
     };
   }
@@ -105,7 +105,7 @@ export function createAuth({ url, key, fetch: doFetch = fetch.bind(globalThis), 
       const { res, data } = await call(`otp?redirect_to=${encodeURIComponent(redirectTo)}`, { email, create_user: true });
       if (res.ok) return;
       if (res.status === 429) {
-        throw new StorageError("Trop de demandes de lien. Supabase gratuit en envoie peu par heure : réessaie plus tard.");
+        throw new StorageError("Un lien vient d'être envoyé. Attends une minute avant d'en redemander un, et regarde d'abord dans ta boîte mail.");
       }
       console.error('Supabase otp', res.status, data);
       throw new StorageError(res.status === 400 || res.status === 422
