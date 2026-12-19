@@ -41,7 +41,7 @@ jobs:
             *) echo "::error::SUPABASE_PUBLISHABLE_KEY doit commencer par sb_publishable_ (jamais la clé secrète)."; exit 1 ;;
           esac
           mkdir -p _site
-          cp -R index.html css js _site/
+          cp -R index.html manifest.webmanifest css js icons _site/
           rm -f _site/js/config.local.js
           cat > _site/js/config.local.js <<EOF
           export const LOCAL_CONFIG = {
