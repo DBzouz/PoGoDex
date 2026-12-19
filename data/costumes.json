@@ -1,0 +1,1683 @@
+{
+ "source": "https://godex.site/collection/132981 (collection « Costume », lue le 19/12/2026)",
+ "_aide": "Une ligne par costume : [numéro, nom godex, image]. Image : godex.site/images/pokemons/{regular|shiny}/<image>.webp. La clé de stockage est tirée de l'image : ne pas renommer une image existante.",
+ "costumes": [
+  [
+   1,
+   "Halloween Bulbizarre",
+   "0001_halloween"
+  ],
+  [
+   1,
+   "Fête Bulbizarre",
+   "0001_party"
+  ],
+  [
+   1,
+   "Visière Pikachu Bulbizarre",
+   "0001_pikavisor"
+  ],
+  [
+   2,
+   "Fête Herbizarre",
+   "0002_party"
+  ],
+  [
+   2,
+   "Visière Pikachu Herbizarre",
+   "0002_pikavisor"
+  ],
+  [
+   3,
+   "Clone Florizarre",
+   "0003_clone-male"
+  ],
+  [
+   3,
+   "Fête Florizarre",
+   "0003_party-male"
+  ],
+  [
+   3,
+   "Visière Pikachu Florizarre",
+   "0003_pikavisor-male"
+  ],
+  [
+   4,
+   "Friede Salamèche",
+   "0004_friede"
+  ],
+  [
+   4,
+   "Halloween Salamèche",
+   "0004_halloween"
+  ],
+  [
+   4,
+   "Fête Salamèche",
+   "0004_party"
+  ],
+  [
+   4,
+   "Visière Pikachu Salamèche",
+   "0004_pikavisor"
+  ],
+  [
+   5,
+   "Friede Reptincel",
+   "0005_friede"
+  ],
+  [
+   5,
+   "Fête Reptincel",
+   "0005_party"
+  ],
+  [
+   5,
+   "Visière Pikachu Reptincel",
+   "0005_pikavisor"
+  ],
+  [
+   6,
+   "Clone Dracaufeu",
+   "0006_clone"
+  ],
+  [
+   6,
+   "Friede Dracaufeu",
+   "0006_friede"
+  ],
+  [
+   6,
+   "Fête Dracaufeu",
+   "0006_party"
+  ],
+  [
+   6,
+   "Visière Pikachu Dracaufeu",
+   "0006_pikavisor"
+  ],
+  [
+   7,
+   "Halloween Carapuce",
+   "0007_halloween"
+  ],
+  [
+   7,
+   "Fête Carapuce",
+   "0007_party"
+  ],
+  [
+   7,
+   "Visière Pikachu Carapuce",
+   "0007_pikavisor"
+  ],
+  [
+   7,
+   "Lunettes de soleil Carapuce",
+   "0007_sunglasses"
+  ],
+  [
+   8,
+   "Fête Carabaffe",
+   "0008_party"
+  ],
+  [
+   8,
+   "Visière Pikachu Carabaffe",
+   "0008_pikavisor"
+  ],
+  [
+   8,
+   "Lunettes de soleil Carabaffe",
+   "0008_sunglasses"
+  ],
+  [
+   9,
+   "Clone Tortank",
+   "0009_clone"
+  ],
+  [
+   9,
+   "Fête Tortank",
+   "0009_party"
+  ],
+  [
+   9,
+   "Visière Pikachu Tortank",
+   "0009_pikavisor"
+  ],
+  [
+   9,
+   "Lunettes de soleil Tortank",
+   "0009_sunglasses"
+  ],
+  [
+   10,
+   "Casquette Chenipan",
+   "0010_cap"
+  ],
+  [
+   12,
+   "Mode Papilusion",
+   "0012_fashion-male"
+  ],
+  [
+   20,
+   "Fête Rattatac",
+   "0020_party-male"
+  ],
+  [
+   25,
+   "Akari Pikachu",
+   "0025_akari-male"
+  ],
+  [
+   25,
+   "Améthyste Pikachu",
+   "0025_amethyst-male"
+  ],
+  [
+   25,
+   "Aigue-marine Pikachu",
+   "0025_aquamarine-male"
+  ],
+  [
+   25,
+   "Sacha Pikachu",
+   "0025_ash-male"
+  ],
+  [
+   25,
+   "Astronaute Pikachu",
+   "0025_astronaut-male"
+  ],
+  [
+   25,
+   "Baseball Pikachu",
+   "0025_baseball-male"
+  ],
+  [
+   25,
+   "Batik Pikachu",
+   "0025_batik-male"
+  ],
+  [
+   25,
+   "Bonnet Pikachu",
+   "0025_beanie-male"
+  ],
+  [
+   25,
+   "Agrumes bleus Pikachu",
+   "0025_bluecitrus-male"
+  ],
+  [
+   25,
+   "Brice Pikachu",
+   "0025_brendan-male"
+  ],
+  [
+   25,
+   "Gâteau Pikachu",
+   "0025_cake-male"
+  ],
+  [
+   25,
+   "Calem Pikachu",
+   "0025_calem-male"
+  ],
+  [
+   25,
+   "Dracaufeu Pikachu",
+   "0025_charizard-male"
+  ],
+  [
+   25,
+   "Fleurs de cerisier Pikachu",
+   "0025_cherry-male"
+  ],
+  [
+   25,
+   "Clone Pikachu",
+   "0025_clone-male"
+  ],
+  [
+   25,
+   "Couronne Pikachu",
+   "0025_crown-male"
+  ],
+  [
+   25,
+   "Aurore Pikachu",
+   "0025_dawn-male"
+  ],
+  [
+   25,
+   "Détective Pikachu",
+   "0025_detective-male"
+  ],
+  [
+   25,
+   "Détective Pikachu (2019)",
+   "0025_detective2019-male"
+  ],
+  [
+   25,
+   "Docteur Pikachu",
+   "0025_doctor-female"
+  ],
+  [
+   25,
+   "Ethan Pikachu",
+   "0025_ethan-male"
+  ],
+  [
+   25,
+   "Explorateur Pikachu",
+   "0025_explorer-male"
+  ],
+  [
+   25,
+   "Volant Pikachu",
+   "0025_flying-male"
+  ],
+  [
+   25,
+   "Volant 5e anniversaire Pikachu",
+   "0025_flying5th-male"
+  ],
+  [
+   25,
+   "Volant noir Pikachu",
+   "0025_flyingblack-male"
+  ],
+  [
+   25,
+   "Volant vert Pikachu",
+   "0025_flyinggreen-male"
+  ],
+  [
+   25,
+   "Volant orange Pikachu",
+   "0025_flyingorange-male"
+  ],
+  [
+   25,
+   "Volant violet Pikachu",
+   "0025_flyingpurple-male"
+  ],
+  [
+   25,
+   "Archéologue Pikachu",
+   "0025_fossil-male"
+  ],
+  [
+   25,
+   "Fragment Pikachu",
+   "0025_fragment-male"
+  ],
+  [
+   25,
+   "Lunettes bleues Pikachu",
+   "0025_gogglesblue-male"
+  ],
+  [
+   25,
+   "Lunettes rouges Pikachu",
+   "0025_gogglesred-male"
+  ],
+  [
+   25,
+   "Lunettes jaunes Pikachu",
+   "0025_gogglesyellow-male"
+  ],
+  [
+   25,
+   "Gracidée Pikachu",
+   "0025_gracidea-male"
+  ],
+  [
+   25,
+   "Baie verte Pikachu",
+   "0025_greenberry-male"
+  ],
+  [
+   25,
+   "Halloween Pikachu",
+   "0025_halloween-male"
+  ],
+  [
+   25,
+   "Hilbert Pikachu",
+   "0025_hilbert-male"
+  ],
+  [
+   25,
+   "Hilda Pikachu",
+   "0025_hilda-male"
+  ],
+  [
+   25,
+   "Fêtes Pikachu",
+   "0025_holiday-male"
+  ],
+  [
+   25,
+   "Horizons Pikachu",
+   "0025_horizons-male"
+  ],
+  [
+   25,
+   "Indonésie Pikachu",
+   "0025_indo-male"
+  ],
+  [
+   25,
+   "Intuition Pikachu",
+   "0025_instinct-male"
+  ],
+  [
+   25,
+   "Kariyushi Pikachu",
+   "0025_kariyushi-male"
+  ],
+  [
+   25,
+   "Kurta Pikachu",
+   "0025_kurta-male"
+  ],
+  [
+   25,
+   "Leaf Pikachu",
+   "0025_leaf-male"
+  ],
+  [
+   25,
+   "Catcheur Pikachu",
+   "0025_libre-female"
+  ],
+  [
+   25,
+   "Lucario Pikachu",
+   "0025_lucario-male"
+  ],
+  [
+   25,
+   "Louka Pikachu",
+   "0025_lucas-male"
+  ],
+  [
+   25,
+   "Lyra Pikachu",
+   "0025_lyra-male"
+  ],
+  [
+   25,
+   "Malachite Pikachu",
+   "0025_malachite-male"
+  ],
+  [
+   25,
+   "Marathon Pikachu",
+   "0025_marathon-male"
+  ],
+  [
+   25,
+   "Flora Pikachu",
+   "0025_may-male"
+  ],
+  [
+   25,
+   "Meloetta Pikachu",
+   "0025_meloetta-male"
+  ],
+  [
+   25,
+   "Mimiqui Pikachu",
+   "0025_mimikyu-male"
+  ],
+  [
+   25,
+   "Farceur Pikachu",
+   "0025_mischief-male"
+  ],
+  [
+   25,
+   "Monocle bleu Pikachu",
+   "0025_monocleblue-male"
+  ],
+  [
+   25,
+   "Monocle rouge Pikachu",
+   "0025_monoclered-male"
+  ],
+  [
+   25,
+   "Monocle jaune Pikachu",
+   "0025_monocleyellow-male"
+  ],
+  [
+   25,
+   "Lune Pikachu",
+   "0025_moon-male"
+  ],
+  [
+   25,
+   "Sagesse Pikachu",
+   "0025_mystic-male"
+  ],
+  [
+   25,
+   "Nate Pikachu",
+   "0025_nate-male"
+  ],
+  [
+   25,
+   "Okinawa Pikachu",
+   "0025_okinawa-male"
+  ],
+  [
+   25,
+   "Hanbok orange Pikachu",
+   "0025_orangehanbok-female"
+  ],
+  [
+   25,
+   "Fête Pikachu",
+   "0025_party-male"
+  ],
+  [
+   25,
+   "Haut de fête Pikachu",
+   "0025_partytop-male"
+  ],
+  [
+   25,
+   "Star Pikachu",
+   "0025_popstar-female"
+  ],
+  [
+   25,
+   "Fleur violette Pikachu",
+   "0025_purpleflower-male"
+  ],
+  [
+   25,
+   "PXMalaysia Pikachu",
+   "0025_pxmalaysia-male"
+  ],
+  [
+   25,
+   "PXP Pikachu",
+   "0025_pxp-female"
+  ],
+  [
+   25,
+   "PX-Philippines Pikachu",
+   "0025_pxphilippines-male"
+  ],
+  [
+   25,
+   "PX-Singapore Pikachu",
+   "0025_pxsingapore-male"
+  ],
+  [
+   25,
+   "PX-Taiwan Pikachu",
+   "0025_pxtaiwan-male"
+  ],
+  [
+   25,
+   "Pyrite Pikachu",
+   "0025_pyrite-male"
+  ],
+  [
+   25,
+   "Quartz Pikachu",
+   "0025_quartz-male"
+  ],
+  [
+   25,
+   "Rayquaza Pikachu",
+   "0025_rayquaza-male"
+  ],
+  [
+   25,
+   "Red Pikachu",
+   "0025_red-male"
+  ],
+  [
+   25,
+   "Fête rouge Pikachu",
+   "0025_redparty-male"
+  ],
+  [
+   25,
+   "Rei Pikachu",
+   "0025_rei-male"
+  ],
+  [
+   25,
+   "Rockeur Pikachu",
+   "0025_rockstar-female"
+  ],
+  [
+   25,
+   "Rosa Pikachu",
+   "0025_rosa-male"
+  ],
+  [
+   25,
+   "Safari Pikachu",
+   "0025_safari-male"
+  ],
+  [
+   25,
+   "Père Noël Pikachu",
+   "0025_santa-male"
+  ],
+  [
+   25,
+   "Sari Pikachu",
+   "0025_saree-female"
+  ],
+  [
+   25,
+   "Écharpe Pikachu",
+   "0025_scarf-male"
+  ],
+  [
+   25,
+   "Serena Pikachu",
+   "0025_serena-male"
+  ],
+  [
+   25,
+   "Printemps Pikachu",
+   "0025_spring-male"
+  ],
+  [
+   25,
+   "Chapeau de paille Pikachu",
+   "0025_straw-male"
+  ],
+  [
+   25,
+   "Été Pikachu",
+   "0025_summer-male"
+  ],
+  [
+   25,
+   "Soleil Pikachu",
+   "0025_sun-male"
+  ],
+  [
+   25,
+   "TCG Pikachu",
+   "0025_tcg-male"
+  ],
+  [
+   25,
+   "Haut-de-forme Pikachu",
+   "0025_tophat-male"
+  ],
+  [
+   25,
+   "Farce Pikachu",
+   "0025_trick-male"
+  ],
+  [
+   25,
+   "Noctali Pikachu",
+   "0025_umbreon-male"
+  ],
+  [
+   25,
+   "Bravoure Pikachu",
+   "0025_valor-male"
+  ],
+  [
+   25,
+   "WCS22 Pikachu",
+   "0025_wcs22-male"
+  ],
+  [
+   25,
+   "WCS23 Pikachu",
+   "0025_wcs23-male"
+  ],
+  [
+   25,
+   "WCS24 Pikachu",
+   "0025_wcs24-male"
+  ],
+  [
+   25,
+   "WCS25 Pikachu",
+   "0025_wcs25-male"
+  ],
+  [
+   25,
+   "WCS26 Pikachu",
+   "0025_wcs26-male"
+  ],
+  [
+   25,
+   "Saule Pikachu",
+   "0025_willow-male"
+  ],
+  [
+   25,
+   "Sorcière Pikachu",
+   "0025_witch-male"
+  ],
+  [
+   25,
+   "Coupe du monde Pikachu",
+   "0025_worldcup-male"
+  ],
+  [
+   25,
+   "Noël Pikachu",
+   "0025_xmas-male"
+  ],
+  [
+   26,
+   "Sacha Raichu",
+   "0026_ash-male"
+  ],
+  [
+   26,
+   "Bonnet Raichu",
+   "0026_beanie-male"
+  ],
+  [
+   26,
+   "Fleurs de cerisier Raichu",
+   "0026_cherry-male"
+  ],
+  [
+   26,
+   "Couronne Raichu",
+   "0026_crown-male"
+  ],
+  [
+   26,
+   "Détective Raichu",
+   "0026_detective-male"
+  ],
+  [
+   26,
+   "Détective Raichu (2019)",
+   "0026_detective2019-male"
+  ],
+  [
+   26,
+   "Fragment Raichu",
+   "0026_fragment-male"
+  ],
+  [
+   26,
+   "Fête Raichu",
+   "0026_party-male"
+  ],
+  [
+   26,
+   "Père Noël Raichu",
+   "0026_santa-male"
+  ],
+  [
+   26,
+   "Été Raichu",
+   "0026_summer-male"
+  ],
+  [
+   26,
+   "Haut-de-forme Raichu",
+   "0026_tophat-male"
+  ],
+  [
+   26,
+   "Sorcière Raichu",
+   "0026_witch-male"
+  ],
+  [
+   26,
+   "Coupe du monde Raichu",
+   "0026_worldcup-male"
+  ],
+  [
+   26,
+   "Noël Raichu",
+   "0026_xmas-male"
+  ],
+  [
+   31,
+   "Royal Nidoqueen",
+   "0031_royal-female"
+  ],
+  [
+   33,
+   "Fête Nidorino",
+   "0033_party-male"
+  ],
+  [
+   34,
+   "Royal Nidoking",
+   "0034_royal-male"
+  ],
+  [
+   37,
+   "Hanté Goupix",
+   "0037_spooky"
+  ],
+  [
+   38,
+   "Hanté Feunard",
+   "0038_spooky"
+  ],
+  [
+   39,
+   "Fêtes Rondoudou",
+   "0039_holiday"
+  ],
+  [
+   40,
+   "Fêtes Grodoudou",
+   "0040_holiday"
+  ],
+  [
+   41,
+   "Haut-de-forme Nosferapti",
+   "0041_tophat-male"
+  ],
+  [
+   42,
+   "Haut-de-forme Nosferalto",
+   "0042_tophat-male"
+  ],
+  [
+   50,
+   "Mode Taupiqueur",
+   "0050_fashion"
+  ],
+  [
+   51,
+   "Mode Triopikeur",
+   "0051_fashion"
+  ],
+  [
+   54,
+   "Fêtes Psykokwak",
+   "0054_holiday"
+  ],
+  [
+   54,
+   "Bouée Psykokwak",
+   "0054_swimring"
+  ],
+  [
+   55,
+   "Fêtes Akwakwak",
+   "0055_holiday"
+  ],
+  [
+   68,
+   "Wildare Mackogneur",
+   "0068_wildare"
+  ],
+  [
+   77,
+   "Candela Ponyta",
+   "0077_candela"
+  ],
+  [
+   78,
+   "Candela Galopa",
+   "0078_candela"
+  ],
+  [
+   79,
+   "2020 Ramoloss",
+   "0079_2020"
+  ],
+  [
+   79,
+   "Détective Ramoloss",
+   "0079_detective"
+  ],
+  [
+   80,
+   "2021 Flagadoss",
+   "0080_2021"
+  ],
+  [
+   88,
+   "Fête Tadmorv",
+   "0088_party"
+  ],
+  [
+   89,
+   "Fête Grotadmorv",
+   "0089_party"
+  ],
+  [
+   94,
+   "Halloween Ectoplasma",
+   "0094_halloween"
+  ],
+  [
+   94,
+   "Fête Ectoplasma",
+   "0094_party"
+  ],
+  [
+   94,
+   "Hanté Ectoplasma",
+   "0094_spooky"
+  ],
+  [
+   94,
+   "Farce Ectoplasma",
+   "0094_trick"
+  ],
+  [
+   104,
+   "Cempasúchil Osselait",
+   "0104_cempasuchil"
+  ],
+  [
+   105,
+   "Cempasúchil Ossatueur",
+   "0105_cempasuchil"
+  ],
+  [
+   113,
+   "Couronne Leveinard",
+   "0113_crown-female"
+  ],
+  [
+   125,
+   "Spark Élektek",
+   "0125_spark"
+  ],
+  [
+   131,
+   "Blanche Lokhlass",
+   "0131_blanche"
+  ],
+  [
+   131,
+   "Drip Lokhlass",
+   "0131_drip"
+  ],
+  [
+   132,
+   "Casquette Pokopia Métamorph",
+   "0132_pokopiacap"
+  ],
+  [
+   132,
+   "Chapeau Pokopia Métamorph",
+   "0132_pokopiahat"
+  ],
+  [
+   133,
+   "Fleurs de cerisier Évoli",
+   "0133_cherry-male"
+  ],
+  [
+   133,
+   "Couronne Évoli",
+   "0133_crown-male"
+  ],
+  [
+   133,
+   "Explorateur Évoli",
+   "0133_explorer-male"
+  ],
+  [
+   133,
+   "Fêtes Évoli",
+   "0133_holiday-male"
+  ],
+  [
+   133,
+   "Lune Évoli",
+   "0133_moon-male"
+  ],
+  [
+   133,
+   "Fête Évoli",
+   "0133_party-male"
+  ],
+  [
+   133,
+   "Soleil Évoli",
+   "0133_sun-male"
+  ],
+  [
+   134,
+   "Fleurs de cerisier Aquali",
+   "0134_cherry"
+  ],
+  [
+   134,
+   "Couronne Aquali",
+   "0134_crown"
+  ],
+  [
+   134,
+   "Explorateur Aquali",
+   "0134_explorer"
+  ],
+  [
+   134,
+   "Fêtes Aquali",
+   "0134_holiday"
+  ],
+  [
+   135,
+   "Fleurs de cerisier Voltali",
+   "0135_cherry"
+  ],
+  [
+   135,
+   "Couronne Voltali",
+   "0135_crown"
+  ],
+  [
+   135,
+   "Explorateur Voltali",
+   "0135_explorer"
+  ],
+  [
+   135,
+   "Fêtes Voltali",
+   "0135_holiday"
+  ],
+  [
+   136,
+   "Fleurs de cerisier Pyroli",
+   "0136_cherry"
+  ],
+  [
+   136,
+   "Couronne Pyroli",
+   "0136_crown"
+  ],
+  [
+   136,
+   "Explorateur Pyroli",
+   "0136_explorer"
+  ],
+  [
+   136,
+   "Fêtes Pyroli",
+   "0136_holiday"
+  ],
+  [
+   142,
+   "Sacoche Ptéra",
+   "0142_satchel"
+  ],
+  [
+   143,
+   "Cowboy Ronflex",
+   "0143_cowboy"
+  ],
+  [
+   143,
+   "Veste Ronflex",
+   "0143_jacket"
+  ],
+  [
+   143,
+   "Bonnet de nuit Ronflex",
+   "0143_nightcap"
+  ],
+  [
+   149,
+   "Mode Dracolosse",
+   "0149_fashion"
+  ],
+  [
+   150,
+   "Armure Mewtwo",
+   "0150_armored"
+  ],
+  [
+   163,
+   "Haut-de-forme Hoothoot",
+   "0163_tophat"
+  ],
+  [
+   164,
+   "Haut-de-forme Noarfang",
+   "0164_tophat"
+  ],
+  [
+   169,
+   "Haut-de-forme Nostenfer",
+   "0169_tophat"
+  ],
+  [
+   172,
+   "Sacha Pichu",
+   "0172_ash"
+  ],
+  [
+   172,
+   "Bonnet Pichu",
+   "0172_beanie"
+  ],
+  [
+   172,
+   "Fleurs de cerisier Pichu",
+   "0172_cherry"
+  ],
+  [
+   172,
+   "Couronne Pichu",
+   "0172_crown"
+  ],
+  [
+   172,
+   "Fête Pichu",
+   "0172_party"
+  ],
+  [
+   172,
+   "Père Noël Pichu",
+   "0172_santa"
+  ],
+  [
+   172,
+   "Été Pichu",
+   "0172_summer"
+  ],
+  [
+   172,
+   "Haut-de-forme Pichu",
+   "0172_tophat"
+  ],
+  [
+   172,
+   "Sorcière Pichu",
+   "0172_witch"
+  ],
+  [
+   175,
+   "Couronne Togepi",
+   "0175_crown"
+  ],
+  [
+   176,
+   "Couronne Togetic",
+   "0176_crown"
+  ],
+  [
+   185,
+   "Fêtes Simularbre",
+   "0185_holiday-male"
+  ],
+  [
+   194,
+   "Mode Axoloto",
+   "0194_fashion-male"
+  ],
+  [
+   195,
+   "Mode Maraiste",
+   "0195_fashion-male"
+  ],
+  [
+   196,
+   "Fleurs de cerisier Mentali",
+   "0196_cherry"
+  ],
+  [
+   196,
+   "Couronne Mentali",
+   "0196_crown"
+  ],
+  [
+   196,
+   "Explorateur Mentali",
+   "0196_explorer"
+  ],
+  [
+   196,
+   "Fêtes Mentali",
+   "0196_holiday"
+  ],
+  [
+   196,
+   "Soleil Mentali",
+   "0196_sun"
+  ],
+  [
+   197,
+   "Fleurs de cerisier Noctali",
+   "0197_cherry"
+  ],
+  [
+   197,
+   "Couronne Noctali",
+   "0197_crown"
+  ],
+  [
+   197,
+   "Explorateur Noctali",
+   "0197_explorer"
+  ],
+  [
+   197,
+   "Fêtes Noctali",
+   "0197_holiday"
+  ],
+  [
+   197,
+   "Lune Noctali",
+   "0197_moon"
+  ],
+  [
+   199,
+   "2022 Roigada",
+   "0199_2022"
+  ],
+  [
+   202,
+   "Fête Qulbutoké",
+   "0202_party-male"
+  ],
+  [
+   215,
+   "Mode Farfuret",
+   "0215_fashion-male"
+  ],
+  [
+   216,
+   "Halloween Teddiursa",
+   "0216_hallo"
+  ],
+  [
+   217,
+   "Halloween Ursaring",
+   "0217_hallo-male"
+  ],
+  [
+   225,
+   "Fêtes Cadoizo",
+   "0225_holiday"
+  ],
+  [
+   234,
+   "Fêtes Cerfrousse",
+   "0234_holiday"
+  ],
+  [
+   238,
+   "Ruban Lippouti",
+   "0238_ribbon-female"
+  ],
+  [
+   239,
+   "Spark Élekid",
+   "0239_spark"
+  ],
+  [
+   242,
+   "Couronne Leuphorie",
+   "0242_crown-female"
+  ],
+  [
+   265,
+   "Fête Chenipotte",
+   "0265_party"
+  ],
+  [
+   281,
+   "Haut-de-forme Kirlia",
+   "0281_tophat"
+  ],
+  [
+   282,
+   "Meloetta Gardevoir",
+   "0282_meloetta"
+  ],
+  [
+   287,
+   "Visière Parecool",
+   "0287_visor"
+  ],
+  [
+   288,
+   "Visière Vigoroth",
+   "0288_visor"
+  ],
+  [
+   289,
+   "Visière Monaflèmit",
+   "0289_visor"
+  ],
+  [
+   302,
+   "Halloween Ténéfix",
+   "0302_halloween"
+  ],
+  [
+   330,
+   "Meloetta Libégon",
+   "0330_meloetta"
+  ],
+  [
+   355,
+   "Cempasúchil Skelénox",
+   "0355_cempasuchil"
+  ],
+  [
+   356,
+   "Cempasúchil Téraclope",
+   "0356_cempasuchil"
+  ],
+  [
+   359,
+   "Mode Absol",
+   "0359_fashion"
+  ],
+  [
+   363,
+   "Fêtes Obalie",
+   "0363_holiday"
+  ],
+  [
+   387,
+   "Aurore Tortipouss",
+   "0387_dawn"
+  ],
+  [
+   387,
+   "Louka Tortipouss",
+   "0387_lucas"
+  ],
+  [
+   390,
+   "Aurore Ouisticram",
+   "0390_dawn"
+  ],
+  [
+   390,
+   "Louka Ouisticram",
+   "0390_lucas"
+  ],
+  [
+   393,
+   "Aurore Tiplouf",
+   "0393_dawn"
+  ],
+  [
+   393,
+   "Halloween Tiplouf",
+   "0393_halloween"
+  ],
+  [
+   393,
+   "Louka Tiplouf",
+   "0393_lucas"
+  ],
+  [
+   403,
+   "Haut-de-forme Lixy",
+   "0403_tophat-male"
+  ],
+  [
+   426,
+   "Halloween Grodrive",
+   "0426_halloween"
+  ],
+  [
+   427,
+   "Couronne Laporeille",
+   "0427_crown"
+  ],
+  [
+   428,
+   "Couronne Lockpin",
+   "0428_crown"
+  ],
+  [
+   440,
+   "Couronne Ptiravi",
+   "0440_crown-female"
+  ],
+  [
+   453,
+   "Casquette Cradopaud",
+   "0453_cap-male"
+  ],
+  [
+   454,
+   "Casquette Coatox",
+   "0454_cap-male"
+  ],
+  [
+   466,
+   "Spark Élekable",
+   "0466_spark"
+  ],
+  [
+   468,
+   "Couronne Togekiss",
+   "0468_crown"
+  ],
+  [
+   470,
+   "Fleurs de cerisier Phyllali",
+   "0470_cherry"
+  ],
+  [
+   470,
+   "Couronne Phyllali",
+   "0470_crown"
+  ],
+  [
+   470,
+   "Explorateur Phyllali",
+   "0470_explorer"
+  ],
+  [
+   470,
+   "Fêtes Phyllali",
+   "0470_holiday"
+  ],
+  [
+   471,
+   "Fleurs de cerisier Givrali",
+   "0471_cherry"
+  ],
+  [
+   471,
+   "Noël Givrali",
+   "0471_christmas"
+  ],
+  [
+   471,
+   "Couronne Givrali",
+   "0471_crown"
+  ],
+  [
+   471,
+   "Explorateur Givrali",
+   "0471_explorer"
+  ],
+  [
+   471,
+   "Fêtes Givrali",
+   "0471_holiday"
+  ],
+  [
+   477,
+   "Cempasúchil Noctunoir",
+   "0477_cempasuchil"
+  ],
+  [
+   522,
+   "Mode Zébibron",
+   "0522_fashion"
+  ],
+  [
+   546,
+   "Printemps Doudouvet",
+   "0546_spring"
+  ],
+  [
+   547,
+   "Printemps Farfaduvet",
+   "0547_spring"
+  ],
+  [
+   572,
+   "Mode Chinchidou",
+   "0572_fashion"
+  ],
+  [
+   573,
+   "Mode Pashmilla",
+   "0573_fashion"
+  ],
+  [
+   613,
+   "Fêtes Polarhume",
+   "0613_holiday"
+  ],
+  [
+   614,
+   "Fêtes Polagriffe",
+   "0614_holiday"
+  ],
+  [
+   656,
+   "Halloween Grenousse",
+   "0656_halloween"
+  ],
+  [
+   657,
+   "Halloween Croâporal",
+   "0657_halloween"
+  ],
+  [
+   658,
+   "Halloween Amphinobi",
+   "0658_halloween"
+  ],
+  [
+   700,
+   "Fleurs de cerisier Nymphali",
+   "0700_cherry"
+  ],
+  [
+   700,
+   "Couronne Nymphali",
+   "0700_crown"
+  ],
+  [
+   700,
+   "Explorateur Nymphali",
+   "0700_explorer"
+  ],
+  [
+   700,
+   "Fêtes Nymphali",
+   "0700_holiday"
+  ],
+  [
+   702,
+   "Fêtes Dedenne",
+   "0702_holiday"
+  ],
+  [
+   710,
+   "Hanté Pitrouille (Mini)",
+   "0710a_spooky_small"
+  ],
+  [
+   710,
+   "Hanté Pitrouille (Normale)",
+   "0710b_spooky_average"
+  ],
+  [
+   710,
+   "Hanté Pitrouille (Maxi)",
+   "0710c_spooky_large"
+  ],
+  [
+   710,
+   "Hanté Pitrouille (Ultra)",
+   "0710d_spooky_super"
+  ],
+  [
+   711,
+   "Hanté Banshitrouye (Mini)",
+   "0711a_spooky_small"
+  ],
+  [
+   711,
+   "Hanté Banshitrouye (Normale)",
+   "0711b_spooky_average"
+  ],
+  [
+   711,
+   "Hanté Banshitrouye (Maxi)",
+   "0711c_spooky_large"
+  ],
+  [
+   711,
+   "Hanté Banshitrouye (Ultra)",
+   "0711d_spooky_super"
+  ],
+  [
+   714,
+   "Halloween Sonistrelle",
+   "0714_hallo"
+  ],
+  [
+   715,
+   "Halloween Bruyverne",
+   "0715_hallo"
+  ],
+  [
+   722,
+   "Halloween Brindibou",
+   "0722_halloween"
+  ],
+  [
+   723,
+   "Halloween Efflèche",
+   "0723_halloween"
+  ],
+  [
+   724,
+   "Halloween Archéduc",
+   "0724_halloween"
+  ],
+  [
+   737,
+   "Fêtes Chrysapile",
+   "0737_holiday"
+  ],
+  [
+   738,
+   "Fêtes Lucanon",
+   "0738_holiday"
+  ],
+  [
+   760,
+   "Cape Chelours",
+   "0760_cape"
+  ],
+  [
+   77,
+   "Meloetta Ponyta (Galar)",
+   "0077_meloetta"
+  ],
+  [
+   222,
+   "Lunettes de soleil Corayon (Galar)",
+   "0222_galarsun"
+  ],
+  [
+   263,
+   "Meloetta Zigzaton (Galar)",
+   "0263_meloetta"
+  ],
+  [
+   831,
+   "Fêtes Moumouton",
+   "0831_holiday"
+  ],
+  [
+   832,
+   "Fêtes Moumouflon",
+   "0832_holiday"
+  ],
+  [
+   854,
+   "Nœud Théffroi (Contrefaçon)",
+   "0854_bow"
+  ],
+  [
+   854,
+   "Nœud Théffroi (Authentique)",
+   "0854_bow_antique"
+  ],
+  [
+   855,
+   "Nœud Polthégeist (Contrefaçon)",
+   "0855_bow"
+  ],
+  [
+   855,
+   "Nœud Polthégeist (Authentique)",
+   "0855_bow_antique"
+  ],
+  [
+   870,
+   "Train Hexadron",
+   "0870_train"
+  ],
+  [
+   901,
+   "Halloween Ursaking",
+   "0901_hallo"
+  ],
+  [
+   907,
+   "Horizons Matourgeon",
+   "0907_horizons"
+  ],
+  [
+   999,
+   "9e anniversaire Mordudor",
+   "0999_anniversary"
+  ],
+  [
+   999,
+   "10e anniversaire Mordudor",
+   "0999_anniversary10"
+  ]
+ ],
+ "_aideMargxt": "Costumes absents de godex, trouvés sur https://www.margxt.fr/guide-les-pokemon-deguises-dans-pokemon-go/ (comparé le 19/12/2026). Une ligne : [numéro, nom du costume, clé, image sans extension]. Images : <image>.webp et <image>-shiny.webp. Le jour où godex les ajoute, garder ces lignes : leur clé porte les coches.",
+ "margxt": [
+  [
+   114,
+   "Tenue des fêtes",
+   "m-114-fetes",
+   "https://www.margxt.fr/wp-content/uploads/2026/07/114-Saquedeneu-Fete-Hiver"
+  ],
+  [
+   465,
+   "Tenue des fêtes",
+   "m-465-fetes",
+   "https://www.margxt.fr/wp-content/uploads/2026/07/465-Bouldeneu-Fete-Hiver"
+  ],
+  [
+   194,
+   "Tenue des fêtes (Paldea)",
+   "m-194-paldea-fetes",
+   "https://www.margxt.fr/wp-content/uploads/2026/07/194-Axoloto-Paldea-Fete-Hiver"
+  ],
+  [
+   980,
+   "Tenue des fêtes",
+   "m-980-fetes",
+   "https://www.margxt.fr/wp-content/uploads/2026/07/980-Terraiste-Paldea-Fete-Hiver"
+  ]
+ ],
+ "_doublonsRetires": {
+  "m-25-chapeau-pelerine": "même costume que Pikachu Halloween (0025_halloween-male) sur godex, retiré le 19/12/2026",
+  "m-25-cosmog": "même costume que Pikachu PXP (0025_pxp-female) sur godex, retiré le 19/12/2026",
+  "m-25-blouson-universite": "même costume que Pikachu WCS25 (0025_wcs25-male) sur godex, retiré le 19/12/2026"
+ }
+}

@@ -1,0 +1,1570 @@
+{
+ "source": "https://db.pokemongohub.net/fr/pokedex/<region> (9 régions), lu le 19/12/2026",
+ "_aide": "Formes d'espèces listées par GO Hub (hors Méga, Dynamax, Gigamax, Primo et formes régionales). Une ligne : [slug GO Hub, nom FR, chromatique sorti (1/0), sorti (1/0)]. 'base' : la ligne de l'espèce elle-même quand GO Hub la liste à côté de ses formes.",
+ "forms": [
+  {
+   "slug": "150-Armored",
+   "name": "Mewtwo (Armored)",
+   "shiny": false,
+   "released": true
+  },
+  {
+   "slug": "351-Rainy",
+   "name": "Morphéo Pluie",
+   "shiny": true,
+   "released": true
+  },
+  {
+   "slug": "351-Snowy",
+   "name": "Morphéo Neige",
+   "shiny": true,
+   "released": true
+  },
+  {
+   "slug": "351-Sunny",
+   "name": "Morphéo Soleil",
+   "shiny": true,
+   "released": true
+  },
+  {
+   "slug": "386-Attack",
+   "name": "Deoxys (Forme Attaque)",
+   "shiny": true,
+   "released": true
+  },
+  {
+   "slug": "386-Defense",
+   "name": "Deoxys (Forme Défense)",
+   "shiny": true,
+   "released": true
+  },
+  {
+   "slug": "386-Normal",
+   "name": "Deoxys (Forme Normale)",
+   "shiny": true,
+   "released": true
+  },
+  {
+   "slug": "386-Speed",
+   "name": "Deoxys (Forme Vitesse)",
+   "shiny": true,
+   "released": true
+  },
+  {
+   "slug": "412-Plant",
+   "name": "Cheniti (Cape Plante)",
+   "shiny": true,
+   "released": true
+  },
+  {
+   "slug": "412-Sandy",
+   "name": "Cheniti (Cape Sable)",
+   "shiny": true,
+   "released": true
+  },
+  {
+   "slug": "412-Trash",
+   "name": "Cheniti (Cape Déchet)",
+   "shiny": true,
+   "released": true
+  },
+  {
+   "slug": "413-Plant",
+   "name": "Cheniselle (Cape Plante)",
+   "shiny": true,
+   "released": true
+  },
+  {
+   "slug": "413-Sandy",
+   "name": "Cheniselle (Cape Sable)",
+   "shiny": true,
+   "released": true
+  },
+  {
+   "slug": "413-Trash",
+   "name": "Cheniselle (Cape Déchet)",
+   "shiny": true,
+   "released": true
+  },
+  {
+   "slug": "421-Overcast",
+   "name": "Ceriflor (Temps Couvert)",
+   "shiny": true,
+   "released": true
+  },
+  {
+   "slug": "421-Sunny",
+   "name": "Ceriflor (Temps Ensoleillé)",
+   "shiny": true,
+   "released": true
+  },
+  {
+   "slug": "422-East_Sea",
+   "name": "Sancoki (Mer Orient)",
+   "shiny": true,
+   "released": true
+  },
+  {
+   "slug": "422-West_Sea",
+   "name": "Sancoki (Mer Occident)",
+   "shiny": true,
+   "released": true
+  },
+  {
+   "slug": "423-East_Sea",
+   "name": "Tritosor (Mer Orient)",
+   "shiny": true,
+   "released": true
+  },
+  {
+   "slug": "423-West_Sea",
+   "name": "Tritosor (Mer Occident)",
+   "shiny": true,
+   "released": true
+  },
+  {
+   "slug": "479-Fan",
+   "name": "Motisma Hélice",
+   "shiny": false,
+   "released": true
+  },
+  {
+   "slug": "479-Frost",
+   "name": "Motisma Froid",
+   "shiny": false,
+   "released": true
+  },
+  {
+   "slug": "479-Heat",
+   "name": "Motisma Chaleur",
+   "shiny": false,
+   "released": true
+  },
+  {
+   "slug": "479-Mow",
+   "name": "Motisma Tonte",
+   "shiny": false,
+   "released": true
+  },
+  {
+   "slug": "479-Wash",
+   "name": "Motisma Lavage",
+   "shiny": true,
+   "released": true
+  },
+  {
+   "slug": "483-Origin",
+   "name": "Dialga Forme Originelle",
+   "shiny": true,
+   "released": true
+  },
+  {
+   "slug": "484-Origin",
+   "name": "Palkia Forme Originelle",
+   "shiny": true,
+   "released": true
+  },
+  {
+   "slug": "487-Altered",
+   "name": "Giratina (Forme Alternative)",
+   "shiny": true,
+   "released": true
+  },
+  {
+   "slug": "487-Origin",
+   "name": "Giratina Forme Originelle",
+   "shiny": true,
+   "released": true
+  },
+  {
+   "slug": "492-Land",
+   "name": "Shaymin (Forme Terrestre)",
+   "shiny": true,
+   "released": true
+  },
+  {
+   "slug": "492-Sky",
+   "name": "Shaymin (Forme Céleste)",
+   "shiny": true,
+   "released": true
+  },
+  {
+   "slug": "493-Bug",
+   "name": "Arceus (Insecte)",
+   "shiny": false,
+   "released": false
+  },
+  {
+   "slug": "493-Dark",
+   "name": "Arceus (Ténèbres)",
+   "shiny": false,
+   "released": false
+  },
+  {
+   "slug": "493-Dragon",
+   "name": "Arceus (Dragon)",
+   "shiny": false,
+   "released": false
+  },
+  {
+   "slug": "493-Electric",
+   "name": "Arceus (Électrik)",
+   "shiny": false,
+   "released": false
+  },
+  {
+   "slug": "493-Fairy",
+   "name": "Arceus (Fée)",
+   "shiny": false,
+   "released": false
+  },
+  {
+   "slug": "493-Fighting",
+   "name": "Arceus (Combat)",
+   "shiny": false,
+   "released": false
+  },
+  {
+   "slug": "493-Fire",
+   "name": "Arceus (Feu)",
+   "shiny": false,
+   "released": false
+  },
+  {
+   "slug": "493-Flying",
+   "name": "Arceus (Vol)",
+   "shiny": false,
+   "released": false
+  },
+  {
+   "slug": "493-Ghost",
+   "name": "Arceus (Spectre)",
+   "shiny": false,
+   "released": false
+  },
+  {
+   "slug": "493-Grass",
+   "name": "Arceus (Plante)",
+   "shiny": false,
+   "released": false
+  },
+  {
+   "slug": "493-Ground",
+   "name": "Arceus (Sol)",
+   "shiny": false,
+   "released": false
+  },
+  {
+   "slug": "493-Ice",
+   "name": "Arceus (Glace)",
+   "shiny": false,
+   "released": false
+  },
+  {
+   "slug": "493-Normal",
+   "name": "Arceus (Normal)",
+   "shiny": false,
+   "released": false
+  },
+  {
+   "slug": "493-Poison",
+   "name": "Arceus (Poison)",
+   "shiny": false,
+   "released": false
+  },
+  {
+   "slug": "493-Psychic",
+   "name": "Arceus (Psy)",
+   "shiny": false,
+   "released": false
+  },
+  {
+   "slug": "493-Rock",
+   "name": "Arceus (Roche)",
+   "shiny": false,
+   "released": false
+  },
+  {
+   "slug": "493-Steel",
+   "name": "Arceus (Acier)",
+   "shiny": false,
+   "released": false
+  },
+  {
+   "slug": "493-Water",
+   "name": "Arceus (Eau)",
+   "shiny": false,
+   "released": false
+  },
+  {
+   "slug": "550-Blue_Striped",
+   "name": "Bargantua (Motif Bleu)",
+   "shiny": true,
+   "released": true
+  },
+  {
+   "slug": "550-Red_Striped",
+   "name": "Bargantua (Motif Rouge)",
+   "shiny": true,
+   "released": true
+  },
+  {
+   "slug": "550-White_Striped",
+   "name": "Bargantua (Motif Blanc)",
+   "shiny": true,
+   "released": true
+  },
+  {
+   "slug": "555-Standard",
+   "name": "Darumacho (Mode Normal)",
+   "shiny": true,
+   "released": true
+  },
+  {
+   "slug": "555-Zen",
+   "name": "Darumacho (Mode Transe)",
+   "shiny": false,
+   "released": false
+  },
+  {
+   "slug": "585-Autumn",
+   "name": "Vivaldaim (Forme Automne)",
+   "shiny": true,
+   "released": true
+  },
+  {
+   "slug": "585-Spring",
+   "name": "Vivaldaim (Forme Printemps)",
+   "shiny": true,
+   "released": true
+  },
+  {
+   "slug": "585-Summer",
+   "name": "Vivaldaim (Forme Été)",
+   "shiny": true,
+   "released": true
+  },
+  {
+   "slug": "585-Winter",
+   "name": "Vivaldaim (Forme Hiver)",
+   "shiny": true,
+   "released": true
+  },
+  {
+   "slug": "586-Autumn",
+   "name": "Haydaim (Forme Automne)",
+   "shiny": true,
+   "released": true
+  },
+  {
+   "slug": "586-Spring",
+   "name": "Haydaim (Forme Printemps)",
+   "shiny": true,
+   "released": true
+  },
+  {
+   "slug": "586-Summer",
+   "name": "Haydaim (Forme Été)",
+   "shiny": true,
+   "released": true
+  },
+  {
+   "slug": "586-Winter",
+   "name": "Haydaim (Forme Hiver)",
+   "shiny": true,
+   "released": true
+  },
+  {
+   "slug": "592-Female",
+   "name": "Viskuse (Femelle)",
+   "shiny": true,
+   "released": true
+  },
+  {
+   "slug": "593-Female",
+   "name": "Moyade (Femelle)",
+   "shiny": true,
+   "released": true
+  },
+  {
+   "slug": "641-Incarnate",
+   "name": "Boréas Forme Avatar",
+   "shiny": true,
+   "released": true
+  },
+  {
+   "slug": "641-Therian",
+   "name": "Boréas (Forme Totémique)",
+   "shiny": true,
+   "released": true
+  },
+  {
+   "slug": "642-Incarnate",
+   "name": "Fulguris (Forme Avatar)",
+   "shiny": true,
+   "released": true
+  },
+  {
+   "slug": "642-Therian",
+   "name": "Fulguris (Forme Totémique)",
+   "shiny": true,
+   "released": true
+  },
+  {
+   "slug": "645-Incarnate",
+   "name": "Démétéros (Forme Avatar)",
+   "shiny": true,
+   "released": true
+  },
+  {
+   "slug": "645-Therian",
+   "name": "Démétéros (Forme Totémique)",
+   "shiny": true,
+   "released": true
+  },
+  {
+   "slug": "646-Black",
+   "name": "Kyurem Noir",
+   "shiny": true,
+   "released": true
+  },
+  {
+   "slug": "646-White",
+   "name": "Kyurem Blanc",
+   "shiny": true,
+   "released": true
+  },
+  {
+   "slug": "647-Ordinary",
+   "name": "Keldeo (Aspect Normal)",
+   "shiny": true,
+   "released": true
+  },
+  {
+   "slug": "647-Resolute",
+   "name": "Keldeo (Aspect Décidé)",
+   "shiny": true,
+   "released": true
+  },
+  {
+   "slug": "648-Aria",
+   "name": "Meloetta (Forme Chant)",
+   "shiny": true,
+   "released": true
+  },
+  {
+   "slug": "648-Pirouette",
+   "name": "Meloetta (Forme Danse)",
+   "shiny": false,
+   "released": false
+  },
+  {
+   "slug": "649-Burn",
+   "name": "Genesect (Module Pyro)",
+   "shiny": true,
+   "released": true
+  },
+  {
+   "slug": "649-Chill",
+   "name": "Genesect (Module Cryo)",
+   "shiny": true,
+   "released": true
+  },
+  {
+   "slug": "649-Douse",
+   "name": "Genesect (Module Aqua)",
+   "shiny": true,
+   "released": true
+  },
+  {
+   "slug": "649-Normal",
+   "name": "Genesect (Normal)",
+   "shiny": true,
+   "released": true
+  },
+  {
+   "slug": "649-Shock",
+   "name": "Genesect (Module Choc)",
+   "shiny": true,
+   "released": true
+  },
+  {
+   "slug": "668-Female",
+   "name": "Némélios (Femelle)",
+   "shiny": true,
+   "released": true
+  },
+  {
+   "slug": "678-Female",
+   "name": "Mistigrix (Femelle)",
+   "shiny": true,
+   "released": true
+  },
+  {
+   "slug": "681-Shield_Form",
+   "name": "Exagide Forme Parade",
+   "shiny": true,
+   "released": true
+  },
+  {
+   "slug": "681-Sword_Form",
+   "name": "Exagide Forme Assaut",
+   "shiny": true,
+   "released": true
+  },
+  {
+   "slug": "710-Average",
+   "name": "Pitrouille (Taille Normale)",
+   "shiny": true,
+   "released": true
+  },
+  {
+   "slug": "710-Large",
+   "name": "Pitrouille (Taille Maxi)",
+   "shiny": true,
+   "released": true
+  },
+  {
+   "slug": "710-Small",
+   "name": "Pitrouille (Taille Mini)",
+   "shiny": true,
+   "released": true
+  },
+  {
+   "slug": "710-Super",
+   "name": "Pitrouille (Taille Ultra)",
+   "shiny": true,
+   "released": true
+  },
+  {
+   "slug": "711-Average",
+   "name": "Banshitrouye (Taille Normale)",
+   "shiny": true,
+   "released": true
+  },
+  {
+   "slug": "711-Large",
+   "name": "Banshitrouye (Taille Maxi)",
+   "shiny": true,
+   "released": true
+  },
+  {
+   "slug": "711-Small",
+   "name": "Banshitrouye (Taille Mini)",
+   "shiny": true,
+   "released": true
+  },
+  {
+   "slug": "711-Super",
+   "name": "Banshitrouye (Taille Ultra)",
+   "shiny": true,
+   "released": true
+  },
+  {
+   "slug": "718-Complete",
+   "name": "Zygarde (Forme Parfaite)",
+   "shiny": false,
+   "released": true
+  },
+  {
+   "slug": "718-Fifty_Percent",
+   "name": "Zygarde (Fifty Percent)",
+   "shiny": false,
+   "released": true
+  },
+  {
+   "slug": "718-Ten_Percent",
+   "name": "Zygarde (Ten Percent)",
+   "shiny": false,
+   "released": true
+  },
+  {
+   "slug": "720-Confined",
+   "name": "Hoopa Enchaîné",
+   "shiny": false,
+   "released": true
+  },
+  {
+   "slug": "720-Unbound",
+   "name": "Hoopa Déchaîné",
+   "shiny": false,
+   "released": true
+  },
+  {
+   "slug": "741-Baile",
+   "name": "Plumeline (Style Flamenco)",
+   "shiny": true,
+   "released": true
+  },
+  {
+   "slug": "741-Pa'u",
+   "name": "Plumeline (Style Hula)",
+   "shiny": true,
+   "released": true
+  },
+  {
+   "slug": "741-Pom-Pom",
+   "name": "Plumeline (Pom-Pom)",
+   "shiny": true,
+   "released": true
+  },
+  {
+   "slug": "741-Sensu",
+   "name": "Plumeline (Style Buyô)",
+   "shiny": true,
+   "released": true
+  },
+  {
+   "slug": "744-Dusk",
+   "name": "Rocabot (Forme Crépusculaire)",
+   "shiny": true,
+   "released": true
+  },
+  {
+   "slug": "745-Dusk",
+   "name": "Lougaroc (Forme Crépusculaire)",
+   "shiny": true,
+   "released": true
+  },
+  {
+   "slug": "745-Midnight",
+   "name": "Lougaroc (Forme Nocturne)",
+   "shiny": true,
+   "released": true
+  },
+  {
+   "slug": "746-School",
+   "name": "Froussardine (School)",
+   "shiny": false,
+   "released": false
+  },
+  {
+   "slug": "773-Bug",
+   "name": "Silvallié (Insecte)",
+   "shiny": false,
+   "released": false
+  },
+  {
+   "slug": "773-Dark",
+   "name": "Silvallié (Ténèbres)",
+   "shiny": false,
+   "released": false
+  },
+  {
+   "slug": "773-Dragon",
+   "name": "Silvallié (Dragon)",
+   "shiny": false,
+   "released": false
+  },
+  {
+   "slug": "773-Electric",
+   "name": "Silvallié (Électrik)",
+   "shiny": false,
+   "released": false
+  },
+  {
+   "slug": "773-Fairy",
+   "name": "Silvallié (Fée)",
+   "shiny": false,
+   "released": false
+  },
+  {
+   "slug": "773-Fighting",
+   "name": "Silvallié (Combat)",
+   "shiny": false,
+   "released": false
+  },
+  {
+   "slug": "773-Fire",
+   "name": "Silvallié (Feu)",
+   "shiny": false,
+   "released": false
+  },
+  {
+   "slug": "773-Flying",
+   "name": "Silvallié (Vol)",
+   "shiny": false,
+   "released": false
+  },
+  {
+   "slug": "773-Ghost",
+   "name": "Silvallié (Spectre)",
+   "shiny": false,
+   "released": false
+  },
+  {
+   "slug": "773-Grass",
+   "name": "Silvallié (Plante)",
+   "shiny": false,
+   "released": false
+  },
+  {
+   "slug": "773-Ground",
+   "name": "Silvallié (Sol)",
+   "shiny": false,
+   "released": false
+  },
+  {
+   "slug": "773-Ice",
+   "name": "Silvallié (Glace)",
+   "shiny": false,
+   "released": false
+  },
+  {
+   "slug": "773-Poison",
+   "name": "Silvallié (Poison)",
+   "shiny": false,
+   "released": false
+  },
+  {
+   "slug": "773-Psychic",
+   "name": "Silvallié (Psy)",
+   "shiny": false,
+   "released": false
+  },
+  {
+   "slug": "773-Rock",
+   "name": "Silvallié (Roche)",
+   "shiny": false,
+   "released": false
+  },
+  {
+   "slug": "773-Steel",
+   "name": "Silvallié (Acier)",
+   "shiny": false,
+   "released": false
+  },
+  {
+   "slug": "773-Water",
+   "name": "Silvallié (Eau)",
+   "shiny": false,
+   "released": false
+  },
+  {
+   "slug": "774-Blue",
+   "name": "Météno (Noyau Bleu)",
+   "shiny": false,
+   "released": false
+  },
+  {
+   "slug": "774-Green",
+   "name": "Météno (Noyau Vert)",
+   "shiny": false,
+   "released": false
+  },
+  {
+   "slug": "774-Indigo",
+   "name": "Météno (Noyau Indigo)",
+   "shiny": false,
+   "released": false
+  },
+  {
+   "slug": "774-Meteor",
+   "name": "Météno (Forme Météore)",
+   "shiny": false,
+   "released": false
+  },
+  {
+   "slug": "774-Orange",
+   "name": "Météno (Noyau Orange)",
+   "shiny": false,
+   "released": false
+  },
+  {
+   "slug": "774-Red",
+   "name": "Météno (Noyau Rouge)",
+   "shiny": false,
+   "released": false
+  },
+  {
+   "slug": "774-Violet",
+   "name": "Météno (Noyau Violet)",
+   "shiny": false,
+   "released": false
+  },
+  {
+   "slug": "774-Yellow",
+   "name": "Météno (Noyau Jaune)",
+   "shiny": false,
+   "released": false
+  },
+  {
+   "slug": "800-Dawn_Wings",
+   "name": "Necrozma Ailes de l’Aurore",
+   "shiny": true,
+   "released": true
+  },
+  {
+   "slug": "800-Dusk_Mane",
+   "name": "Necrozma Crinière du Couchant",
+   "shiny": true,
+   "released": true
+  },
+  {
+   "slug": "800-Ultra",
+   "name": "Ultra-Necrozma",
+   "shiny": false,
+   "released": false
+  },
+  {
+   "slug": "801-Original_Color",
+   "name": "Magearna (Couleur d'Origine)",
+   "shiny": false,
+   "released": false
+  },
+  {
+   "slug": "845-Gorging",
+   "name": "Nigosier (Forme Gobe-Chu)",
+   "shiny": false,
+   "released": true
+  },
+  {
+   "slug": "845-Gulping",
+   "name": "Nigosier (Forme Gobe-Tout)",
+   "shiny": false,
+   "released": true
+  },
+  {
+   "slug": "849-Amped",
+   "name": "Salarsen (Forme Aigüe)",
+   "shiny": true,
+   "released": true
+  },
+  {
+   "slug": "849-Low_Key",
+   "name": "Salarsen (Forme Grave)",
+   "shiny": true,
+   "released": true
+  },
+  {
+   "slug": "854-Antique",
+   "name": "Théffroi (Forme Authentique)",
+   "shiny": true,
+   "released": true
+  },
+  {
+   "slug": "854-Phony",
+   "name": "Théffroi (Forme Contrefaçon)",
+   "shiny": true,
+   "released": true
+  },
+  {
+   "slug": "855-Antique",
+   "name": "Polthégeist (Forme Authentique)",
+   "shiny": true,
+   "released": true
+  },
+  {
+   "slug": "855-Phony",
+   "name": "Polthégeist (Forme Contrefaçon)",
+   "shiny": true,
+   "released": true
+  },
+  {
+   "slug": "875-Ice",
+   "name": "Bekaglaçon (Ice)",
+   "shiny": false,
+   "released": false
+  },
+  {
+   "slug": "875-Noice",
+   "name": "Bekaglaçon (Noice)",
+   "shiny": false,
+   "released": false
+  },
+  {
+   "slug": "876-Female",
+   "name": "Wimessir (Femelle)",
+   "shiny": true,
+   "released": true
+  },
+  {
+   "slug": "876-Male",
+   "name": "Wimessir (Mâle)",
+   "shiny": true,
+   "released": true
+  },
+  {
+   "slug": "877-Full_Belly",
+   "name": "Morpeko (Mode Rassasié)",
+   "shiny": true,
+   "released": true
+  },
+  {
+   "slug": "877-Hangry",
+   "name": "Morpeko (Mode Affamé)",
+   "shiny": true,
+   "released": true
+  },
+  {
+   "slug": "888-Crowned_Sword",
+   "name": "Zacian Forme Épée Suprême",
+   "shiny": true,
+   "released": true
+  },
+  {
+   "slug": "888-Hero",
+   "name": "Zacian (Héros Aguerri)",
+   "shiny": true,
+   "released": true
+  },
+  {
+   "slug": "889-Crowned_Shield",
+   "name": "Zamazenta Forme Bouclier Suprême",
+   "shiny": true,
+   "released": true
+  },
+  {
+   "slug": "889-Hero",
+   "name": "Zamazenta (Héros Aguerri)",
+   "shiny": true,
+   "released": true
+  },
+  {
+   "slug": "890-Eternamax",
+   "name": "Éthernatos (Infinimax)",
+   "shiny": false,
+   "released": false
+  },
+  {
+   "slug": "892-Rapid_Strike",
+   "name": "Shifours (Style Mille Poings)",
+   "shiny": false,
+   "released": true
+  },
+  {
+   "slug": "892-Single_Strike",
+   "name": "Shifours (Style Poing Final)",
+   "shiny": false,
+   "released": true
+  },
+  {
+   "slug": "898-Ice_Rider",
+   "name": "Sylveroy Cavalier du Froid",
+   "shiny": false,
+   "released": false
+  },
+  {
+   "slug": "898-Shadow_Rider",
+   "name": "Sylveroy Cavalier d’Effroi",
+   "shiny": false,
+   "released": false
+  },
+  {
+   "slug": "905-Incarnate",
+   "name": "Amovénus (Forme Avatar)",
+   "shiny": false,
+   "released": true
+  },
+  {
+   "slug": "905-Therian",
+   "name": "Amovénus (Forme Totémique)",
+   "shiny": false,
+   "released": true
+  },
+  {
+   "slug": "916-Female",
+   "name": "Fragroin (Femelle)",
+   "shiny": true,
+   "released": true
+  },
+  {
+   "slug": "916-Male",
+   "name": "Fragroin (Mâle)",
+   "shiny": true,
+   "released": true
+  },
+  {
+   "slug": "925-Family_Of_Four",
+   "name": "Famignol (Famille de Quatre)",
+   "shiny": true,
+   "released": true
+  },
+  {
+   "slug": "925-Family_Of_Three",
+   "name": "Famignol (Famille de Trois)",
+   "shiny": true,
+   "released": true
+  },
+  {
+   "slug": "931-Blue_Plumage",
+   "name": "Tapatoès (Plumage Bleu)",
+   "shiny": false,
+   "released": true
+  },
+  {
+   "slug": "931-Green_Plumage",
+   "name": "Tapatoès (Plumage Vert)",
+   "shiny": false,
+   "released": true
+  },
+  {
+   "slug": "931-White_Plumage",
+   "name": "Tapatoès (Plumage Blanc)",
+   "shiny": false,
+   "released": true
+  },
+  {
+   "slug": "931-Yellow_Plumage",
+   "name": "Tapatoès (Plumage Jaune)",
+   "shiny": false,
+   "released": true
+  },
+  {
+   "slug": "964-Hero",
+   "name": "Superdofin (Forme Super)",
+   "shiny": false,
+   "released": false
+  },
+  {
+   "slug": "964-Zero",
+   "name": "Superdofin (Forme Ordinaire)",
+   "shiny": false,
+   "released": false
+  },
+  {
+   "slug": "978-Curly_Form",
+   "name": "Nigirigon (Forme Courbée)",
+   "shiny": false,
+   "released": true
+  },
+  {
+   "slug": "978-Droopy_Form",
+   "name": "Nigirigon (Forme Affalée)",
+   "shiny": false,
+   "released": true
+  },
+  {
+   "slug": "978-Stretchy_Form",
+   "name": "Nigirigon (Forme Raide)",
+   "shiny": false,
+   "released": true
+  },
+  {
+   "slug": "982-Three-Segment_Form",
+   "name": "Deusolourdo (Forme Triple)",
+   "shiny": true,
+   "released": true
+  },
+  {
+   "slug": "982-Two-Segment_Form",
+   "name": "Deusolourdo (Forme Double)",
+   "shiny": true,
+   "released": true
+  },
+  {
+   "slug": "999-Chest",
+   "name": "Mordudor (Forme Coffre)",
+   "shiny": false,
+   "released": false
+  },
+  {
+   "slug": "999-Roaming",
+   "name": "Mordudor (Forme Marche)",
+   "shiny": true,
+   "released": true
+  },
+  {
+   "slug": "1007-Apex",
+   "name": "Koraidon (Forme Finale)",
+   "shiny": false,
+   "released": false
+  },
+  {
+   "slug": "1008-Ultimate",
+   "name": "Miraidon (Mode Ultime)",
+   "shiny": false,
+   "released": false
+  },
+  {
+   "slug": "1012-Artisan",
+   "name": "Poltchageist Forme Onéreuse",
+   "shiny": false,
+   "released": true
+  },
+  {
+   "slug": "1012-Counterfeit",
+   "name": "Poltchageist Forme Imitation",
+   "shiny": false,
+   "released": true
+  },
+  {
+   "slug": "1013-Masterpiece",
+   "name": "Théffroyable Forme Exceptionnelle",
+   "shiny": false,
+   "released": true
+  },
+  {
+   "slug": "1013-Unremarkable",
+   "name": "Théffroyable Forme Médiocre",
+   "shiny": false,
+   "released": true
+  },
+  {
+   "slug": "1024-Stellar",
+   "name": "Terapagos (Forme Stellaire)",
+   "shiny": false,
+   "released": false
+  },
+  {
+   "slug": "1024-Terastal",
+   "name": "Terapagos (Forme Téracristal)",
+   "shiny": false,
+   "released": false
+  }
+ ],
+ "base": [
+  {
+   "slug": "150",
+   "name": "Mewtwo",
+   "shiny": true,
+   "released": true
+  },
+  {
+   "slug": "351",
+   "name": "Morphéo",
+   "shiny": true,
+   "released": true
+  },
+  {
+   "slug": "479",
+   "name": "Motisma",
+   "shiny": true,
+   "released": true
+  },
+  {
+   "slug": "483",
+   "name": "Dialga",
+   "shiny": true,
+   "released": true
+  },
+  {
+   "slug": "484",
+   "name": "Palkia",
+   "shiny": true,
+   "released": true
+  },
+  {
+   "slug": "555",
+   "name": "Darumacho",
+   "shiny": true,
+   "released": true
+  },
+  {
+   "slug": "592",
+   "name": "Viskuse",
+   "shiny": true,
+   "released": true
+  },
+  {
+   "slug": "593",
+   "name": "Moyade",
+   "shiny": true,
+   "released": true
+  },
+  {
+   "slug": "646",
+   "name": "Kyurem",
+   "shiny": true,
+   "released": true
+  },
+  {
+   "slug": "668",
+   "name": "Némélios",
+   "shiny": true,
+   "released": true
+  },
+  {
+   "slug": "678",
+   "name": "Mistigrix",
+   "shiny": true,
+   "released": true
+  },
+  {
+   "slug": "710",
+   "name": "Pitrouille",
+   "shiny": true,
+   "released": true
+  },
+  {
+   "slug": "711",
+   "name": "Banshitrouye",
+   "shiny": true,
+   "released": true
+  },
+  {
+   "slug": "718",
+   "name": "Zygarde",
+   "shiny": false,
+   "released": true
+  },
+  {
+   "slug": "744",
+   "name": "Rocabot",
+   "shiny": true,
+   "released": true
+  },
+  {
+   "slug": "745",
+   "name": "Lougaroc",
+   "shiny": true,
+   "released": true
+  },
+  {
+   "slug": "746",
+   "name": "Froussardine",
+   "shiny": false,
+   "released": false
+  },
+  {
+   "slug": "773",
+   "name": "Silvallié (Normal)",
+   "shiny": false,
+   "released": false
+  },
+  {
+   "slug": "800",
+   "name": "Necrozma",
+   "shiny": true,
+   "released": true
+  },
+  {
+   "slug": "801",
+   "name": "Magearna",
+   "shiny": false,
+   "released": false
+  },
+  {
+   "slug": "845",
+   "name": "Nigosier",
+   "shiny": false,
+   "released": true
+  },
+  {
+   "slug": "855",
+   "name": "Polthégeist",
+   "shiny": true,
+   "released": true
+  },
+  {
+   "slug": "875",
+   "name": "Bekaglaçon",
+   "shiny": false,
+   "released": false
+  },
+  {
+   "slug": "890",
+   "name": "Éthernatos",
+   "shiny": false,
+   "released": true
+  },
+  {
+   "slug": "898",
+   "name": "Sylveroy",
+   "shiny": false,
+   "released": false
+  },
+  {
+   "slug": "925",
+   "name": "Famignol",
+   "shiny": true,
+   "released": true
+  },
+  {
+   "slug": "931",
+   "name": "Tapatoès",
+   "shiny": false,
+   "released": true
+  },
+  {
+   "slug": "964",
+   "name": "Superdofin",
+   "shiny": false,
+   "released": false
+  },
+  {
+   "slug": "1007",
+   "name": "Koraidon",
+   "shiny": false,
+   "released": false
+  },
+  {
+   "slug": "1008",
+   "name": "Miraidon",
+   "shiny": false,
+   "released": false
+  },
+  {
+   "slug": "1024",
+   "name": "Terapagos",
+   "shiny": false,
+   "released": false
+  }
+ ],
+ "ingameForms": {
+  "_aide": "Formes que GO Hub ne liste pas dans ses pages régionales mais dont il a les images du jeu (images/ingame/normal/<icon>.icon.png, chromatique en .s.icon.png). Sorties et chromatiques d'après pokemongo.fandom.com (pages Unown et Spinda, lues le 19/12/2026) : 28 Zarbi tous chromatiques depuis Zarbi Q (GO Fest 2026 Tokyo) ; 9 motifs de Spinda sortis et chromatiques (les motifs 10 à 20 ne sont pas sortis).",
+  "201": [
+   {
+    "key": "a",
+    "label": "Lettre A",
+    "icon": "pm201.fUNOWN_A",
+    "released": true,
+    "shiny": true
+   },
+   {
+    "key": "b",
+    "label": "Lettre B",
+    "icon": "pm201.fUNOWN_B",
+    "released": true,
+    "shiny": true
+   },
+   {
+    "key": "c",
+    "label": "Lettre C",
+    "icon": "pm201.fUNOWN_C",
+    "released": true,
+    "shiny": true
+   },
+   {
+    "key": "d",
+    "label": "Lettre D",
+    "icon": "pm201.fUNOWN_D",
+    "released": true,
+    "shiny": true
+   },
+   {
+    "key": "e",
+    "label": "Lettre E",
+    "icon": "pm201.fUNOWN_E",
+    "released": true,
+    "shiny": true
+   },
+   {
+    "key": "f",
+    "label": "Lettre F",
+    "icon": "pm201.fUNOWN_F",
+    "released": true,
+    "shiny": true
+   },
+   {
+    "key": "g",
+    "label": "Lettre G",
+    "icon": "pm201.fUNOWN_G",
+    "released": true,
+    "shiny": true
+   },
+   {
+    "key": "h",
+    "label": "Lettre H",
+    "icon": "pm201.fUNOWN_H",
+    "released": true,
+    "shiny": true
+   },
+   {
+    "key": "i",
+    "label": "Lettre I",
+    "icon": "pm201.fUNOWN_I",
+    "released": true,
+    "shiny": true
+   },
+   {
+    "key": "j",
+    "label": "Lettre J",
+    "icon": "pm201.fUNOWN_J",
+    "released": true,
+    "shiny": true
+   },
+   {
+    "key": "k",
+    "label": "Lettre K",
+    "icon": "pm201.fUNOWN_K",
+    "released": true,
+    "shiny": true
+   },
+   {
+    "key": "l",
+    "label": "Lettre L",
+    "icon": "pm201.fUNOWN_L",
+    "released": true,
+    "shiny": true
+   },
+   {
+    "key": "m",
+    "label": "Lettre M",
+    "icon": "pm201.fUNOWN_M",
+    "released": true,
+    "shiny": true
+   },
+   {
+    "key": "n",
+    "label": "Lettre N",
+    "icon": "pm201.fUNOWN_N",
+    "released": true,
+    "shiny": true
+   },
+   {
+    "key": "o",
+    "label": "Lettre O",
+    "icon": "pm201.fUNOWN_O",
+    "released": true,
+    "shiny": true
+   },
+   {
+    "key": "p",
+    "label": "Lettre P",
+    "icon": "pm201.fUNOWN_P",
+    "released": true,
+    "shiny": true
+   },
+   {
+    "key": "q",
+    "label": "Lettre Q",
+    "icon": "pm201.fUNOWN_Q",
+    "released": true,
+    "shiny": true
+   },
+   {
+    "key": "r",
+    "label": "Lettre R",
+    "icon": "pm201.fUNOWN_R",
+    "released": true,
+    "shiny": true
+   },
+   {
+    "key": "s",
+    "label": "Lettre S",
+    "icon": "pm201.fUNOWN_S",
+    "released": true,
+    "shiny": true
+   },
+   {
+    "key": "t",
+    "label": "Lettre T",
+    "icon": "pm201.fUNOWN_T",
+    "released": true,
+    "shiny": true
+   },
+   {
+    "key": "u",
+    "label": "Lettre U",
+    "icon": "pm201.fUNOWN_U",
+    "released": true,
+    "shiny": true
+   },
+   {
+    "key": "v",
+    "label": "Lettre V",
+    "icon": "pm201.fUNOWN_V",
+    "released": true,
+    "shiny": true
+   },
+   {
+    "key": "w",
+    "label": "Lettre W",
+    "icon": "pm201.fUNOWN_W",
+    "released": true,
+    "shiny": true
+   },
+   {
+    "key": "x",
+    "label": "Lettre X",
+    "icon": "pm201.fUNOWN_X",
+    "released": true,
+    "shiny": true
+   },
+   {
+    "key": "y",
+    "label": "Lettre Y",
+    "icon": "pm201.fUNOWN_Y",
+    "released": true,
+    "shiny": true
+   },
+   {
+    "key": "z",
+    "label": "Lettre Z",
+    "icon": "pm201.fUNOWN_Z",
+    "released": true,
+    "shiny": true
+   },
+   {
+    "key": "exclamation",
+    "label": "Point d'exclamation",
+    "icon": "pm201.fUNOWN_EXCLAMATION_POINT",
+    "released": true,
+    "shiny": true
+   },
+   {
+    "key": "question",
+    "label": "Point d'interrogation",
+    "icon": "pm201.fUNOWN_QUESTION_MARK",
+    "released": true,
+    "shiny": true
+   }
+  ],
+  "327": [
+   {
+    "key": "1",
+    "label": "Motif 1",
+    "icon": "pm327.f00",
+    "released": true,
+    "shiny": true
+   },
+   {
+    "key": "2",
+    "label": "Motif 2",
+    "icon": "pm327.f01",
+    "released": true,
+    "shiny": true
+   },
+   {
+    "key": "3",
+    "label": "Motif 3",
+    "icon": "pm327.f02",
+    "released": true,
+    "shiny": true
+   },
+   {
+    "key": "4",
+    "label": "Motif 4",
+    "icon": "pm327.f03",
+    "released": true,
+    "shiny": true
+   },
+   {
+    "key": "5",
+    "label": "Motif 5",
+    "icon": "pm327.f04",
+    "released": true,
+    "shiny": true
+   },
+   {
+    "key": "6",
+    "label": "Motif 6",
+    "icon": "pm327.f05",
+    "released": true,
+    "shiny": true
+   },
+   {
+    "key": "7",
+    "label": "Motif 7",
+    "icon": "pm327.f06",
+    "released": true,
+    "shiny": true
+   },
+   {
+    "key": "8",
+    "label": "Motif 8",
+    "icon": "pm327.f07",
+    "released": true,
+    "shiny": true
+   },
+   {
+    "key": "9",
+    "label": "Motif 9",
+    "icon": "pm327.f08",
+    "released": true,
+    "shiny": true
+   }
+  ]
+ }
+}

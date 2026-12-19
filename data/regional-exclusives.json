@@ -1,0 +1,543 @@
+{
+ "source": "https://pokemongohub.net/post/wiki/regional-pokemon-list/ (mis à jour le 11 décembre 2026)",
+ "_aide": "zone = où le Pokémon apparaît normalement. byForm = true si seules certaines formes sont régionales (l'espèce existe alors dans plusieurs zones). keys = clés d'entrées précises (formes régionales déjà gérées par l'app).",
+ "species": [
+  {
+   "dex": 83,
+   "zone": "Corée du Sud, Taïwan, Japon, Hong Kong"
+  },
+  {
+   "dex": 115,
+   "zone": "Australie"
+  },
+  {
+   "dex": 122,
+   "zone": "Europe"
+  },
+  {
+   "dex": 128,
+   "zone": "Amérique du Nord"
+  },
+  {
+   "dex": 214,
+   "zone": "Mexique, Amérique centrale et du Sud, sud de la Floride et du Texas"
+  },
+  {
+   "dex": 222,
+   "zone": "Côtes tropicales (entre 31° N et 26° S)"
+  },
+  {
+   "dex": 313,
+   "zone": "Europe, Asie, Australie"
+  },
+  {
+   "dex": 314,
+   "zone": "Amériques, Afrique"
+  },
+  {
+   "dex": 324,
+   "zone": "Asie de l'Ouest, du Sud et du Sud-Est, Inde"
+  },
+  {
+   "dex": 335,
+   "zone": "Europe, Asie, Australie"
+  },
+  {
+   "dex": 336,
+   "zone": "Amériques, Afrique"
+  },
+  {
+   "dex": 337,
+   "zone": "Hémisphère occidental"
+  },
+  {
+   "dex": 338,
+   "zone": "Hémisphère oriental"
+  },
+  {
+   "dex": 357,
+   "zone": "Afrique, Levant, Malte, sud de l'Espagne"
+  },
+  {
+   "dex": 369,
+   "zone": "Nouvelle-Zélande, Fidji, Nouvelle-Calédonie (UTC+13)"
+  },
+  {
+   "dex": 417,
+   "zone": "Régions arctiques : Alaska, nord du Canada, Russie"
+  },
+  {
+   "dex": 422,
+   "zone": "Mer Occident : hémisphère occidental · Mer Orient : hémisphère oriental",
+   "byForm": true
+  },
+  {
+   "dex": 423,
+   "zone": "Mer Occident : hémisphère occidental · Mer Orient : hémisphère oriental",
+   "byForm": true
+  },
+  {
+   "dex": 439,
+   "zone": "Œufs 5 km obtenus en Europe"
+  },
+  {
+   "dex": 441,
+   "zone": "Hémisphère Sud"
+  },
+  {
+   "dex": 455,
+   "zone": "Sud-est des États-Unis"
+  },
+  {
+   "dex": 480,
+   "zone": "Asie-Pacifique (raids, rare à l'état sauvage)"
+  },
+  {
+   "dex": 481,
+   "zone": "Europe, Moyen-Orient, Afrique, Inde (raids, rare à l'état sauvage)"
+  },
+  {
+   "dex": 482,
+   "zone": "Amériques, Groenland (raids, rare à l'état sauvage)"
+  },
+  {
+   "dex": 511,
+   "zone": "Asie-Pacifique"
+  },
+  {
+   "dex": 512,
+   "zone": "Asie-Pacifique (évolution de Feuillajou)"
+  },
+  {
+   "dex": 513,
+   "zone": "Europe, Moyen-Orient, Afrique, Inde"
+  },
+  {
+   "dex": 514,
+   "zone": "Europe, Moyen-Orient, Afrique, Inde (évolution de Flamajou)"
+  },
+  {
+   "dex": 515,
+   "zone": "Amériques, Groenland"
+  },
+  {
+   "dex": 516,
+   "zone": "Amériques, Groenland (évolution de Flotajou)"
+  },
+  {
+   "dex": 538,
+   "zone": "Amériques, Afrique"
+  },
+  {
+   "dex": 539,
+   "zone": "Europe, Asie, Australie"
+  },
+  {
+   "dex": 550,
+   "zone": "Motif rouge : hémisphère oriental · Motif bleu : hémisphère occidental",
+   "byForm": true
+  },
+  {
+   "dex": 556,
+   "zone": "Sud des États-Unis, Mexique, Amérique centrale, Caraïbes, Amérique du Sud"
+  },
+  {
+   "dex": 561,
+   "zone": "Égypte, Grèce"
+  },
+  {
+   "dex": 626,
+   "zone": "New York et ses environs"
+  },
+  {
+   "dex": 631,
+   "zone": "Europe, Asie, Australie"
+  },
+  {
+   "dex": 632,
+   "zone": "Amériques, Afrique"
+  },
+  {
+   "dex": 666,
+   "zone": "Motifs selon la région des Cartes postales épinglées",
+   "byForm": true
+  },
+  {
+   "dex": 669,
+   "zone": "Rouge : Europe, Moyen-Orient, Afrique · Jaune : Amériques · Bleue : Asie-Pacifique",
+   "byForm": true
+  },
+  {
+   "dex": 670,
+   "zone": "Rouge : Europe, Moyen-Orient, Afrique · Jaune : Amériques · Bleue : Asie-Pacifique",
+   "byForm": true
+  },
+  {
+   "dex": 671,
+   "zone": "Rouge : Europe, Moyen-Orient, Afrique · Jaune : Amériques · Bleue : Asie-Pacifique",
+   "byForm": true
+  },
+  {
+   "dex": 676,
+   "zone": "Certaines coupes seulement (Débutante, Diamant, Étoile, Reine, Kabuki, Pharaon)",
+   "byForm": true
+  },
+  {
+   "dex": 701,
+   "zone": "Mexique"
+  },
+  {
+   "dex": 707,
+   "zone": "France et zones frontalières (Luxembourg, ouest de la Suisse, sud-est de l'Angleterre)"
+  },
+  {
+   "dex": 741,
+   "zone": "Flamenco : Europe, Moyen-Orient, Afrique · Pom-Pom : Amériques · Hula : îles · Buyō : Asie-Pacifique",
+   "byForm": true
+  },
+  {
+   "dex": 764,
+   "zone": "Hawaï"
+  },
+  {
+   "dex": 774,
+   "zone": "Noyau rouge : hémisphère Nord · bleu : hémisphère Sud (pendant les Pluies de Météno)",
+   "byForm": true
+  },
+  {
+   "dex": 794,
+   "zone": "Amériques, Groenland (raids)"
+  },
+  {
+   "dex": 795,
+   "zone": "Europe, Moyen-Orient, Afrique, Inde (raids)"
+  },
+  {
+   "dex": 796,
+   "zone": "Asie-Pacifique (raids)"
+  },
+  {
+   "dex": 797,
+   "zone": "Hémisphère Sud (raids)"
+  },
+  {
+   "dex": 798,
+   "zone": "Hémisphère Nord (raids)"
+  },
+  {
+   "dex": 805,
+   "zone": "Hémisphère oriental (raids)"
+  },
+  {
+   "dex": 806,
+   "zone": "Hémisphère occidental (raids)"
+  },
+  {
+   "dex": 874,
+   "zone": "Royaume-Uni"
+  },
+  {
+   "dex": 931,
+   "zone": "Plumage vert : hémisphère oriental · bleu : hémisphère occidental",
+   "byForm": true
+  },
+  {
+   "dex": 978,
+   "zone": "Courbée : Europe, Moyen-Orient, Afrique · Affalée : Amériques · Raide : Asie-Pacifique",
+   "byForm": true
+  }
+ ],
+ "keys": [
+  {
+   "key": "128-paldea-blaze-breed",
+   "zone": "Hémisphère oriental"
+  },
+  {
+   "key": "128-paldea-aqua-breed",
+   "zone": "Hémisphère occidental"
+  },
+  {
+   "key": "128-paldea-combat-breed",
+   "zone": "Péninsule ibérique"
+  }
+ ],
+ "_variantes": "variants = toutes les formes disponibles dans Pokémon GO des espèces dont certaines formes sont régionales. Nom de forme PokeAPI (pokemon-form) et zone (null = partout). La première est la forme par défaut.",
+ "variants": {
+  "422": [
+   {
+    "form": "shellos-west",
+    "zone": "Hémisphère occidental"
+   },
+   {
+    "form": "shellos-east",
+    "zone": "Hémisphère oriental"
+   }
+  ],
+  "423": [
+   {
+    "form": "gastrodon-west",
+    "zone": "Hémisphère occidental"
+   },
+   {
+    "form": "gastrodon-east",
+    "zone": "Hémisphère oriental"
+   }
+  ],
+  "550": [
+   {
+    "form": "basculin-red-striped",
+    "zone": "Hémisphère oriental"
+   },
+   {
+    "form": "basculin-blue-striped",
+    "zone": "Hémisphère occidental"
+   },
+   {
+    "form": "basculin-white-striped",
+    "zone": null
+   }
+  ],
+  "666": [
+   {
+    "form": "vivillon-meadow",
+    "zone": "France, Italie"
+   },
+   {
+    "form": "vivillon-archipelago",
+    "zone": "Caraïbes, Afrique du Sud, sud de la Floride"
+   },
+   {
+    "form": "vivillon-continental",
+    "zone": "Argentine, Allemagne, Pologne, Danemark, Asie centrale"
+   },
+   {
+    "form": "vivillon-elegant",
+    "zone": "Japon"
+   },
+   {
+    "form": "vivillon-garden",
+    "zone": "Royaume-Uni, Irlande, Nouvelle-Zélande"
+   },
+   {
+    "form": "vivillon-high-plains",
+    "zone": "Ouest des États-Unis, Europe de l'Est"
+   },
+   {
+    "form": "vivillon-icy-snow",
+    "zone": "Groenland, nord du Canada, Norvège, Finlande, Suède"
+   },
+   {
+    "form": "vivillon-jungle",
+    "zone": "Colombie, nord de l'Amérique du Sud, Afrique centrale, Indonésie"
+   },
+   {
+    "form": "vivillon-marine",
+    "zone": "Chili, Grèce, Hongrie, Roumanie, Bulgarie, Espagne"
+   },
+   {
+    "form": "vivillon-modern",
+    "zone": "Est des États-Unis"
+   },
+   {
+    "form": "vivillon-monsoon",
+    "zone": "Asie du Sud-Est"
+   },
+   {
+    "form": "vivillon-ocean",
+    "zone": "Hawaï, Galápagos, Madagascar"
+   },
+   {
+    "form": "vivillon-polar",
+    "zone": "Alaska, Canada, sud de l'Argentine et du Chili, Norvège, Suède, Finlande"
+   },
+   {
+    "form": "vivillon-river",
+    "zone": "Égypte, Afrique du Sud, Australie-Méridionale"
+   },
+   {
+    "form": "vivillon-sandstorm",
+    "zone": "Moyen-Orient"
+   },
+   {
+    "form": "vivillon-savanna",
+    "zone": "Brésil, nord de l'Australie"
+   },
+   {
+    "form": "vivillon-sun",
+    "zone": "Mexique, Madagascar"
+   },
+   {
+    "form": "vivillon-tundra",
+    "zone": "Islande, sud de la Norvège, Suède, nord du Japon"
+   },
+   {
+    "form": "vivillon-fancy",
+    "zone": null,
+    "released": false
+   },
+   {
+    "form": "vivillon-poke-ball",
+    "zone": null,
+    "released": false
+   }
+  ],
+  "669": [
+   {
+    "form": "flabebe-red",
+    "zone": "Europe, Moyen-Orient, Afrique"
+   },
+   {
+    "form": "flabebe-yellow",
+    "zone": "Amériques, Groenland"
+   },
+   {
+    "form": "flabebe-blue",
+    "zone": "Asie-Pacifique"
+   },
+   {
+    "form": "flabebe-orange",
+    "zone": null
+   },
+   {
+    "form": "flabebe-white",
+    "zone": null
+   }
+  ],
+  "670": [
+   {
+    "form": "floette-red",
+    "zone": "Europe, Moyen-Orient, Afrique"
+   },
+   {
+    "form": "floette-yellow",
+    "zone": "Amériques, Groenland"
+   },
+   {
+    "form": "floette-blue",
+    "zone": "Asie-Pacifique"
+   },
+   {
+    "form": "floette-orange",
+    "zone": null
+   },
+   {
+    "form": "floette-white",
+    "zone": null
+   }
+  ],
+  "671": [
+   {
+    "form": "florges-red",
+    "zone": "Europe, Moyen-Orient, Afrique"
+   },
+   {
+    "form": "florges-yellow",
+    "zone": "Amériques, Groenland"
+   },
+   {
+    "form": "florges-blue",
+    "zone": "Asie-Pacifique"
+   },
+   {
+    "form": "florges-orange",
+    "zone": null
+   },
+   {
+    "form": "florges-white",
+    "zone": null
+   }
+  ],
+  "676": [
+   {
+    "form": "furfrou-natural",
+    "zone": null
+   },
+   {
+    "form": "furfrou-heart",
+    "zone": null
+   },
+   {
+    "form": "furfrou-star",
+    "zone": "Asie-Pacifique"
+   },
+   {
+    "form": "furfrou-diamond",
+    "zone": "Europe, Moyen-Orient, Afrique"
+   },
+   {
+    "form": "furfrou-debutante",
+    "zone": "Amériques"
+   },
+   {
+    "form": "furfrou-matron",
+    "zone": null
+   },
+   {
+    "form": "furfrou-dandy",
+    "zone": null
+   },
+   {
+    "form": "furfrou-la-reine",
+    "zone": "France"
+   },
+   {
+    "form": "furfrou-kabuki",
+    "zone": "Japon"
+   },
+   {
+    "form": "furfrou-pharaoh",
+    "zone": "Égypte"
+   }
+  ],
+  "741": [
+   {
+    "form": "oricorio-baile",
+    "zone": "Europe, Moyen-Orient, Afrique"
+   },
+   {
+    "form": "oricorio-pom-pom",
+    "zone": "Amériques"
+   },
+   {
+    "form": "oricorio-pau",
+    "zone": "Îles d'Afrique, d'Asie, du Pacifique et des Caraïbes"
+   },
+   {
+    "form": "oricorio-sensu",
+    "zone": "Asie-Pacifique"
+   }
+  ],
+  "931": [
+   {
+    "form": "squawkabilly-green-plumage",
+    "zone": "Hémisphère oriental"
+   },
+   {
+    "form": "squawkabilly-blue-plumage",
+    "zone": "Hémisphère occidental"
+   },
+   {
+    "form": "squawkabilly-yellow-plumage",
+    "zone": null
+   },
+   {
+    "form": "squawkabilly-white-plumage",
+    "zone": null
+   }
+  ],
+  "978": [
+   {
+    "form": "tatsugiri-curly",
+    "zone": "Europe, Moyen-Orient, Afrique"
+   },
+   {
+    "form": "tatsugiri-droopy",
+    "zone": "Amériques"
+   },
+   {
+    "form": "tatsugiri-stretchy",
+    "zone": "Asie-Pacifique"
+   }
+  ]
+ }
+}

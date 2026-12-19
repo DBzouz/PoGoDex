@@ -1,0 +1,31 @@
+{
+  "_aide": "Corrections manuelles appliquées après les données GO Hub. Numéros de Pokédex national.",
+  "shadowAllInGens": [
+    1
+  ],
+  "shadowAdd": [],
+  "shadowRemove": [
+    83,
+    115,
+    122,
+    128,
+    132,
+    151
+  ],
+  "releasedAdd": [
+    774,
+    946,
+    947
+  ],
+  "releasedRemove": [],
+  "shinyAdd": [],
+  "shinyRemove": [
+    774,
+    946,
+    947
+  ],
+  "_notes": {
+    "releasedAdd 774, 946, 947": "Météno, Virovent, Virevorreur : sortis d'après margxt.fr (liste du 19/12/2026, commentaire du 04/11/2026), GO Hub pas encore à jour. Choix validé le 19/12/2026.",
+    "shinyRemove 774, 946, 947": "Aucune source ne confirme leur version chromatique : on reste prudent."
+  }
+}

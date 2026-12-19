@@ -1,0 +1,1687 @@
+{
+ "source": "https://db.pokemongohub.net/fr/tools/pokedex (pages /fr/pokedex/<region>, colonnes Chromatique et Sortie)",
+ "extractedAt": "2026-12-19",
+ "notReleased": [
+  489,
+  490,
+  493,
+  746,
+  772,
+  773,
+  774,
+  801,
+  833,
+  834,
+  868,
+  869,
+  871,
+  875,
+  878,
+  879,
+  880,
+  881,
+  882,
+  883,
+  896,
+  897,
+  898,
+  902,
+  946,
+  947,
+  951,
+  952,
+  953,
+  954,
+  963,
+  964,
+  967,
+  976,
+  981,
+  984,
+  985,
+  986,
+  987,
+  988,
+  989,
+  990,
+  991,
+  992,
+  993,
+  994,
+  995,
+  1001,
+  1002,
+  1003,
+  1004,
+  1005,
+  1006,
+  1007,
+  1008,
+  1009,
+  1010,
+  1014,
+  1015,
+  1016,
+  1017,
+  1018,
+  1020,
+  1021,
+  1022,
+  1023,
+  1024,
+  1025
+ ],
+ "noShiny": [
+  494,
+  718,
+  720,
+  721,
+  764,
+  778,
+  789,
+  790,
+  802,
+  803,
+  804,
+  807,
+  824,
+  825,
+  826,
+  829,
+  830,
+  835,
+  836,
+  837,
+  838,
+  839,
+  840,
+  841,
+  842,
+  843,
+  844,
+  845,
+  846,
+  847,
+  852,
+  853,
+  874,
+  885,
+  886,
+  887,
+  890,
+  891,
+  892,
+  893,
+  905,
+  917,
+  918,
+  931,
+  932,
+  933,
+  934,
+  940,
+  941,
+  942,
+  943,
+  950,
+  955,
+  956,
+  969,
+  970,
+  978,
+  1011,
+  1012,
+  1013,
+  1019
+ ],
+ "dynamax": [
+  1,
+  2,
+  3,
+  4,
+  5,
+  6,
+  7,
+  8,
+  9,
+  10,
+  11,
+  12,
+  58,
+  59,
+  63,
+  64,
+  65,
+  66,
+  67,
+  68,
+  92,
+  93,
+  94,
+  98,
+  99,
+  106,
+  107,
+  111,
+  112,
+  113,
+  125,
+  129,
+  130,
+  131,
+  133,
+  134,
+  135,
+  136,
+  138,
+  139,
+  140,
+  141,
+  144,
+  145,
+  146,
+  163,
+  164,
+  196,
+  197,
+  213,
+  215,
+  237,
+  242,
+  243,
+  244,
+  245,
+  249,
+  250,
+  280,
+  281,
+  282,
+  302,
+  320,
+  321,
+  328,
+  329,
+  330,
+  349,
+  350,
+  363,
+  364,
+  365,
+  374,
+  375,
+  376,
+  377,
+  378,
+  379,
+  380,
+  381,
+  461,
+  464,
+  466,
+  470,
+  471,
+  475,
+  480,
+  481,
+  482,
+  483,
+  484,
+  519,
+  520,
+  521,
+  524,
+  525,
+  526,
+  527,
+  528,
+  529,
+  530,
+  554,
+  555,
+  568,
+  569,
+  615,
+  633,
+  634,
+  635,
+  686,
+  687,
+  700,
+  761,
+  762,
+  763,
+  766,
+  780,
+  808,
+  809,
+  810,
+  811,
+  812,
+  813,
+  814,
+  815,
+  816,
+  817,
+  818,
+  819,
+  820,
+  821,
+  822,
+  823,
+  831,
+  832,
+  850,
+  851,
+  856,
+  857,
+  858,
+  870,
+  884,
+  891,
+  895
+ ],
+ "gigantamax": [
+  {
+   "dex": 3,
+   "variant": "Gigantamax",
+   "name": "Florizarre Gigamax",
+   "shiny": true,
+   "released": true
+  },
+  {
+   "dex": 6,
+   "variant": "Gigantamax",
+   "name": "Dracaufeu Gigamax",
+   "shiny": true,
+   "released": true
+  },
+  {
+   "dex": 9,
+   "variant": "Gigantamax",
+   "name": "Tortank Gigamax",
+   "shiny": true,
+   "released": true
+  },
+  {
+   "dex": 12,
+   "variant": "Gigantamax",
+   "name": "Papilusion Gigamax",
+   "shiny": true,
+   "released": true
+  },
+  {
+   "dex": 52,
+   "variant": "Gigantamax",
+   "name": "Miaouss Gigamax",
+   "shiny": true,
+   "released": true
+  },
+  {
+   "dex": 68,
+   "variant": "Gigantamax",
+   "name": "Mackogneur Gigamax",
+   "shiny": true,
+   "released": true
+  },
+  {
+   "dex": 94,
+   "variant": "Gigantamax",
+   "name": "Ectoplasma Gigamax",
+   "shiny": true,
+   "released": true
+  },
+  {
+   "dex": 99,
+   "variant": "Gigantamax",
+   "name": "Krabboss Gigamax",
+   "shiny": true,
+   "released": true
+  },
+  {
+   "dex": 131,
+   "variant": "Gigantamax",
+   "name": "Lokhlass Gigamax",
+   "shiny": true,
+   "released": true
+  },
+  {
+   "dex": 133,
+   "variant": "Gigantamax",
+   "name": "Évoli Gigamax",
+   "shiny": false,
+   "released": false
+  },
+  {
+   "dex": 143,
+   "variant": "Gigantamax",
+   "name": "Ronflex Gigamax",
+   "shiny": true,
+   "released": true
+  },
+  {
+   "dex": 569,
+   "variant": "Gigantamax",
+   "name": "Miasmax Gigamax",
+   "shiny": true,
+   "released": true
+  },
+  {
+   "dex": 809,
+   "variant": "Gigantamax",
+   "name": "Melmetal Gigamax",
+   "shiny": true,
+   "released": true
+  },
+  {
+   "dex": 812,
+   "variant": "Gigantamax",
+   "name": "Gorythmic Gigamax",
+   "shiny": true,
+   "released": true
+  },
+  {
+   "dex": 815,
+   "variant": "Gigantamax",
+   "name": "Pyrobut Gigamax",
+   "shiny": false,
+   "released": true
+  },
+  {
+   "dex": 818,
+   "variant": "Gigantamax",
+   "name": "Lézargus Gigamax",
+   "shiny": true,
+   "released": true
+  },
+  {
+   "dex": 823,
+   "variant": "Gigantamax",
+   "name": "Corvaillus Gigamax",
+   "shiny": false,
+   "released": false
+  },
+  {
+   "dex": 826,
+   "variant": "Gigantamax",
+   "name": "Astronelle Gigamax",
+   "shiny": false,
+   "released": false
+  },
+  {
+   "dex": 834,
+   "variant": "Gigantamax",
+   "name": "Torgamord Gigamax",
+   "shiny": false,
+   "released": false
+  },
+  {
+   "dex": 839,
+   "variant": "Gigantamax",
+   "name": "Monthracite Gigamax",
+   "shiny": false,
+   "released": false
+  },
+  {
+   "dex": 841,
+   "variant": "Gigantamax",
+   "name": "Pomdrapi Gigamax",
+   "shiny": false,
+   "released": false
+  },
+  {
+   "dex": 842,
+   "variant": "Gigantamax",
+   "name": "Dratatin Gigamax",
+   "shiny": false,
+   "released": false
+  },
+  {
+   "dex": 844,
+   "variant": "Gigantamax",
+   "name": "Dunaconda Gigamax",
+   "shiny": false,
+   "released": false
+  },
+  {
+   "dex": 849,
+   "variant": "Gigantamax",
+   "name": "Salarsen Gigamax",
+   "shiny": true,
+   "released": true
+  },
+  {
+   "dex": 851,
+   "variant": "Gigantamax",
+   "name": "Scolocendre Gigamax",
+   "shiny": false,
+   "released": false
+  },
+  {
+   "dex": 858,
+   "variant": "Gigantamax",
+   "name": "Sorcilence Gigamax",
+   "shiny": false,
+   "released": false
+  },
+  {
+   "dex": 861,
+   "variant": "Gigantamax",
+   "name": "Angoliath Gigamax",
+   "shiny": true,
+   "released": true
+  },
+  {
+   "dex": 869,
+   "variant": "Gigantamax",
+   "name": "Charmilly Gigamax",
+   "shiny": false,
+   "released": false
+  },
+  {
+   "dex": 879,
+   "variant": "Gigantamax",
+   "name": "Pachyradjah Gigamax",
+   "shiny": false,
+   "released": false
+  },
+  {
+   "dex": 884,
+   "variant": "Gigantamax",
+   "name": "Duralugon Gigamax",
+   "shiny": true,
+   "released": true
+  },
+  {
+   "dex": 892,
+   "variant": "Gigantamax_Rapid_Strike",
+   "name": "Shifours (Style Mille Poings) Gigamax",
+   "shiny": false,
+   "released": false
+  },
+  {
+   "dex": 892,
+   "variant": "Gigantamax_Single_Strike",
+   "name": "Shifours (Style Poing Final) Gigamax",
+   "shiny": false,
+   "released": false
+  }
+ ],
+ "mega": [
+  {
+   "dex": 3,
+   "variant": "Mega",
+   "name": "Méga-Florizarre",
+   "shiny": true,
+   "released": true
+  },
+  {
+   "dex": 6,
+   "variant": "Mega_X",
+   "name": "Méga-Dracaufeu X",
+   "shiny": true,
+   "released": true
+  },
+  {
+   "dex": 6,
+   "variant": "Mega_Y",
+   "name": "Méga-Dracaufeu Y",
+   "shiny": true,
+   "released": true
+  },
+  {
+   "dex": 9,
+   "variant": "Mega",
+   "name": "Méga-Tortank",
+   "shiny": true,
+   "released": true
+  },
+  {
+   "dex": 15,
+   "variant": "Mega",
+   "name": "Méga-Dardargnan",
+   "shiny": true,
+   "released": true
+  },
+  {
+   "dex": 18,
+   "variant": "Mega",
+   "name": "Méga-Roucarnage",
+   "shiny": true,
+   "released": true
+  },
+  {
+   "dex": 26,
+   "variant": "Mega_X",
+   "name": "Méga-Raichu X",
+   "shiny": true,
+   "released": true
+  },
+  {
+   "dex": 26,
+   "variant": "Mega_Y",
+   "name": "Méga-Raichu Y",
+   "shiny": true,
+   "released": true
+  },
+  {
+   "dex": 36,
+   "variant": "Mega",
+   "name": "Méga-Mélodelfe",
+   "shiny": true,
+   "released": true
+  },
+  {
+   "dex": 65,
+   "variant": "Mega",
+   "name": "Méga-Alakazam",
+   "shiny": true,
+   "released": true
+  },
+  {
+   "dex": 71,
+   "variant": "Mega",
+   "name": "Méga-Empiflor",
+   "shiny": true,
+   "released": true
+  },
+  {
+   "dex": 80,
+   "variant": "Mega",
+   "name": "Méga-Flagadoss",
+   "shiny": true,
+   "released": true
+  },
+  {
+   "dex": 94,
+   "variant": "Mega",
+   "name": "Méga-Ectoplasma",
+   "shiny": true,
+   "released": true
+  },
+  {
+   "dex": 115,
+   "variant": "Mega",
+   "name": "Méga-Kangourex",
+   "shiny": true,
+   "released": true
+  },
+  {
+   "dex": 121,
+   "variant": "Mega",
+   "name": "Méga-Staross",
+   "shiny": true,
+   "released": true
+  },
+  {
+   "dex": 127,
+   "variant": "Mega",
+   "name": "Méga-Scarabrute",
+   "shiny": true,
+   "released": true
+  },
+  {
+   "dex": 130,
+   "variant": "Mega",
+   "name": "Méga-Léviator",
+   "shiny": true,
+   "released": true
+  },
+  {
+   "dex": 142,
+   "variant": "Mega",
+   "name": "Méga-Ptéra",
+   "shiny": true,
+   "released": true
+  },
+  {
+   "dex": 149,
+   "variant": "Mega",
+   "name": "Méga-Dracolosse",
+   "shiny": true,
+   "released": true
+  },
+  {
+   "dex": 150,
+   "variant": "Mega_X",
+   "name": "Méga-Mewtwo X",
+   "shiny": true,
+   "released": true
+  },
+  {
+   "dex": 150,
+   "variant": "Mega_Y",
+   "name": "Méga-Mewtwo Y",
+   "shiny": true,
+   "released": true
+  },
+  {
+   "dex": 154,
+   "variant": "Mega",
+   "name": "Méga-Méganium",
+   "shiny": false,
+   "released": false
+  },
+  {
+   "dex": 160,
+   "variant": "Mega",
+   "name": "Méga-Aligatueur",
+   "shiny": false,
+   "released": false
+  },
+  {
+   "dex": 181,
+   "variant": "Mega",
+   "name": "Méga-Pharamp",
+   "shiny": true,
+   "released": true
+  },
+  {
+   "dex": 208,
+   "variant": "Mega",
+   "name": "Méga-Steelix",
+   "shiny": true,
+   "released": true
+  },
+  {
+   "dex": 212,
+   "variant": "Mega",
+   "name": "Méga-Cizayox",
+   "shiny": true,
+   "released": true
+  },
+  {
+   "dex": 214,
+   "variant": "Mega",
+   "name": "Méga-Scarhino",
+   "shiny": true,
+   "released": true
+  },
+  {
+   "dex": 227,
+   "variant": "Mega",
+   "name": "Méga-Airmure",
+   "shiny": true,
+   "released": true
+  },
+  {
+   "dex": 229,
+   "variant": "Mega",
+   "name": "Méga-Démolosse",
+   "shiny": true,
+   "released": true
+  },
+  {
+   "dex": 248,
+   "variant": "Mega",
+   "name": "Méga-Tyranocif",
+   "shiny": true,
+   "released": true
+  },
+  {
+   "dex": 254,
+   "variant": "Mega",
+   "name": "Méga-Jungko",
+   "shiny": true,
+   "released": true
+  },
+  {
+   "dex": 257,
+   "variant": "Mega",
+   "name": "Méga-Braségali",
+   "shiny": true,
+   "released": true
+  },
+  {
+   "dex": 260,
+   "variant": "Mega",
+   "name": "Méga-Laggron",
+   "shiny": true,
+   "released": true
+  },
+  {
+   "dex": 282,
+   "variant": "Mega",
+   "name": "Méga-Gardevoir",
+   "shiny": true,
+   "released": true
+  },
+  {
+   "dex": 302,
+   "variant": "Mega",
+   "name": "Méga-Ténéfix",
+   "shiny": true,
+   "released": true
+  },
+  {
+   "dex": 303,
+   "variant": "Mega",
+   "name": "Méga-Mysdibule",
+   "shiny": true,
+   "released": true
+  },
+  {
+   "dex": 306,
+   "variant": "Mega",
+   "name": "Méga-Galeking",
+   "shiny": true,
+   "released": true
+  },
+  {
+   "dex": 308,
+   "variant": "Mega",
+   "name": "Méga-Charmina",
+   "shiny": true,
+   "released": true
+  },
+  {
+   "dex": 310,
+   "variant": "Mega",
+   "name": "Méga-Élecsprint",
+   "shiny": true,
+   "released": true
+  },
+  {
+   "dex": 319,
+   "variant": "Mega",
+   "name": "Méga-Sharpedo",
+   "shiny": true,
+   "released": true
+  },
+  {
+   "dex": 323,
+   "variant": "Mega",
+   "name": "Méga-Camérupt",
+   "shiny": true,
+   "released": true
+  },
+  {
+   "dex": 334,
+   "variant": "Mega",
+   "name": "Méga-Altaria",
+   "shiny": true,
+   "released": true
+  },
+  {
+   "dex": 354,
+   "variant": "Mega",
+   "name": "Méga-Branette",
+   "shiny": true,
+   "released": true
+  },
+  {
+   "dex": 358,
+   "variant": "Mega",
+   "name": "Méga-Éoko",
+   "shiny": false,
+   "released": false
+  },
+  {
+   "dex": 359,
+   "variant": "Mega",
+   "name": "Méga-Absol",
+   "shiny": true,
+   "released": true
+  },
+  {
+   "dex": 359,
+   "variant": "Mega_Z",
+   "name": "Méga-Absol Z",
+   "shiny": false,
+   "released": false
+  },
+  {
+   "dex": 362,
+   "variant": "Mega",
+   "name": "Méga-Oniglali",
+   "shiny": true,
+   "released": true
+  },
+  {
+   "dex": 373,
+   "variant": "Mega",
+   "name": "Méga-Drattak",
+   "shiny": true,
+   "released": true
+  },
+  {
+   "dex": 376,
+   "variant": "Mega",
+   "name": "Méga-Métalosse",
+   "shiny": true,
+   "released": true
+  },
+  {
+   "dex": 380,
+   "variant": "Mega",
+   "name": "Méga-Latias",
+   "shiny": true,
+   "released": true
+  },
+  {
+   "dex": 381,
+   "variant": "Mega",
+   "name": "Méga-Latios",
+   "shiny": true,
+   "released": true
+  },
+  {
+   "dex": 382,
+   "variant": "Primal",
+   "name": "Primo-Kyogre",
+   "shiny": true,
+   "released": true
+  },
+  {
+   "dex": 383,
+   "variant": "Primal",
+   "name": "Primo-Groudon",
+   "shiny": true,
+   "released": true
+  },
+  {
+   "dex": 384,
+   "variant": "Mega",
+   "name": "Méga-Rayquaza",
+   "shiny": true,
+   "released": true
+  },
+  {
+   "dex": 398,
+   "variant": "Mega",
+   "name": "Méga-Étouraptor",
+   "shiny": true,
+   "released": true
+  },
+  {
+   "dex": 428,
+   "variant": "Mega",
+   "name": "Méga-Lockpin",
+   "shiny": true,
+   "released": true
+  },
+  {
+   "dex": 445,
+   "variant": "Mega",
+   "name": "Méga-Carchacrok",
+   "shiny": true,
+   "released": true
+  },
+  {
+   "dex": 445,
+   "variant": "Mega_Z",
+   "name": "Méga-Carchacrok Z",
+   "shiny": false,
+   "released": false
+  },
+  {
+   "dex": 448,
+   "variant": "Mega",
+   "name": "Méga-Lucario",
+   "shiny": true,
+   "released": true
+  },
+  {
+   "dex": 448,
+   "variant": "Mega_Z",
+   "name": "Méga-Lucario Z",
+   "shiny": false,
+   "released": false
+  },
+  {
+   "dex": 460,
+   "variant": "Mega",
+   "name": "Méga-Blizzaroi",
+   "shiny": true,
+   "released": true
+  },
+  {
+   "dex": 475,
+   "variant": "Mega",
+   "name": "Méga-Gallame",
+   "shiny": true,
+   "released": true
+  },
+  {
+   "dex": 478,
+   "variant": "Mega",
+   "name": "Méga-Momartik",
+   "shiny": false,
+   "released": false
+  },
+  {
+   "dex": 485,
+   "variant": "Mega",
+   "name": "Méga-Heatran",
+   "shiny": false,
+   "released": false
+  },
+  {
+   "dex": 491,
+   "variant": "Mega",
+   "name": "Méga-Darkrai",
+   "shiny": false,
+   "released": false
+  },
+  {
+   "dex": 500,
+   "variant": "Mega",
+   "name": "Méga-Roitiflam",
+   "shiny": false,
+   "released": false
+  },
+  {
+   "dex": 530,
+   "variant": "Mega",
+   "name": "Méga-Minotaupe",
+   "shiny": false,
+   "released": false
+  },
+  {
+   "dex": 531,
+   "variant": "Mega",
+   "name": "Méga-Nanméouïe",
+   "shiny": true,
+   "released": true
+  },
+  {
+   "dex": 545,
+   "variant": "Mega",
+   "name": "Méga-Brutapode",
+   "shiny": false,
+   "released": false
+  },
+  {
+   "dex": 560,
+   "variant": "Mega",
+   "name": "Méga-Baggaïd",
+   "shiny": false,
+   "released": false
+  },
+  {
+   "dex": 604,
+   "variant": "Mega",
+   "name": "Méga-Ohmassacre",
+   "shiny": false,
+   "released": false
+  },
+  {
+   "dex": 609,
+   "variant": "Mega",
+   "name": "Méga-Lugulabre",
+   "shiny": true,
+   "released": true
+  },
+  {
+   "dex": 623,
+   "variant": "Mega",
+   "name": "Méga-Golemastoc",
+   "shiny": false,
+   "released": false
+  },
+  {
+   "dex": 652,
+   "variant": "Mega",
+   "name": "Méga-Blindépique",
+   "shiny": true,
+   "released": true
+  },
+  {
+   "dex": 655,
+   "variant": "Mega",
+   "name": "Méga-Goupelin",
+   "shiny": true,
+   "released": true
+  },
+  {
+   "dex": 658,
+   "variant": "Mega",
+   "name": "Méga-Amphinobi",
+   "shiny": true,
+   "released": true
+  },
+  {
+   "dex": 668,
+   "variant": "Mega",
+   "name": "Méga-Némélios",
+   "shiny": false,
+   "released": false
+  },
+  {
+   "dex": 670,
+   "variant": "Mega_Eternal",
+   "name": "Méga-Floette Éternelle",
+   "shiny": false,
+   "released": false
+  },
+  {
+   "dex": 678,
+   "variant": "Mega",
+   "name": "Méga-Mistigrix",
+   "shiny": false,
+   "released": false
+  },
+  {
+   "dex": 687,
+   "variant": "Mega",
+   "name": "Méga-Sepiatroce",
+   "shiny": true,
+   "released": true
+  },
+  {
+   "dex": 689,
+   "variant": "Mega",
+   "name": "Méga-Golgopathe",
+   "shiny": false,
+   "released": false
+  },
+  {
+   "dex": 691,
+   "variant": "Mega",
+   "name": "Méga-Kravarech",
+   "shiny": false,
+   "released": false
+  },
+  {
+   "dex": 701,
+   "variant": "Mega",
+   "name": "Méga-Brutalibré",
+   "shiny": false,
+   "released": false
+  },
+  {
+   "dex": 718,
+   "variant": "Mega",
+   "name": "Méga-Zygarde",
+   "shiny": false,
+   "released": false
+  },
+  {
+   "dex": 719,
+   "variant": "Mega",
+   "name": "Méga-Diancie",
+   "shiny": true,
+   "released": true
+  },
+  {
+   "dex": 740,
+   "variant": "Mega",
+   "name": "Méga-Crabominable",
+   "shiny": false,
+   "released": false
+  },
+  {
+   "dex": 768,
+   "variant": "Mega",
+   "name": "Méga-Sarmuraï",
+   "shiny": false,
+   "released": false
+  },
+  {
+   "dex": 780,
+   "variant": "Mega",
+   "name": "Méga-Draïeul",
+   "shiny": false,
+   "released": false
+  },
+  {
+   "dex": 801,
+   "variant": "Mega",
+   "name": "Méga-Magearna",
+   "shiny": false,
+   "released": false
+  },
+  {
+   "dex": 801,
+   "variant": "Mega_Original_Color",
+   "name": "Méga-Magearna (Couleur d'Origine)",
+   "shiny": false,
+   "released": false
+  },
+  {
+   "dex": 807,
+   "variant": "Mega",
+   "name": "Méga-Zeraora",
+   "shiny": false,
+   "released": false
+  },
+  {
+   "dex": 870,
+   "variant": "Mega",
+   "name": "Méga-Hexadron",
+   "shiny": true,
+   "released": true
+  },
+  {
+   "dex": 952,
+   "variant": "Mega",
+   "name": "Méga-Scovilain",
+   "shiny": false,
+   "released": false
+  },
+  {
+   "dex": 970,
+   "variant": "Mega",
+   "name": "Méga-Floréclat",
+   "shiny": false,
+   "released": false
+  },
+  {
+   "dex": 978,
+   "variant": "Mega_Curly_Form",
+   "name": "Méga-Nigirigon (Forme Courbée)",
+   "shiny": false,
+   "released": false
+  },
+  {
+   "dex": 978,
+   "variant": "Mega_Droopy_Form",
+   "name": "Méga-Nigirigon (Forme Affalée)",
+   "shiny": false,
+   "released": false
+  },
+  {
+   "dex": 978,
+   "variant": "Mega_Stretchy_Form",
+   "name": "Méga-Nigirigon (Forme Raide)",
+   "shiny": false,
+   "released": false
+  },
+  {
+   "dex": 998,
+   "variant": "Mega",
+   "name": "Méga-Glaivodo",
+   "shiny": false,
+   "released": false
+  }
+ ],
+ "bestShadows": [
+  6,
+  59,
+  65,
+  68,
+  76,
+  94,
+  99,
+  103,
+  112,
+  130,
+  142,
+  144,
+  145,
+  146,
+  149,
+  150,
+  157,
+  160,
+  210,
+  229,
+  232,
+  243,
+  244,
+  248,
+  249,
+  250,
+  257,
+  260,
+  282,
+  297,
+  306,
+  330,
+  342,
+  348,
+  359,
+  373,
+  376,
+  377,
+  380,
+  381,
+  382,
+  383,
+  389,
+  392,
+  395,
+  398,
+  405,
+  409,
+  426,
+  429,
+  430,
+  445,
+  450,
+  461,
+  462,
+  464,
+  466,
+  467,
+  473,
+  475,
+  483,
+  484,
+  485,
+  486,
+  491,
+  500,
+  503,
+  521,
+  526,
+  530,
+  534,
+  558,
+  567,
+  609,
+  612,
+  623,
+  635,
+  643,
+  644,
+  655,
+  658,
+  697,
+  699,
+  709,
+  733,
+  738,
+  768,
+  770,
+  865,
+  866,
+  901,
+  904,
+  979
+ ],
+ "regional": [
+  {
+   "dex": 19,
+   "variant": "Alola",
+   "name": "Rattata d'Alola",
+   "shiny": true
+  },
+  {
+   "dex": 20,
+   "variant": "Alola",
+   "name": "Rattatac d'Alola",
+   "shiny": true
+  },
+  {
+   "dex": 26,
+   "variant": "Alola",
+   "name": "Raichu d'Alola",
+   "shiny": true
+  },
+  {
+   "dex": 27,
+   "variant": "Alola",
+   "name": "Sabelette d'Alola",
+   "shiny": true
+  },
+  {
+   "dex": 28,
+   "variant": "Alola",
+   "name": "Sablaireau d'Alola",
+   "shiny": true
+  },
+  {
+   "dex": 37,
+   "variant": "Alola",
+   "name": "Goupix d'Alola",
+   "shiny": true
+  },
+  {
+   "dex": 38,
+   "variant": "Alola",
+   "name": "Feunard d'Alola",
+   "shiny": true
+  },
+  {
+   "dex": 50,
+   "variant": "Alola",
+   "name": "Taupiqueur d'Alola",
+   "shiny": true
+  },
+  {
+   "dex": 51,
+   "variant": "Alola",
+   "name": "Triopikeur d'Alola",
+   "shiny": true
+  },
+  {
+   "dex": 52,
+   "variant": "Alola",
+   "name": "Miaouss d'Alola",
+   "shiny": true
+  },
+  {
+   "dex": 52,
+   "variant": "Galarian",
+   "name": "Miaouss de Galar",
+   "shiny": true
+  },
+  {
+   "dex": 53,
+   "variant": "Alola",
+   "name": "Persian d'Alola",
+   "shiny": true
+  },
+  {
+   "dex": 58,
+   "variant": "Hisuian",
+   "name": "Caninos de Hisui",
+   "shiny": true
+  },
+  {
+   "dex": 59,
+   "variant": "Hisuian",
+   "name": "Arcanin de Hisui",
+   "shiny": true
+  },
+  {
+   "dex": 74,
+   "variant": "Alola",
+   "name": "Racaillou d'Alola",
+   "shiny": true
+  },
+  {
+   "dex": 75,
+   "variant": "Alola",
+   "name": "Gravalanch d'Alola",
+   "shiny": true
+  },
+  {
+   "dex": 76,
+   "variant": "Alola",
+   "name": "Grolem d'Alola",
+   "shiny": true
+  },
+  {
+   "dex": 77,
+   "variant": "Galarian",
+   "name": "Ponyta de Galar",
+   "shiny": true
+  },
+  {
+   "dex": 78,
+   "variant": "Galarian",
+   "name": "Galopa de Galar",
+   "shiny": true
+  },
+  {
+   "dex": 79,
+   "variant": "Galarian",
+   "name": "Ramoloss de Galar",
+   "shiny": true
+  },
+  {
+   "dex": 80,
+   "variant": "Galarian",
+   "name": "Flagadoss de Galar",
+   "shiny": true
+  },
+  {
+   "dex": 83,
+   "variant": "Galarian",
+   "name": "Canarticho de Galar",
+   "shiny": true
+  },
+  {
+   "dex": 88,
+   "variant": "Alola",
+   "name": "Tadmorv d'Alola",
+   "shiny": true
+  },
+  {
+   "dex": 89,
+   "variant": "Alola",
+   "name": "Grotadmorv d'Alola",
+   "shiny": true
+  },
+  {
+   "dex": 100,
+   "variant": "Hisuian",
+   "name": "Voltorbe de Hisui",
+   "shiny": true
+  },
+  {
+   "dex": 101,
+   "variant": "Hisuian",
+   "name": "Électrode de Hisui",
+   "shiny": true
+  },
+  {
+   "dex": 103,
+   "variant": "Alola",
+   "name": "Noadkoko d'Alola",
+   "shiny": true
+  },
+  {
+   "dex": 105,
+   "variant": "Alola",
+   "name": "Ossatueur d'Alola",
+   "shiny": true
+  },
+  {
+   "dex": 110,
+   "variant": "Galarian",
+   "name": "Smogogo de Galar",
+   "shiny": true
+  },
+  {
+   "dex": 122,
+   "variant": "Galarian",
+   "name": "M. Mime de Galar",
+   "shiny": true
+  },
+  {
+   "dex": 128,
+   "variant": "Paldean_Aqua_Breed",
+   "name": "Tauros de Paldea (Race Aquatique)",
+   "shiny": true
+  },
+  {
+   "dex": 128,
+   "variant": "Paldean_Blaze_Breed",
+   "name": "Tauros de Paldea (Race Flamboyante)",
+   "shiny": true
+  },
+  {
+   "dex": 128,
+   "variant": "Paldean_Combat_Breed",
+   "name": "Tauros de Paldea (Race Combative)",
+   "shiny": true
+  },
+  {
+   "dex": 144,
+   "variant": "Galarian",
+   "name": "Artikodin de Galar",
+   "shiny": true
+  },
+  {
+   "dex": 145,
+   "variant": "Galarian",
+   "name": "Électhor de Galar",
+   "shiny": true
+  },
+  {
+   "dex": 146,
+   "variant": "Galarian",
+   "name": "Sulfura de Galar",
+   "shiny": true
+  },
+  {
+   "dex": 157,
+   "variant": "Hisuian",
+   "name": "Typhlosion de Hisui",
+   "shiny": true
+  },
+  {
+   "dex": 194,
+   "variant": "Paldea",
+   "name": "Axoloto de Paldea",
+   "shiny": true
+  },
+  {
+   "dex": 199,
+   "variant": "Galarian",
+   "name": "Roigada de Galar",
+   "shiny": true
+  },
+  {
+   "dex": 211,
+   "variant": "Hisuian",
+   "name": "Qwilfish de Hisui",
+   "shiny": true
+  },
+  {
+   "dex": 215,
+   "variant": "Hisuian",
+   "name": "Farfuret de Hisui",
+   "shiny": true
+  },
+  {
+   "dex": 222,
+   "variant": "Galarian",
+   "name": "Corayon de Galar",
+   "shiny": true
+  },
+  {
+   "dex": 263,
+   "variant": "Galarian",
+   "name": "Zigzaton de Galar",
+   "shiny": true
+  },
+  {
+   "dex": 264,
+   "variant": "Galarian",
+   "name": "Linéon de Galar",
+   "shiny": true
+  },
+  {
+   "dex": 503,
+   "variant": "Hisuian",
+   "name": "Clamiral de Hisui",
+   "shiny": true
+  },
+  {
+   "dex": 549,
+   "variant": "Hisuian",
+   "name": "Fragilady de Hisui",
+   "shiny": true
+  },
+  {
+   "dex": 554,
+   "variant": "Galarian",
+   "name": "Darumarond de Galar",
+   "shiny": true
+  },
+  {
+   "dex": 555,
+   "variant": "Galarian_Standard",
+   "name": "Darumacho de Galar (Mode Normal)",
+   "shiny": true
+  },
+  {
+   "dex": 562,
+   "variant": "Galarian",
+   "name": "Tutafeh de Galar",
+   "shiny": true
+  },
+  {
+   "dex": 570,
+   "variant": "Hisuian",
+   "name": "Zorua de Hisui",
+   "shiny": false
+  },
+  {
+   "dex": 571,
+   "variant": "Hisuian",
+   "name": "Zoroark de Hisui",
+   "shiny": false
+  },
+  {
+   "dex": 618,
+   "variant": "Galarian",
+   "name": "Limonde de Galar",
+   "shiny": true
+  },
+  {
+   "dex": 628,
+   "variant": "Hisuian",
+   "name": "Gueriaigle de Hisui",
+   "shiny": true
+  },
+  {
+   "dex": 705,
+   "variant": "Hisuian",
+   "name": "Colimucus de Hisui",
+   "shiny": true
+  },
+  {
+   "dex": 706,
+   "variant": "Hisuian",
+   "name": "Muplodocus de Hisui",
+   "shiny": true
+  },
+  {
+   "dex": 713,
+   "variant": "Hisuian",
+   "name": "Séracrawl de Hisui",
+   "shiny": true
+  },
+  {
+   "dex": 724,
+   "variant": "Hisuian",
+   "name": "Archéduc de Hisui",
+   "shiny": true
+  }
+ ],
+ "fusion": [
+  {
+   "dex": 646,
+   "variant": "Black",
+   "name": "Kyurem Noir",
+   "shiny": true,
+   "released": true
+  },
+  {
+   "dex": 646,
+   "variant": "White",
+   "name": "Kyurem Blanc",
+   "shiny": true,
+   "released": true
+  },
+  {
+   "dex": 800,
+   "variant": "Dawn_Wings",
+   "name": "Necrozma Ailes de l'Aurore",
+   "shiny": true,
+   "released": true
+  },
+  {
+   "dex": 800,
+   "variant": "Dusk_Mane",
+   "name": "Necrozma Crinière du Couchant",
+   "shiny": true,
+   "released": true
+  },
+  {
+   "dex": 800,
+   "variant": "Ultra",
+   "name": "Ultra-Necrozma",
+   "shiny": false,
+   "released": false
+  },
+  {
+   "dex": 898,
+   "variant": "Ice_Rider",
+   "name": "Sylveroy Cavalier du Froid",
+   "shiny": false,
+   "released": false
+  },
+  {
+   "dex": 898,
+   "variant": "Shadow_Rider",
+   "name": "Sylveroy Cavalier d'Effroi",
+   "shiny": false,
+   "released": false
+  }
+ ]
+}

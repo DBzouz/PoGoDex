@@ -1,0 +1,565 @@
+// Mini-runner de tests sans dépendance. Ouvrir /tests/ dans le navigateur.
+import { ENTRIES, spriteUrl } from '../js/data/pokedex.js';
+import { SPECIES } from '../js/data/pokedex.generated.js';
+import { entriesFor, progress, makeCollection, defaultName } from '../js/domain/collections.js';
+import { createLocalAdapter } from '../js/storage/local.js';
+import { createSupabaseAdapter, PAGE } from '../js/storage/supabase.js';
+import { createAuth, parseAuthHash } from '../js/auth.js';
+
+// Les tests de stockage travaillent sur leur propre clé : les vraies collections ne sont
+// jamais lues ni modifiées, même si la page de test est rechargée en plein milieu.
+const TEST_KEY = 'pogodex:test';
+const REAL_KEY = 'pogodex:v1';
+const realBefore = localStorage.getItem(REAL_KEY);
+
+const tests = [];
+const test = (name, fn) => tests.push({ name, fn });
+const assert = (cond, msg) => { if (!cond) throw new Error(msg); };
+
+test('Les 1025 espèces sont chargées, dont 960 sorties', () => {
+  const base = ENTRIES.filter((e) => e.form === 'base');
+  const released = base.filter((e) => e.released).length;
+  assert(base.length === SPECIES.length && base.length === 1025 && released === 960, `${base.length} espèces, ${released} sorties`);
+});
+
+test('Les 9 régions sont présentes', () => {
+  const gens = new Set(ENTRIES.map((e) => e.gen));
+  assert(gens.size === 9, `générations : ${[...gens].join(',')}`);
+});
+
+test('Un Pokémon non sorti est présent mais marqué (Pêchaminus #1025)', () => {
+  const e = ENTRIES.find((x) => x.key === '1025');
+  assert(e && e.released === false, JSON.stringify(e));
+});
+
+test('Paldea : 120 espèces dont 78 sorties (GO Hub + Virovent et Virevorreur)', () => {
+  const paldea = entriesFor(makeCollection({ type: 'normal' })).filter((e) => e.gen === 9);
+  const released = paldea.filter((e) => e.released).length;
+  assert(paldea.length === 120 && released === 78, `${paldea.length} / ${released}`);
+});
+
+test('Progression : les non sortis ne comptent pas', () => {
+  const list = entriesFor(makeCollection({ type: 'normal' }));
+  const p = progress(list, new Set(['1', '1025']));
+  assert(p.total === 960 && p.upcoming === 65 && p.owned === 1, JSON.stringify(p));
+});
+
+test('Formes régionales toutes sorties ; variante à venir seulement si la source le dit', () => {
+  assert(ENTRIES.filter((e) => e.form === 'regional').every((e) => e.released), 'forme régionale non sortie');
+  const upcoming = ENTRIES.filter((e) => e.form === 'variant' && !e.released).map((e) => e.key);
+  const expected = ['666-fancy', '666-poke-ball', '800-ultra', '898-ice-rider', '898-normal', '898-shadow-rider', '493-normal', '555-zen', '648-pirouette'];
+  assert(expected.every((k) => upcoming.includes(k)) && !upcoming.includes('479-fan') && !upcoming.includes('555-standard'), upcoming.join());
+});
+
+test('Images : toutes les entrées hors costumes viennent de GO Hub', () => {
+  const notGoHub = ENTRIES.filter((e) => e.form !== 'costume' && !spriteUrl(e).startsWith('https://db.pokemongohub.net/images/'));
+  assert(!notGoHub.length, notGoHub.slice(0, 10).map((e) => e.key).join());
+  const url = (key, shiny) => spriteUrl(ENTRIES.find((e) => e.key === key), { shiny });
+  assert(url('25') === 'https://db.pokemongohub.net/images/pokemon/25.webp', url('25'));
+  assert(url('386') === 'https://db.pokemongohub.net/images/pokemon/386-normal.webp', url('386'));
+  assert(url('52-galar', true) === 'https://db.pokemongohub.net/images/pokemon/shiny/52-galarian.webp', url('52-galar', true));
+  assert(url('422-east') === 'https://db.pokemongohub.net/images/pokemon/422-east-sea.webp', url('422-east'));
+});
+
+test('Formes régionales : identifiant PokeAPI dédié (types) ; Méga et Gigamax : image GO Hub', () => {
+  const regional = ENTRIES.filter((e) => e.form === 'regional');
+  const megaGmax = ENTRIES.filter((e) => e.form === 'mega' || e.form === 'gmax');
+  assert(regional.length > 50 && regional.every((e) => e.spriteId > 10000), 'sprite régional manquant');
+  assert(megaGmax.every((e) => /^\d+-(mega|primal|gigantamax)/.test(e.goHub)), 'image GO Hub manquante');
+  assert(spriteUrl(megaGmax[0], { shiny: true }).startsWith('https://db.pokemongohub.net/images/pokemon/shiny/'), 'URL chromatique');
+});
+
+test('Méga : 98 formes dont 34 pas encore sorties (Méga-Absol Z…)', () => {
+  const megas = entriesFor(makeCollection({ type: 'mega' }));
+  const absolZ = megas.find((e) => e.key === '359-mega-z');
+  const p = progress(megas, new Set());
+  assert(megas.length === 98 && p.total === 64 && p.upcoming === 34, `${megas.length} / ${p.total} / ${p.upcoming}`);
+  assert(absolZ && absolZ.released === false, JSON.stringify(absolZ));
+});
+
+test('Gigamax : 32 formes dont 14 pas encore sorties (Évoli, Shifours ×2…)', () => {
+  const gmax = entriesFor(makeCollection({ type: 'gigamax' }));
+  const upcoming = gmax.filter((e) => !e.released).map((e) => e.key);
+  assert(gmax.length === 32 && upcoming.length === 14 && upcoming.includes('133-gmax') && upcoming.includes('892-gmax-rapid-strike'),
+    `${gmax.length} formes, à venir : ${upcoming.join()}`);
+});
+
+test('Méga et Gigamax historiques : clés inchangées (coches conservées)', async () => {
+  const { keys } = await (await fetch('../data/legacy-form-keys.json')).json();
+  const present = new Set(ENTRIES.map((e) => e.key));
+  const lost = Object.values(keys).filter((k) => !present.has(k));
+  assert(Object.keys(keys).length === 82 && !lost.length, `clés perdues : ${lost.join()}`);
+});
+
+test('Fusions : option Autres formes, Ultra-Necrozma et Sylveroy à venir', () => {
+  const list = entriesFor(makeCollection({ type: 'normal', variants: true }));
+  const of = (dex) => list.filter((e) => e.dex === dex).map((e) => `${e.key}${e.released ? '' : '*'}`).join();
+  assert(of(646) === '646-normal,646-black,646-white', of(646));
+  assert(of(800) === '800-normal,800-dawn-wings,800-dusk-mane,800-ultra*', of(800));
+  assert(of(898) === '898-normal*,898-ice-rider*,898-shadow-rider*', of(898));
+});
+
+test('Variantes : une image par forme (GO Hub ou icône du jeu, sinon un seul sprite PokeAPI de base par espèce)', () => {
+  const variants = ENTRIES.filter((e) => e.form === 'variant');
+  const pokeapi = variants.filter((e) => !e.goHub && !e.goIcon);
+  const bad = [...new Set(pokeapi.map((e) => e.dex))]
+    .filter((dex) => pokeapi.filter((e) => e.dex === dex && e.spriteId === dex).length !== 1);
+  const urls = new Set(variants.map((e) => spriteUrl(e)));
+  assert(variants.length === 287 && !bad.length && urls.size === variants.length,
+    `${variants.length} variantes, ${urls.size} images, espèces en défaut : ${bad.join()}`);
+});
+
+test('Autres formes GO Hub : Motisma 6 cases, Deoxys 4, Arceus 18 à venir, Météno 8 ; Mewtwo Armure écarté', () => {
+  const list = entriesFor(makeCollection({ type: 'normal', variants: true }));
+  const of = (dex) => list.filter((e) => e.dex === dex);
+  assert(of(479).map((e) => e.variant).join() === 'Forme normale,Hélice,Froid,Chaleur,Tonte,Lavage', of(479).map((e) => e.variant).join());
+  assert(of(386).length === 4 && of(386)[0].variant === 'Forme Normale', 'Deoxys');
+  assert(of(493).length === 18 && of(493)[0].variant === 'Normal' && of(493).every((e) => !e.released), 'Arceus');
+  assert(of(555).map((e) => e.key).join() === '555-standard,555-zen', 'Darumacho sans doublon');
+  assert(of(150).map((e) => e.key).join() === '150', 'Mewtwo Armure est un costume');
+  const minior = of(774);
+  assert(minior.length === 8 && minior.filter((e) => e.released).map((e) => e.key).join() === '774-red,774-blue'
+    && minior.every((e) => !e.shiny) && minior[0].exclusive.startsWith('Hémisphère Nord'), minior.map((e) => e.key + (e.released ? '+' : '')).join());
+  assert(spriteUrl(of(479)[1]) === 'https://db.pokemongohub.net/images/pokemon/479-fan.webp', spriteUrl(of(479)[1]));
+});
+
+test('Zarbi : 28 lettres, Spinda : 9 motifs, tous sortis et chromatiques, icônes du jeu GO Hub', () => {
+  const list = entriesFor(makeCollection({ type: 'normal', variants: true }));
+  const unown = list.filter((e) => e.dex === 201);
+  const spinda = list.filter((e) => e.dex === 327);
+  assert(unown.length === 28 && unown[0].key === '201-a' && unown[27].variant === "Point d'interrogation", unown.map((e) => e.key).join());
+  assert(spinda.length === 9 && spinda.map((e) => e.variant).join() === [...Array(9)].map((_, i) => `Motif ${i + 1}`).join(), spinda.map((e) => e.variant).join());
+  assert([...unown, ...spinda].every((e) => e.released && e.shiny), 'sortie ou chromatique');
+  assert(spriteUrl(unown[0], { shiny: true }) === 'https://db.pokemongohub.net/images/ingame/normal/pm201.fUNOWN_A.s.icon.png', spriteUrl(unown[0], { shiny: true }));
+  assert(spriteUrl(spinda[8]) === 'https://db.pokemongohub.net/images/ingame/normal/pm327.f08.icon.png', spriteUrl(spinda[8]));
+});
+
+test("Goupix d'Alola : type Glace, rangé en Alola", () => {
+  const e = ENTRIES.find((x) => x.key === '37-alola');
+  assert(e && e.types.join() === 'ice' && e.gen === 7 && e.region === 'Alola', JSON.stringify(e));
+});
+
+test('Formes régionales exclues par défaut, incluses sur option', () => {
+  const without = entriesFor(makeCollection({ type: 'normal' })).map((e) => e.key);
+  const withReg = entriesFor(makeCollection({ type: 'normal', regional: true })).map((e) => e.key);
+  assert(!without.includes('37-alola') && withReg.includes('37-alola'), 'option sans effet');
+  assert(withReg.length - without.length > 50, `${withReg.length - without.length} formes ajoutées`);
+});
+
+test('Le type « Formes régionales » n’existe plus (c’est une option)', () => {
+  let refused = false;
+  try { makeCollection({ type: 'regional' }); } catch { refused = true; }
+  assert(refused, 'type encore accepté');
+});
+
+test("L'option régionale est ignorée pour Méga", () => {
+  assert(makeCollection({ type: 'mega', regional: true }).regional === false, 'option conservée');
+});
+
+test('Anciennes collections sans champ regional : pas de forme régionale', () => {
+  const legacy = { id: 'x', name: 'Vieille', type: 'normal', shiny: false, hundo: false };
+  assert(!entriesFor(legacy).some((e) => e.form === 'regional'), 'forme régionale présente');
+});
+
+test('Exclusivités régionales : M. Mime en Europe, Pikachu non', () => {
+  const mime = ENTRIES.find((e) => e.key === '122');
+  const pika = ENTRIES.find((e) => e.key === '25');
+  assert(mime.exclusive === 'Europe' && !pika.exclusive, `${mime.exclusive} / ${pika.exclusive}`);
+});
+
+test('Option Exclusivités + Autres formes : 46 espèces + 50 formes + 3 Tauros de Paldea', () => {
+  const all = entriesFor(makeCollection({ type: 'normal', exclusives: true, variants: true }));
+  const list = all.filter((e) => e.released);
+  const count = (f) => list.filter((e) => e.form === f).length;
+  assert(all.every((e) => e.released), 'exclusivité à venir inattendue');
+  assert(list.every((e) => e.exclusive), 'entrée non exclusive');
+  assert(count('base') === 46 && count('variant') === 50 && count('regional') === 3,
+    `base ${count('base')}, variantes ${count('variant')}, régionales ${count('regional')}`);
+});
+
+test('Canarticho de Galar n’hérite pas de l’exclusivité de Canarticho', () => {
+  const galar = ENTRIES.find((e) => e.key === '83-galar');
+  assert(galar && !galar.exclusive, JSON.stringify(galar?.exclusive));
+});
+
+test('Variantes : une case par espèce par défaut, une par forme avec l’option', () => {
+  const classic = entriesFor(makeCollection({ type: 'normal' }));
+  const perForm = entriesFor(makeCollection({ type: 'normal', variants: true }));
+  const sancoki = (list) => list.filter((e) => e.dex === 422).map((e) => e.key).join();
+  assert(sancoki(classic) === '422', sancoki(classic));
+  assert(sancoki(perForm) === '422-west,422-east', sancoki(perForm));
+  // 73 espèces (11 à formes régionales, 3 à fusions, 59 d'après GO Hub) remplacées par leurs 287 formes
+  assert(perForm.length === classic.length + 287 - 73, `${classic.length} -> ${perForm.length}`);
+});
+
+test('Variantes : pas d’option pour Obscur (aucune source par forme)', () => {
+  const c = makeCollection({ type: 'shadow', variants: true });
+  assert(c.variants === false && !entriesFor(c).some((e) => e.form === 'variant'), 'option acceptée');
+});
+
+test('Exclusivités : seules les formes régionales comptent (Couafarel Cœur exclu, Reine inclus)', () => {
+  const keys = new Set(entriesFor(makeCollection({ type: 'normal', exclusives: true, variants: true })).map((e) => e.key));
+  assert(keys.has('676-la-reine') && !keys.has('676-heart') && !keys.has('676'), [...keys].filter((k) => k.startsWith('676')).join());
+  assert(keys.has('741-pau') && keys.has('666-polar') && !keys.has('669-white'), 'formes manquantes');
+});
+
+test('Option Exclusivités sans « Autres formes » : 58 espèces + 3 Tauros', () => {
+  const list = entriesFor(makeCollection({ type: 'normal', exclusives: true })).filter((e) => e.released);
+  assert(list.length === 61 && list.every((e) => e.exclusive), `${list.length} entrées sorties`);
+});
+
+test('Option Exclusivités combinée au type, ignorée pour Méga', () => {
+  const lucky = entriesFor(makeCollection({ type: 'lucky', exclusives: true })).filter((e) => e.released);
+  // Aucune exclusivité n'est obscure dans les données (la Team GO Rocket ne les propose pas).
+  const shadow = entriesFor(makeCollection({ type: 'shadow', exclusives: true }));
+  const mega = makeCollection({ type: 'mega', exclusives: true });
+  assert(lucky.length === 61 && lucky.every((e) => e.exclusive && !e.mythical), `${lucky.length} chanceux exclusifs`);
+  assert(shadow.every((e) => e.exclusive && e.shadow), 'obscur non exclusif');
+  assert(mega.exclusives === false && progress(entriesFor(mega), new Set()).total === 64, 'option acceptée pour Méga');
+});
+
+test('Clés uniques', () => {
+  const keys = new Set(ENTRIES.map((e) => e.key));
+  assert(keys.size === ENTRIES.length, 'clés en double');
+});
+
+test('Dracaufeu a deux Méga distinctes', () => {
+  const megas = ENTRIES.filter((e) => e.dex === 6 && e.form === 'mega').map((e) => e.key);
+  assert(megas.join() === '6-mega,6-mega-2', megas.join());
+});
+
+test('Collection Obscur exclut Métamorph et Mew', () => {
+  const keys = entriesFor(makeCollection({ type: 'shadow' })).map((e) => e.key);
+  assert(!keys.includes('132') && !keys.includes('151'), 'Métamorph ou Mew présent');
+});
+
+test('Collection Chanceux exclut les fabuleux', () => {
+  const keys = entriesFor(makeCollection({ type: 'lucky' })).map((e) => e.key);
+  assert(!keys.includes('151'), 'Mew présent');
+});
+
+test('Progression', () => {
+  const p = progress([{ key: 'a' }, { key: 'b' }, { key: 'c' }, { key: 'd' }], new Set(['a', 'c']));
+  assert(p.owned === 2 && p.total === 4 && p.percent === 50, JSON.stringify(p));
+});
+
+test('Nom par défaut', () => {
+  assert(defaultName({ type: 'shadow', shiny: true }) === 'Obscur chromatique', 'nom inattendu');
+});
+
+test('Purifiés : option du type Obscur uniquement, mêmes Pokémon qu’Obscur', () => {
+  const shadow = entriesFor(makeCollection({ type: 'shadow' })).map((e) => e.key).join();
+  const purified = makeCollection({ type: 'shadow', purified: true });
+  let typeRefused = false;
+  try { makeCollection({ type: 'purified' }); } catch { typeRefused = true; }
+  assert(purified.purified && entriesFor(purified).map((e) => e.key).join() === shadow, 'contenu différent');
+  assert(makeCollection({ type: 'normal', purified: true }).purified === false, 'option acceptée hors Obscur');
+  assert(typeRefused && defaultName({ type: 'shadow', purified: true }) === 'Purifié', 'type ou nom inattendu');
+});
+
+test('Type inconnu refusé', () => {
+  let threw = false;
+  try { makeCollection({ type: 'xyz' }); } catch { threw = true; }
+  assert(threw, 'aucune erreur levée');
+});
+
+test('Stockage local : aller-retour complet', async () => {
+  const backup = localStorage.getItem(TEST_KEY);
+  try {
+    localStorage.removeItem(TEST_KEY);
+    const store = createLocalAdapter({ key: TEST_KEY });
+    const col = await store.saveCollection(makeCollection({ type: 'normal', name: 'Test' }));
+    await store.setCaught(col.id, '25', true);
+    await store.setCaught(col.id, '1', true);
+    await store.setCaught(col.id, '1', false);
+    const caught = await store.getCaught(col.id);
+    assert(caught.has('25') && !caught.has('1'), [...caught].join());
+    const dump = await store.exportAll();
+    await store.deleteCollection(col.id);
+    assert((await store.listCollections()).length === 0, 'suppression ratée');
+    await store.importAll(dump);
+    assert((await store.getCaught(col.id)).has('25'), 'import raté');
+  } finally {
+    backup === null ? localStorage.removeItem(TEST_KEY) : localStorage.setItem(TEST_KEY, backup);
+  }
+});
+
+/** Exécute fn avec une base locale vide, puis restaure la vraie base. */
+async function withEmptyDb(fn) {
+  const backup = localStorage.getItem(TEST_KEY);
+  try {
+    localStorage.removeItem(TEST_KEY);
+    await fn(createLocalAdapter({ key: TEST_KEY }));
+  } finally {
+    backup === null ? localStorage.removeItem(TEST_KEY) : localStorage.setItem(TEST_KEY, backup);
+  }
+}
+const names = async (store) => (await store.listCollections()).map((c) => c.name).join(',');
+
+test('Ordre : les nouvelles collections vont en bas', () => withEmptyDb(async (store) => {
+  for (const n of ['A', 'B', 'C']) await store.saveCollection(makeCollection({ type: 'normal', name: n }));
+  assert(await names(store) === 'A,B,C', await names(store));
+}));
+
+test('Ordre : réorganiser puis relire', () => withEmptyDb(async (store) => {
+  const cols = [];
+  for (const n of ['A', 'B', 'C']) cols.push(await store.saveCollection(makeCollection({ type: 'normal', name: n })));
+  await store.reorderCollections([cols[2].id, cols[0].id, cols[1].id]);
+  assert(await names(store) === 'C,A,B', await names(store));
+  await store.saveCollection({ ...cols[0], regional: true }); // modifier ne change pas la place
+  assert(await names(store) === 'C,A,B', 'ordre perdu après modification');
+}));
+
+test('Ordre : anciennes collections sans position restent devant une nouvelle', () => withEmptyDb(async (store) => {
+  localStorage.setItem(TEST_KEY, JSON.stringify({ version: 1, caught: {}, collections: {
+    x: { id: 'x', name: 'Vieille1', type: 'normal', createdAt: '2026-01-01T00:00:00Z' },
+    y: { id: 'y', name: 'Vieille2', type: 'normal', createdAt: '2026-01-02T00:00:00Z' },
+  } }));
+  await store.saveCollection(makeCollection({ type: 'normal', name: 'Neuve' }));
+  assert(await names(store) === 'Vieille1,Vieille2,Neuve', await names(store));
+}));
+
+test('Ordre : identifiant inconnu refusé sans rien casser', () => withEmptyDb(async (store) => {
+  const a = await store.saveCollection(makeCollection({ type: 'normal', name: 'A' }));
+  let threw = false;
+  try { await store.reorderCollections([a.id, 'fantome']); } catch (e) { threw = e.name === 'StorageError'; }
+  assert(threw && await names(store) === 'A', 'erreur non levée ou base modifiée');
+}));
+
+test('Stockage local : ancienne collection de type Exclusivités convertie en option', async () => {
+  await withEmptyDb(async () => {
+    localStorage.setItem(TEST_KEY, JSON.stringify({ version: 1, caught: { x: ['741-pau'] },
+      collections: { x: { id: 'x', name: 'Exclus', type: 'exclusive', shiny: false, hundo: false, createdAt: '2026-12-19T00:00:00Z' } } }));
+    const store = createLocalAdapter({ key: TEST_KEY });
+    const [c] = await store.listCollections();
+    assert(c.type === 'normal' && c.exclusives && c.variants, JSON.stringify(c));
+    assert((await store.getCaught('x')).has('741-pau'), 'coche perdue');
+  });
+});
+
+test('Stockage local : ancienne collection de type Régional convertie en option', async () => {
+  await withEmptyDb(async () => {
+    localStorage.setItem(TEST_KEY, JSON.stringify({ version: 1, caught: { r: ['37-alola'] },
+      collections: { r: { id: 'r', name: 'Régionales', type: 'regional', shiny: false, hundo: false, createdAt: '2026-12-19T00:00:00Z' } } }));
+    const store = createLocalAdapter({ key: TEST_KEY });
+    const [c] = await store.listCollections();
+    const list = entriesFor(c);
+    assert(c.type === 'normal' && c.regional === true, JSON.stringify(c));
+    assert(list.some((e) => e.key === '37-alola') && (await store.getCaught('r')).has('37-alola'), 'forme ou coche perdue');
+  });
+});
+
+test('Options « uniquement » : formes régionales, autres formes, ou les deux côte à côte', () => {
+  const count = (form) => ENTRIES.filter((e) => e.form === form).length;
+  const regional = entriesFor(makeCollection({ type: 'normal', regionalOnly: true }));
+  const variants = entriesFor(makeCollection({ type: 'normal', variantsOnly: true }));
+  const both = entriesFor(makeCollection({ type: 'normal', regionalOnly: true, variantsOnly: true }));
+  assert(regional.length === count('regional') && regional.every((e) => e.form === 'regional'), `${regional.length} régionales`);
+  assert(variants.length === count('variant') && variants.length === 287 && variants.every((e) => e.form === 'variant'), `${variants.length} formes`);
+  assert(both.length === regional.length + variants.length, `${both.length} en tout`);
+  const tauros = entriesFor(makeCollection({ type: 'normal', regionalOnly: true, exclusives: true }));
+  assert(tauros.length === 3 && tauros.every((e) => e.dex === 128), tauros.map((e) => e.key).join());
+  const c = makeCollection({ type: 'normal', regionalOnly: true, variantsOnly: true });
+  assert(c.regional && c.variants, '« uniquement » doit cocher la case de base');
+  assert(!makeCollection({ type: 'mega', regionalOnly: true }).regionalOnly, 'accepté pour Méga');
+  assert(defaultName({ type: 'normal', regionalOnly: true, regional: true }) === 'Formes régionales'
+    && defaultName({ type: 'shadow', regionalOnly: true, regional: true }) === 'Formes régionales (Obscur)'
+    && defaultName({ type: 'normal', regionalOnly: true, variantsOnly: true }) === 'Formes régionales et autres formes',
+    defaultName({ type: 'normal', regionalOnly: true, variantsOnly: true }));
+});
+
+test('Costumes : 309 images GO Hub vérifiées, les autres gardent godex ou margxt', () => {
+  const costumes = ENTRIES.filter((e) => e.form === 'costume');
+  const gohub = costumes.filter((e) => spriteUrl(e).startsWith('https://db.pokemongohub.net/'));
+  assert(gohub.length === 309, `${gohub.length} costumes GO Hub`);
+  const key = (k) => costumes.find((e) => e.key === k);
+  assert(spriteUrl(key('c-0150_armored')) === 'https://db.pokemongohub.net/images/pokemon/150-armored.webp', 'Mewtwo Armure');
+  const clone = key('c-0006_clone');
+  assert(!clone.shiny && spriteUrl(clone, { shiny: true }) === 'https://db.pokemongohub.net/images/ingame/normal/pm6.fCOPY_2019.icon.png', 'Clone Dracaufeu : image normale en chromatique');
+  assert(spriteUrl(key('c-0710a_spooky_small')).startsWith('https://godex.site/'), 'Pitrouille : absent de GO Hub');
+});
+
+test('Costume : 333 costumes (329 godex + 4 margxt, sans doublon), une case chacun, absents des autres collections', () => {
+  const col = makeCollection({ type: 'costume', regional: true, variants: true, exclusives: true });
+  const list = entriesFor(col);
+  const keys = new Set(list.map((e) => e.key));
+  assert(list.length === 333 && keys.size === 333 && !keys.has('c-m-25-cosmog') && list.every((e) => e.form === 'costume' && (e.godex || e.imageUrl) && e.variant), `${list.length} costumes`);
+  assert(!col.regional && !col.variants && !col.exclusives, 'options sans objet acceptées');
+  const normal = entriesFor(makeCollection({ type: 'normal', regional: true, variants: true }));
+  assert(!normal.some((e) => e.form === 'costume'), 'costume dans Normal');
+  const ash = list.find((e) => e.key === 'c-0025_ash-male');
+  assert(ash.name === 'Pikachu' && ash.variant === 'Sacha'
+    && spriteUrl(ash) === 'https://db.pokemongohub.net/images/ingame/normal/pm25.cONE_YEAR_ANNIVERSARY.icon.png'
+    && spriteUrl(ash, { shiny: true }) === 'https://db.pokemongohub.net/images/ingame/normal/pm25.cONE_YEAR_ANNIVERSARY.s.icon.png', JSON.stringify(ash));
+  const ponyta = list.find((e) => e.key === 'c-0077_meloetta');
+  assert(ponyta.region === 'Galar' && ponyta.gen === 8 && ponyta.variant === 'Meloetta', 'Ponyta de Galar');
+  const wooper = list.find((e) => e.key === 'c-m-194-paldea-fetes');
+  assert(wooper.region === 'Paldea' && wooper.gen === 9
+    && spriteUrl(wooper, { shiny: true }) === 'https://www.margxt.fr/wp-content/uploads/2026/07/194-Axoloto-Paldea-Fete-Hiver-shiny.webp', JSON.stringify(wooper));
+});
+
+test('Stockage local : ancienne collection Purifié convertie en Obscur + Purifiés', async () => {
+  await withEmptyDb(async () => {
+    localStorage.setItem(TEST_KEY, JSON.stringify({ version: 1, caught: { p: ['1'] },
+      collections: { p: { id: 'p', name: 'Purifiés', type: 'purified', shiny: false, hundo: false, createdAt: '2026-12-19T00:00:00Z' } } }));
+    const store = createLocalAdapter({ key: TEST_KEY });
+    const [c] = await store.listCollections();
+    assert(c.type === 'shadow' && c.purified === true && (await store.getCaught('p')).has('1'), JSON.stringify(c));
+  });
+});
+
+test('Stockage local : JSON corrompu ne fait pas planter', async () => {
+  const backup = localStorage.getItem(TEST_KEY);
+  try {
+    localStorage.setItem(TEST_KEY, '{pas du json');
+    const list = await createLocalAdapter({ key: TEST_KEY }).listCollections();
+    assert(Array.isArray(list) && list.length === 0, 'liste inattendue');
+  } finally {
+    backup === null ? localStorage.removeItem(TEST_KEY) : localStorage.setItem(TEST_KEY, backup);
+    Object.keys(localStorage).filter((k) => k.startsWith(`${TEST_KEY}:corrupt:`)).forEach((k) => localStorage.removeItem(k));
+  }
+});
+
+test('Import refuse un fichier étranger', async () => {
+  let threw = false;
+  try { await createLocalAdapter({ key: TEST_KEY }).importAll({ foo: 1 }); } catch (e) { threw = e.name === 'StorageError'; }
+  assert(threw, 'pas de StorageError');
+});
+
+// ---------- Supabase, avec un faux serveur : aucune requête ne sort du navigateur ----------
+/** Faux fetch : `reply(url, init)` renvoie [status, corps] ; les appels sont notés. */
+function fakeFetch(reply) {
+  const calls = [];
+  const fn = async (url, init = {}) => {
+    calls.push({ url, ...init, body: init.body && JSON.parse(init.body) });
+    const [status, body] = await reply(url, init);
+    const text = body === undefined ? '' : typeof body === 'string' ? body : JSON.stringify(body);
+    return { ok: status < 400, status, text: async () => text, json: async () => JSON.parse(text) };
+  };
+  return Object.assign(fn, { calls });
+}
+const fakeStore = (url, reply) => {
+  const f = fakeFetch(reply);
+  return { f, store: createSupabaseAdapter({ url, key: 'sb_publishable_test', getAccessToken: async () => 'jeton', fetch: f }) };
+};
+/** Stockage en mémoire pour la session : le vrai localStorage n'est pas touché. */
+const memoryStorage = () => {
+  const m = new Map();
+  return { getItem: (k) => m.get(k) ?? null, setItem: (k, v) => m.set(k, String(v)), removeItem: (k) => m.delete(k) };
+};
+
+test('Connexion : lecture du retour du lien magique', () => {
+  const ok = parseAuthHash('#access_token=a.b.c&expires_in=3600&refresh_token=r1&token_type=bearer&type=magiclink');
+  assert(ok?.session?.access_token === 'a.b.c' && ok.session.refresh_token === 'r1' && ok.session.expires_at > Date.now() / 1000, JSON.stringify(ok));
+  const expired = parseAuthHash('#error=access_denied&error_code=otp_expired&error_description=Email+link+is+invalid+or+has+expired');
+  assert(/expiré/.test(expired?.error), JSON.stringify(expired));
+  assert(parseAuthHash('#/c/abc') === null && parseAuthHash('') === null, 'une route normale est prise pour un retour de connexion');
+});
+
+test('Connexion : jeton expiré renouvelé une seule fois, même avec 3 requêtes en parallèle', async () => {
+  const storage = memoryStorage();
+  const f = fakeFetch(async () => [200, { access_token: 'neuf', refresh_token: 'r2', expires_in: 3600 }]);
+  const auth = createAuth({ url: 'https://x.supabase.co', key: 'k', fetch: f, storage });
+  auth.setSession({ access_token: 'vieux', refresh_token: 'r1', expires_at: Math.floor(Date.now() / 1000) - 5 });
+  const tokens = await Promise.all([auth.getAccessToken(), auth.getAccessToken(), auth.getAccessToken()]);
+  assert(tokens.every((t) => t === 'neuf') && f.calls.length === 1, `${tokens} / ${f.calls.length} appels`);
+  assert(f.calls[0].url.endsWith('/auth/v1/token?grant_type=refresh_token') && f.calls[0].body.refresh_token === 'r1', f.calls[0].url);
+  assert(JSON.parse(storage.getItem('pogodex:session')).refresh_token === 'r2', 'nouveau jeton de rafraîchissement non gardé');
+});
+
+test('Connexion : jeton de rafraîchissement refusé → déconnecté proprement', async () => {
+  const storage = memoryStorage();
+  const auth = createAuth({ url: 'https://x', key: 'k', storage, fetch: fakeFetch(async () => [400, { error: 'invalid_grant' }]) });
+  auth.setSession({ access_token: 'vieux', refresh_token: 'r1', expires_at: 0 });
+  assert(await auth.getAccessToken() === null && !auth.signedIn, 'la session invalide est restée');
+});
+
+test('Connexion Google : adresse de départ, erreur au retour, fournisseurs activés', async () => {
+  const f = fakeFetch(async () => [200, { external: { google: true, email: true, github: false } }]);
+  const auth = createAuth({ url: 'https://x.supabase.co', key: 'k', fetch: f, storage: memoryStorage() });
+  const u = new URL(auth.oauthUrl('google', 'http://127.0.0.1:8765/'));
+  assert(u.pathname === '/auth/v1/authorize' && u.searchParams.get('provider') === 'google'
+    && u.searchParams.get('redirect_to') === 'http://127.0.0.1:8765/', u.href);
+  const p = await auth.providers();
+  assert(p.google === true && f.calls[0].url === 'https://x.supabase.co/auth/v1/settings', JSON.stringify(p));
+  const refused = parseAuthHash('?error=access_denied&error_description=Unverified+email');
+  assert(/Connexion impossible/.test(refused?.error), JSON.stringify(refused));
+  const down = createAuth({ url: 'https://x', key: 'k', storage: memoryStorage(), fetch: async () => { throw new TypeError('hors ligne'); } });
+  assert(JSON.stringify(await down.providers()) === '{}', 'hors ligne : pas de bouton Google, pas de plantage');
+});
+
+test('Supabase : plus de 1000 cases cochées sont toutes lues (pages successives)', async () => {
+  const keys = Array.from({ length: PAGE + 5 }, (_, i) => ({ entry_key: `k${i}` }));
+  const { f, store } = fakeStore('https://x', async (url) => {
+    const offset = Number(new URL(url).searchParams.get('offset'));
+    return [200, keys.slice(offset, offset + PAGE)];
+  });
+  const set = await store.getCaught('c1');
+  assert(set.size === PAGE + 5 && f.calls.length === 3, `${set.size} cases en ${f.calls.length} requêtes`);
+  assert(f.calls[0].headers.apikey === 'sb_publishable_test' && f.calls[0].headers.Authorization === 'Bearer jeton', 'en-têtes');
+});
+
+test('Supabase : cocher une case (réponse vide 201) ne plante pas', async () => {
+  const { f, store } = fakeStore('https://x', async () => [201, undefined]);
+  await store.setCaught('c1', '25', true);
+  assert(f.calls[0].method === 'POST' && f.calls[0].body.entry_key === '25', JSON.stringify(f.calls[0]));
+});
+
+test('Supabase : session expirée → erreur qui ramène à la connexion', async () => {
+  const { store } = fakeStore('https://x', async () => [401, { message: 'JWT expired' }]);
+  let err;
+  try { await store.listCollections(); } catch (e) { err = e; }
+  assert(err?.authRequired && err.name === 'StorageError', String(err));
+});
+
+test('Supabase : import en une seule transaction, anciens identifiants convertis en UUID', async () => {
+  const { f, store } = fakeStore('https://x', async () => [204, undefined]);
+  await store.importAll({ app: 'pogo-dex', version: 1,
+    collections: {
+      'ancien-id': { id: 'ancien-id', name: 'Pokédex', type: 'normal', shiny: false, order: 1, createdAt: '2026-01-01T00:00:00Z' },
+      '0b7c8f4e-1d2a-4c3b-9e8f-7a6b5c4d3e2f': { id: '0b7c8f4e-1d2a-4c3b-9e8f-7a6b5c4d3e2f', name: 'Obscurs', type: 'purified', order: 0, createdAt: '2026-01-02T00:00:00Z' },
+    },
+    caught: { 'ancien-id': ['1', '4', '4'], '0b7c8f4e-1d2a-4c3b-9e8f-7a6b5c4d3e2f': ['150'] },
+  });
+  assert(f.calls.length === 1 && f.calls[0].url === 'https://x/rest/v1/rpc/replace_all', f.calls.map((c) => c.url).join());
+  const { collections, caught } = f.calls[0].body.payload;
+  const [first, second] = collections;
+  assert(first.name === 'Obscurs' && first.position === 0 && first.type === 'shadow' && first.purified === true, JSON.stringify(first));
+  assert(/^[0-9a-f-]{36}$/.test(second.id) && second.id !== 'ancien-id' && second.regional_only === false, JSON.stringify(second));
+  assert(caught.length === 3 && caught.filter((k) => k.collection_id === second.id).length === 2, JSON.stringify(caught));
+});
+
+test('Supabase : export au même format que le stockage local', async () => {
+  const { store } = fakeStore('https://x', async (url) => {
+    const offset = Number(new URL(url).searchParams.get('offset'));
+    if (offset > 0) return [200, []];
+    return url.includes('/collections?')
+      ? [200, [{ id: 'c1', name: 'Méga', type: 'mega', shiny: false, position: 0, created_at: '2026-01-01T00:00:00Z', updated_at: '2026-01-01T00:00:00Z' }]]
+      : [200, [{ collection_id: 'c1', entry_key: '6-mega' }]];
+  });
+  const data = await store.exportAll();
+  assert(data.app === 'pogo-dex' && data.version === 1 && data.collections.c1.name === 'Méga' && data.caught.c1[0] === '6-mega', JSON.stringify(data));
+});
+
+test('Garde-fou : les vraies collections ne sont pas touchées par les tests', () => {
+  assert(localStorage.getItem(REAL_KEY) === realBefore, 'la clé pogodex:v1 a changé pendant les tests');
+});
+
+const ul = document.getElementById('results');
+let passed = 0;
+localStorage.removeItem(TEST_KEY);
+for (const t of tests) {
+  const li = document.createElement('li');
+  try {
+    await t.fn();
+    passed++;
+    li.className = 'ok';
+    li.textContent = `✓ ${t.name}`;
+  } catch (err) {
+    li.className = 'ko';
+    li.textContent = `✗ ${t.name} : ${err.message}`;
+  }
+  ul.append(li);
+}
+localStorage.removeItem(TEST_KEY);
+document.getElementById('summary').textContent = `${passed}/${tests.length} tests réussis`;

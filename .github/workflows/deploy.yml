@@ -1,0 +1,59 @@
+# Publie PoGo Dex sur GitHub Pages à chaque envoi sur la branche main.
+# Les valeurs Supabase ne sont pas dans le code : elles viennent des variables du dépôt
+# (Settings > Secrets and variables > Actions > onglet Variables) et ne sont écrites que
+# dans le site publié, jamais dans le dépôt.
+name: Publier le site
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch: # bouton « Run workflow » pour republier à la main
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Assembler le site (sans scripts, données de build ni tests)
+        env:
+          SUPABASE_URL: ${{ vars.SUPABASE_URL }}
+          SUPABASE_PUBLISHABLE_KEY: ${{ vars.SUPABASE_PUBLISHABLE_KEY }}
+        run: |
+          if [ -z "$SUPABASE_URL" ] || [ -z "$SUPABASE_PUBLISHABLE_KEY" ]; then
+            echo "::error::Variables SUPABASE_URL et SUPABASE_PUBLISHABLE_KEY manquantes (Settings > Secrets and variables > Actions > Variables)."
+            exit 1
+          fi
+          case "$SUPABASE_PUBLISHABLE_KEY" in
+            sb_publishable_*) ;;
+            *) echo "::error::SUPABASE_PUBLISHABLE_KEY doit commencer par sb_publishable_ (jamais la clé secrète)."; exit 1 ;;
+          esac
+          mkdir -p _site
+          cp -R index.html css js _site/
+          rm -f _site/js/config.local.js
+          cat > _site/js/config.local.js <<EOF
+          export const LOCAL_CONFIG = {
+            storage: 'supabase',
+            supabase: { url: '${SUPABASE_URL}', publishableKey: '${SUPABASE_PUBLISHABLE_KEY}' },
+          };
+          EOF
+          touch _site/.nojekyll
+
+      - uses: actions/configure-pages@v6
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: _site
+      - id: deployment
+        uses: actions/deploy-pages@v5

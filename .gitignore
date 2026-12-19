@@ -1,0 +1,23 @@
+# ---------- Secrets : ne jamais les envoyer sur GitHub ----------
+# Tes clés (Supabase, etc.) vont dans js/config.local.js, jamais dans js/config.js.
+# Modèle à copier : js/config.local.example.js
+js/config.local.js
+*.local.js
+!*.local.example.js
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# ---------- Fichiers de travail ----------
+# Sauvegardes de tes collections (données personnelles)
+sauvegardes/
+# Cache des appels PokeAPI du script de build (250 Mo, se reconstruit tout seul)
+.cache/
+# Réglages locaux de Claude Code (propres à cet ordinateur)
+.claude/settings.local.json
+
+# ---------- Système ----------
+.DS_Store
+Thumbs.db
