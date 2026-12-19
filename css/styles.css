@@ -358,3 +358,25 @@ input[type="checkbox"]:disabled + * , label:has(input:disabled) { opacity: .5; c
 .login-forgot { justify-self: center; font-weight: 500; font-size: .9rem; }
 #account-dialog fieldset { display: grid; gap: .8rem; border: 0; padding: 0; margin: 0; }
 #account-dialog legend { font-weight: 700; margin-bottom: .2rem; }
+
+/* ---------- Carte « Installer l'application » (téléphone, navigateur) ---------- */
+.install-hint {
+  position: fixed; z-index: 15; left: 50%; translate: -50% 0; bottom: max(1rem, calc(env(safe-area-inset-bottom) + .5rem));
+  width: min(480px, calc(100vw - 1.5rem)); max-height: calc(100dvh - 6rem); overflow-y: auto;
+  display: grid; gap: .9rem; padding: 1.1rem; border-radius: 20px;
+  background: var(--surface); border: 1px solid var(--border); box-shadow: 0 20px 60px rgb(0 0 0 / .25);
+  animation: install-in .3s ease-out;
+}
+@keyframes install-in { from { opacity: 0; transform: translateY(1.5rem); } }
+.install-head { display: grid; grid-template-columns: auto 1fr auto; gap: .8rem; align-items: start; }
+.install-head img { border-radius: 12px; }
+.install-head h2 { margin: 0; font-size: 1.1rem; }
+.install-head p { margin: .2rem 0 0; color: var(--text-2); font-size: .9rem; }
+.install-close { margin: -.3rem -.3rem 0 0; }
+.install-close svg { width: 18px; height: 18px; }
+.install-steps { padding: .9rem 1rem; border-radius: var(--radius); background: var(--surface-2); }
+.install-steps h3 { margin: 0 0 .5rem; font-size: .95rem; }
+.install-steps ol { margin: 0; padding-left: 1.3rem; display: grid; gap: .4rem; font-size: .9rem; }
+.install-steps .hint { margin: .7rem 0 0; }
+.inline-icon { width: 1.05em; height: 1.05em; vertical-align: -.15em; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.install-actions { display: flex; justify-content: flex-end; gap: .5rem; }

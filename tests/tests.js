@@ -5,6 +5,7 @@ import { entriesFor, progress, makeCollection, defaultName } from '../js/domain/
 import { createLocalAdapter } from '../js/storage/local.js';
 import { createSupabaseAdapter, PAGE } from '../js/storage/supabase.js';
 import { createAuth, parseAuthHash } from '../js/auth.js';
+import { installPlatform } from '../js/ui/install-hint.js';
 
 // Les tests de stockage travaillent sur leur propre clé : les vraies collections ne sont
 // jamais lues ni modifiées, même si la page de test est rechargée en plein milieu.
@@ -121,6 +122,22 @@ test('Autres formes GO Hub : Motisma 6 cases, Deoxys 4, Arceus 18 à venir, Mét
   assert(minior.length === 8 && minior.filter((e) => e.released).map((e) => e.key).join() === '774-red,774-blue'
     && minior.every((e) => !e.shiny) && minior[0].exclusive.startsWith('Hémisphère Nord'), minior.map((e) => e.key + (e.released ? '+' : '')).join());
   assert(spriteUrl(of(479)[1]) === 'https://db.pokemongohub.net/images/pokemon/479-fan.webp', spriteUrl(of(479)[1]));
+});
+
+test("Aide à l'installation : iPhone, iPad, Android ; rien sur ordinateur ni dans l'app installée", () => {
+  const iphone = 'Mozilla/5.0 (iPhone; CPU iPhone OS 26_0 like Mac OS X) AppleWebKit/605.1.15 Version/26.0 Mobile/15E148 Safari/604.1';
+  const mac = 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 Version/26.0 Safari/605.1.15';
+  const android = 'Mozilla/5.0 (Linux; Android 15; Pixel 9) AppleWebKit/537.36 Chrome/142.0 Mobile Safari/537.36';
+  const cases = [
+    [{ ua: iphone }, 'ios'],
+    [{ ua: iphone, standalone: true }, null],
+    [{ ua: mac, platform: 'MacIntel', maxTouchPoints: 5 }, 'ios'], // iPad
+    [{ ua: mac, platform: 'MacIntel', maxTouchPoints: 0 }, null],  // vrai Mac
+    [{ ua: android }, 'android'],
+    [{ ua: android, standalone: true }, null],
+    [{ ua: android, platform: 'MacIntel', maxTouchPoints: 5 }, 'android'], // émulateur, tablette
+  ];
+  for (const [nav, want] of cases) assert(installPlatform(nav) === want, `${JSON.stringify(nav).slice(0, 80)} → ${installPlatform(nav)}`);
 });
 
 test('Chromatique : retire les sortis sans chromatique, garde les non sortis et le reste', () => {
