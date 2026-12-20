@@ -1,5 +1,5 @@
 // Mini-runner de tests sans dépendance. Ouvrir /tests/ dans le navigateur.
-import { ENTRIES, spriteUrl } from '../js/data/pokedex.js';
+import { ENTRIES, REGIONS, REGION_ORDER, spriteUrl } from '../js/data/pokedex.js';
 import { SPECIES } from '../js/data/pokedex.generated.js';
 import { entriesFor, progress, makeCollection, defaultName } from '../js/domain/collections.js';
 import { createLocalAdapter } from '../js/storage/local.js';
@@ -26,6 +26,18 @@ test('Les 1025 espèces sont chargées, dont 960 sorties', () => {
 test('Les 9 régions sont présentes', () => {
   const gens = new Set(ENTRIES.map((e) => e.gen));
   assert(gens.size === 9, `générations : ${[...gens].join(',')}`);
+});
+
+test('Régions du jeu : Hisui (899-905 + formes de Hisui) et Inconnu (Meltan, Melmetal)', () => {
+  const zones = new Set(ENTRIES.map((e) => e.zone));
+  assert(zones.size === 11 && [...zones].every((z) => REGIONS[z] && REGION_ORDER.includes(z)), `zones : ${[...zones].join(',')}`);
+  const base = (z) => ENTRIES.filter((e) => e.zone === z && e.form === 'base').map((e) => e.dex);
+  assert(base(10).join() === '899,900,901,902,903,904,905', `Hisui : ${base(10)}`);
+  assert(base(11).join() === '808,809', `Inconnu : ${base(11)}`);
+  const hisuiForms = ENTRIES.filter((e) => e.form === 'regional' && e.region === 'Hisui');
+  assert(hisuiForms.length > 0 && hisuiForms.every((e) => e.zone === 10), 'formes de Hisui hors de Hisui');
+  assert(!base(8).some((d) => d >= 899) && !base(7).includes(808), 'Galar ou Alola gardent encore ces Pokémon');
+  assert(ENTRIES.find((e) => e.key === '808').gen === 7, 'la génération ne doit pas changer');
 });
 
 test('Un Pokémon non sorti est présent mais marqué (Pêchaminus #1025)', () => {

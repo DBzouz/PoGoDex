@@ -6,10 +6,31 @@ import { SPECIES, FORMS, VARIANTS, COSTUMES, TYPE_LABELS } from './pokedex.gener
 
 export { TYPE_LABELS };
 
+/**
+ * Régions du jeu Pokémon GO. 1 à 9 suivent les générations ; Hisui et « Inconnu »
+ * n'ont pas de génération à elles, elles reçoivent donc 10 et 11. Ces numéros sont
+ * mémorisés (dernière région choisie) : ne pas les changer.
+ */
 export const REGIONS = {
   1: 'Kanto', 2: 'Johto', 3: 'Hoenn', 4: 'Sinnoh', 5: 'Unys',
-  6: 'Kalos', 7: 'Alola', 8: 'Galar', 9: 'Paldea',
+  6: 'Kalos', 7: 'Alola', 8: 'Galar', 10: 'Hisui', 9: 'Paldea', 11: 'Inconnu',
 };
+/** Ordre d'affichage des régions (Hisui entre Galar et Paldea, comme dans le jeu). */
+export const REGION_ORDER = [1, 2, 3, 4, 5, 6, 7, 8, 10, 9, 11];
+
+const HISUI = 10;
+const UNKNOWN = 11;
+/**
+ * Région de jeu d'une entrée. Par défaut celle de sa génération, sauf :
+ * Cerbyllin à Amovénus (899-905) et les formes de Hisui → Hisui ;
+ * Meltan et Melmetal (808-809), découverts dans Pokémon GO → Inconnu.
+ */
+function zoneOf(entry) {
+  if (entry.dex === 808 || entry.dex === 809) return UNKNOWN;
+  if (entry.dex >= 899 && entry.dex <= 905) return HISUI;
+  if (entry.form === 'regional' && entry.region === 'Hisui') return HISUI;
+  return entry.gen;
+}
 
 const SPRITE_BASE = 'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/home';
 // Images Pokémon GO Hub : Méga, Gigamax et fusions (y compris celles pas encore sorties,
@@ -38,6 +59,7 @@ export function spriteUrl(entry, { shiny = false } = {}) {
  * @property {boolean} released  sorti dans Pokémon GO (sinon visible mais non cochable)
  * @property {string} name
  * @property {number} gen       pour une forme régionale : génération de sa région (Goupix d'Alola = 7)
+ * @property {number} zone      région de jeu pour le filtre (clé de REGIONS) : comme gen, sauf Hisui et Inconnu
  * @property {string[]} types
  * @property {'base'|'regional'|'variant'|'mega'|'gmax'|'costume'} form
  * @property {string} [variant]  variantes et costumes : nom de la forme ("Mer Orient", "Sacha")
@@ -174,6 +196,7 @@ function buildEntries() {
   const formOrder = { base: 0, variant: 1, regional: 2, mega: 3, gmax: 4, costume: 5 };
   entries.sort((a, b) => a.dex - b.dex || formOrder[a.form] - formOrder[b.form]
     || (a.order ?? 0) - (b.order ?? 0) || a.key.localeCompare(b.key));
+  for (const e of entries) e.zone = zoneOf(e);
   return Object.freeze(entries);
 }
 

@@ -1,7 +1,7 @@
 // Vue d'une collection : grille cliquable, onglets Tout / Attrapé / Manque,
 // recherche, filtre par région et filtre classiques / formes régionales.
 import { collectionStyle, REGIONAL_OPTION_TYPES, VARIANT_OPTION_TYPES, EXCLUSIVE_OPTION_TYPES, entriesFor, progress } from '../domain/collections.js';
-import { REGIONS, spriteUrl } from '../data/pokedex.js';
+import { REGIONS, REGION_ORDER, spriteUrl } from '../data/pokedex.js';
 import { esc, ballIcon, formatDex, normalize, toast, userMessage, FALLBACK_SPRITE } from './dom.js';
 import { badgesHtml } from './home.js';
 
@@ -41,7 +41,7 @@ export async function renderCollection(root, ctx) {
 
   const entries = entriesFor(col);
   const caught = await store.getCaught(col.id);
-  const regions = [...new Set(entries.map((e) => e.gen))].sort((a, b) => a - b);
+  const regions = [...new Set(entries.map((e) => e.zone))].sort((a, b) => REGION_ORDER.indexOf(a) - REGION_ORDER.indexOf(b));
   const searchIndex = new Map(entries.map((e) => [e.key, normalize(`${e.name} ${e.variant ?? ''} ${e.dex}`)]));
   const view = { ...loadView(col.id, regions), query: '', form: 'all', exclusiveOnly: false, hideUpcoming: false };
   const byKey = new Map(entries.map((e) => [e.key, e]));
@@ -149,7 +149,7 @@ export async function renderCollection(root, ctx) {
   function visibleEntries() {
     const q = normalize(view.query);
     return entries.filter((e) => {
-      if (view.region && e.gen !== view.region) return false;
+      if (view.region && e.zone !== view.region) return false;
       if (view.form === 'regional' && e.form !== 'regional') return false;
       if (view.form === 'classic' && e.form === 'regional') return false;
       if (view.exclusiveOnly && !e.exclusive) return false;
