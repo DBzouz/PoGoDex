@@ -231,7 +231,7 @@ partir de deux variables du dépôt, puis publie. Aucune clé n'est dans le dép
 - Sortie dans le jeu, shiny, Dynamax, Méga, Gigamax : Pokémon GO Hub (instantané daté dans
   `data/pogohub-snapshot.json`).
 - Les 1025 espèces sont affichées. Les 65 pas encore sorties dans Pokémon GO apparaissent en
-  pointillés, ne se cochent pas, ne comptent pas dans la progression ni dans « Il me manque ».
+  pointillés, ne se cochent pas, ne comptent pas dans la progression ni dans « Manque ».
   Le jour où l'une sort, relancer le build suffit : sa clé (son numéro) ne change pas.
   GO Hub annonce par exemple « 90 sur 147 » pour Paldea parce qu'il compte aussi les formes
   (Tapatoès ×4, Nigirigon ×3…) ; en espèces, c'est 76 sur 120 chez GO Hub, 78 ici (voir plus bas).

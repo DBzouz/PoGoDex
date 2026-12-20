@@ -18,15 +18,31 @@ export const formatDex = (n) => `#${String(n).padStart(4, '0')}`;
 /** Normalise pour la recherche : insensible à la casse et aux accents. */
 export const normalize = (s) => s.normalize('NFD').replace(/\p{Diacritic}/gu, '').toLowerCase().trim();
 
-/** Affiche une notification éphémère. Les erreurs sont annoncées immédiatement aux lecteurs d'écran. */
-export function toast(message, { error = false, duration = 3500 } = {}) {
+/**
+ * Affiche une notification éphémère. Les erreurs sont annoncées immédiatement aux lecteurs d'écran.
+ * action : bouton dans la notification (ex. « Annuler »), qui la ferme une fois touché.
+ * @param {string} message
+ * @param {{ error?: boolean, duration?: number, action?: { label: string, onClick: () => void } }} [opts]
+ */
+export function toast(message, { error = false, duration = 3500, action } = {}) {
   const box = document.getElementById('toasts');
   const el = document.createElement('div');
-  el.className = `toast${error ? ' toast-error' : ''}`;
+  el.className = `toast${error ? ' toast-error' : ''}${action ? ' toast-action' : ''}`;
   if (error) el.setAttribute('role', 'alert');
-  el.textContent = message;
+  const text = document.createElement('span');
+  text.textContent = message;
+  el.append(text);
+  if (action) {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.textContent = action.label;
+    btn.addEventListener('click', () => { el.remove(); action.onClick(); });
+    el.append(btn);
+  }
   box.append(el);
-  setTimeout(() => el.remove(), error ? duration * 1.6 : duration);
+  // Un message avec action reste plus longtemps : le temps de lire et de réagir.
+  setTimeout(() => el.remove(), error ? duration * 1.6 : action ? Math.max(duration, 6000) : duration);
+  return el;
 }
 
 /** Message d'erreur affichable, quelle que soit l'origine de l'erreur. */

@@ -268,6 +268,13 @@ legend { font-weight: 700; margin-bottom: .5rem; padding: 0; }
   animation: toast-in .2s ease-out; font-weight: 500;
 }
 .toast-error { background: var(--danger); color: #fff; }
+.toast-action { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding-block: .45rem; }
+.toast-action button {
+  flex: none; min-height: 40px; padding: .3rem .9rem; border: 0; border-radius: 999px;
+  background: color-mix(in srgb, var(--bg) 18%, transparent); color: inherit; font-weight: 700;
+}
+/* Carte qui quitte « Manque » ou « Attrapé » : fondu et léger rétrécissement. */
+.grid > li.is-leaving { opacity: 0; transform: scale(.85); transition: opacity .25s, transform .25s; pointer-events: none; }
 @keyframes toast-in { from { opacity: 0; translate: 0 8px; } }
 
 /* ---------- Formes régionales ---------- */
@@ -383,3 +390,4 @@ input[type="checkbox"]:disabled + * , label:has(input:disabled) { opacity: .5; c
 .install-footer { display: flex; justify-content: center; padding: 0 1rem max(1.5rem, env(safe-area-inset-bottom)); margin-top: -2.5rem; }
 .install-footer .btn { font-size: .9rem; color: var(--text-2); }
 .install-footer svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
+.grid > li.empty { grid-column: 1 / -1; }

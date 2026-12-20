@@ -1,4 +1,4 @@
-// Vue d'une collection : grille cliquable, onglets Tout / J'ai / Il me manque,
+// Vue d'une collection : grille cliquable, onglets Tout / Attrapé / Manque,
 // recherche, filtre par région et filtre classiques / formes régionales.
 import { collectionStyle, REGIONAL_OPTION_TYPES, VARIANT_OPTION_TYPES, EXCLUSIVE_OPTION_TYPES, entriesFor, progress } from '../domain/collections.js';
 import { REGIONS, spriteUrl } from '../data/pokedex.js';
@@ -7,9 +7,26 @@ import { badgesHtml } from './home.js';
 
 const TABS = [
   { id: 'all', label: 'Tout' },
-  { id: 'have', label: "J'ai" },
-  { id: 'need', label: 'Il me manque' },
+  { id: 'have', label: 'Attrapé' },
+  { id: 'need', label: 'Manque' },
 ];
+
+/** Onglet et région choisis, mémorisés par collection sur cet appareil. */
+const viewKey = (id) => `pogodex:view:${id}`;
+function loadView(id, regions) {
+  try {
+    const saved = JSON.parse(localStorage.getItem(viewKey(id)) ?? '{}');
+    return {
+      tab: TABS.some((t) => t.id === saved.tab) ? saved.tab : 'all',
+      region: regions.includes(saved.region) ? saved.region : null, // région disparue : on oublie
+    };
+  } catch {
+    return { tab: 'all', region: null };
+  }
+}
+function saveView(id, { tab, region }) {
+  try { localStorage.setItem(viewKey(id), JSON.stringify({ tab, region })); } catch {}
+}
 
 const CHECK_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
 
@@ -26,7 +43,8 @@ export async function renderCollection(root, ctx) {
   const caught = await store.getCaught(col.id);
   const regions = [...new Set(entries.map((e) => e.gen))].sort((a, b) => a - b);
   const searchIndex = new Map(entries.map((e) => [e.key, normalize(`${e.name} ${e.variant ?? ''} ${e.dex}`)]));
-  const view = { tab: 'all', query: '', region: null, form: 'all', exclusiveOnly: false, hideUpcoming: false };
+  const view = { ...loadView(col.id, regions), query: '', form: 'all', exclusiveOnly: false, hideUpcoming: false };
+  const byKey = new Map(entries.map((e) => [e.key, e]));
   const upcomingCount = entries.filter((e) => !e.released).length;
   const exclusiveCount = entries.filter((e) => e.exclusive).length;
   const exclusiveCollection = Boolean(col.exclusives) && EXCLUSIVE_OPTION_TYPES.has(col.type);
@@ -93,13 +111,13 @@ export async function renderCollection(root, ctx) {
         </button>
       </div>
       <div class="segmented" role="group" aria-label="Afficher">
-        ${TABS.map((t) => `<button type="button" data-tab="${t.id}" aria-pressed="${t.id === 'all'}">${t.label} <span data-count="${t.id}"></span></button>`).join('')}
+        ${TABS.map((t) => `<button type="button" data-tab="${t.id}" aria-pressed="${t.id === view.tab}">${t.label} <span data-count="${t.id}"></span></button>`).join('')}
       </div>
       <div class="filters" id="filters-panel">
       ${regions.length > 1 ? `
       <div class="chips" role="group" aria-label="Région">
-        <button type="button" class="chip" data-region="" aria-pressed="true">Toutes</button>
-        ${regions.map((g) => `<button type="button" class="chip" data-region="${g}" aria-pressed="false">${REGIONS[g] ?? `Gén. ${g}`}</button>`).join('')}
+        <button type="button" class="chip" data-region="" aria-pressed="${!view.region}">Toutes</button>
+        ${regions.map((g) => `<button type="button" class="chip" data-region="${g}" aria-pressed="${g === view.region}">${REGIONS[g] ?? `Gén. ${g}`}</button>`).join('')}
       </div>` : ''}
       ${hasRegional && hasClassic ? `
       <div class="chips" role="group" aria-label="Forme">
@@ -137,7 +155,7 @@ export async function renderCollection(root, ctx) {
       if (view.exclusiveOnly && !e.exclusive) return false;
       if (view.hideUpcoming && !e.released) return false;
       if (view.tab === 'have' && !caught.has(e.key)) return false;
-      // "Il me manque" : seulement ce qu'on peut réellement attraper.
+      // "Manque" : seulement ce qu'on peut réellement attraper.
       if (view.tab === 'need' && (caught.has(e.key) || !e.released)) return false;
       return !q || searchIndex.get(e.key).includes(q);
     });
@@ -193,33 +211,76 @@ export async function renderCollection(root, ctx) {
     const list = visibleEntries();
     $('[data-ref="result-count"]').textContent = `${list.length} Pokémon affiché${list.length > 1 ? 's' : ''}`;
     if (list.length === 0) {
-      const done = view.tab === 'need' && !view.query && !view.region && view.form === 'all' && !view.exclusiveOnly;
-      grid.innerHTML = `<li class="empty">${done
-        ? '<strong>Collection complète !</strong>Il ne te manque plus aucun Pokémon ici.'
-        : '<strong>Aucun résultat</strong>Essaie un autre nom, numéro ou filtre.'}</li>`;
+      const unfiltered = !view.query && !view.region && view.form === 'all' && !view.exclusiveOnly;
+      let message = '<strong>Aucun résultat</strong>Essaie un autre nom, numéro ou filtre.';
+      if (view.tab === 'need' && unfiltered) message = '<strong>Collection complète !</strong>Il ne te manque plus aucun Pokémon ici.';
+      else if (view.tab === 'need') message = '<strong>Rien ne manque ici !</strong>Tout est attrapé pour ce filtre.';
+      else if (view.tab === 'have') message = '<strong>Aucun Pokémon attrapé ici</strong>Touche une carte dans « Tout » ou « Manque » pour la cocher.';
+      grid.innerHTML = `<li class="empty">${message}</li>`;
       return;
     }
     grid.innerHTML = list.map(cardHtml).join('');
   }
 
+  /**
+   * Coche ou décoche, de façon optimiste : l'interface réagit tout de suite et revient
+   * en arrière si l'écriture échoue (hors ligne, session expirée…).
+   * @returns {Promise<boolean>} true si c'est enregistré
+   */
+  async function setOwned(key, value) {
+    value ? caught.add(key) : caught.delete(key);
+    grid.querySelector(`[data-key="${key}"]`)?.setAttribute('aria-pressed', String(value));
+    updateStats();
+    try {
+      await store.setCaught(col.id, key, value);
+      return true;
+    } catch (err) {
+      value ? caught.delete(key) : caught.add(key);
+      updateStats();
+      renderGrid();
+      toast(userMessage(err), { error: true });
+      return false;
+    }
+  }
+
+  /** Retire une carte de la grille en douceur (fondu), puis met à jour le compte affiché. */
+  function removeCard(btn) {
+    const li = btn.closest('li');
+    // Clavier : le focus passe à la carte suivante (ou précédente) au lieu de se perdre.
+    const neighbour = (li.nextElementSibling ?? li.previousElementSibling)?.querySelector('button.poke');
+    if (li.contains(document.activeElement)) neighbour?.focus({ preventScroll: true });
+    li.classList.add('is-leaving');
+    const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    setTimeout(() => {
+      li.remove();
+      const left = grid.querySelectorAll(':scope > li:not(.empty)').length;
+      if (left === 0) renderGrid(); // message « Collection complète ! » ou « Aucun résultat »
+      else $('[data-ref="result-count"]').textContent = `${left} Pokémon affiché${left > 1 ? 's' : ''}`;
+    }, reduced ? 0 : 260);
+  }
+
   // Un seul écouteur pour toute la grille (délégation) : rapide même avec 1000 cartes.
   grid.addEventListener('click', async (ev) => {
     const btn = ev.target.closest('button.poke');
-    if (!btn) return;
+    if (!btn || btn.closest('.is-leaving')) return;
     const key = btn.dataset.key;
     const next = !caught.has(key);
-    // Mise à jour optimiste : l'interface réagit tout de suite, on annule si l'écriture échoue.
-    next ? caught.add(key) : caught.delete(key);
-    btn.setAttribute('aria-pressed', String(next));
-    updateStats();
-    try {
-      await store.setCaught(col.id, key, next);
-    } catch (err) {
-      next ? caught.delete(key) : caught.add(key);
-      btn.setAttribute('aria-pressed', String(!next));
-      updateStats();
-      toast(userMessage(err), { error: true });
-    }
+    // Dans « Manque », un Pokémon attrapé n'a plus sa place (et inversement dans « Attrapé ») :
+    // sa carte s'efface, avec un « Annuler » pour rattraper un tap raté.
+    const leaves = (view.tab === 'need' && next) || (view.tab === 'have' && !next);
+    if (leaves) removeCard(btn);
+    if (!(await setOwned(key, next)) || !leaves) return;
+    const name = byKey.get(key)?.name ?? 'Pokémon';
+    toast(`${name} ${next ? 'attrapé' : 'retiré des attrapés'}`, {
+      action: {
+        label: 'Annuler',
+        onClick: async () => {
+          if (!(await setOwned(key, !next))) return;
+          renderGrid();
+          grid.querySelector(`[data-key="${key}"]`)?.focus();
+        },
+      },
+    });
   });
 
   // L'événement "error" ne remonte pas : on l'écoute en phase de capture.
@@ -230,6 +291,7 @@ export async function renderCollection(root, ctx) {
 
   root.querySelectorAll('[data-tab]').forEach((b) => b.addEventListener('click', () => {
     view.tab = b.dataset.tab;
+    saveView(col.id, view);
     root.querySelectorAll('[data-tab]').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
     renderGrid();
   }));
@@ -288,6 +350,7 @@ export async function renderCollection(root, ctx) {
 
   root.querySelectorAll('[data-region]').forEach((b) => b.addEventListener('click', () => {
     view.region = b.dataset.region ? Number(b.dataset.region) : null;
+    saveView(col.id, view);
     root.querySelectorAll('[data-region]').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
     renderGrid();
   }));
