@@ -161,7 +161,8 @@ export async function renderCollection(root, ctx) {
       if (view.hideUpcoming && !e.released) return false;
       if (view.tab === 'have' && !caught.has(e.key)) return false;
       // "Manque" : seulement ce qu'on peut réellement attraper.
-      if (view.tab === 'need' && (caught.has(e.key) || !e.released)) return false;
+      // Manque : tout ce qui n'est pas coché, y compris les Pokémon pas encore sortis (grisés).
+      if (view.tab === 'need' && caught.has(e.key)) return false;
       return !q || searchIndex.get(e.key).includes(q);
     });
   }
@@ -202,7 +203,7 @@ export async function renderCollection(root, ctx) {
       + (p.upcoming ? `<span class="upcoming-note"> · ${p.upcoming} pas encore sortis</span>` : '');
     $('[data-count="all"]').textContent = p.total + p.upcoming;
     $('[data-count="have"]').textContent = p.owned;
-    $('[data-count="need"]').textContent = p.total - p.owned;
+    $('[data-count="need"]').textContent = entries.filter((e) => !caught.has(e.key)).length;
   }
 
   /** Badge du bouton Filtres : combien de filtres sont actifs (utile quand le panneau est replié). */
