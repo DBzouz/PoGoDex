@@ -77,8 +77,12 @@ export function isEligible(entry, collection) {
   if (entry.form === 'regional' && !regionalWanted) return false;
 
   // Variantes : soit l'espèce compte pour une case, soit chacune de ses formes (jamais les deux).
-  if (entry.form === 'variant' && !showsVariants(collection)) return false;
+  // Exception Dynamax : quand les formes Dynamax sont connues une par une (Salarsen Aigüe et Grave),
+  // chacune a sa case et l'espèce n'en a pas.
+  const dynamaxForm = collection.type === 'dynamax' && entry.form === 'variant' && entry.dynamax;
+  if (entry.form === 'variant' && !showsVariants(collection) && !dynamaxForm) return false;
   if (entry.hasVariants && showsVariants(collection)) return false;
+  if (collection.type === 'dynamax' && entry.dynamaxByForm) return false;
 
   // Options "uniquement" : cochées ensemble, elles montrent les deux familles côte à côte.
   // Combinées aux exclusivités, elles restreignent encore (formes régionales exclusives…).

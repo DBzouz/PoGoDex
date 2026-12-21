@@ -18,14 +18,37 @@
     947
   ],
   "releasedRemove": [],
-  "shinyAdd": [],
+  "shinyAdd": [
+    837,
+    838,
+    839
+  ],
   "shinyRemove": [
     774,
     946,
     947
   ],
+  "dynamaxAdd": [
+    415,
+    416,
+    467,
+    546,
+    547,
+    677,
+    678,
+    849
+  ],
+  "dynamaxForms": [
+    "27-alola",
+    "28-alola",
+    "849-amped",
+    "849-low-key"
+  ],
   "_notes": {
     "releasedAdd 774, 946, 947": "Météno, Virovent, Virevorreur : sortis d'après margxt.fr (liste du 19/12/2026, commentaire du 04/11/2026), GO Hub pas encore à jour. Choix validé le 19/12/2026.",
-    "shinyRemove 774, 946, 947": "Aucune source ne confirme leur version chromatique : on reste prudent."
+    "shinyRemove 774, 946, 947": "Aucune source ne confirme leur version chromatique : on reste prudent.",
+    "shinyAdd 837, 838, 839": "Charbi, Wagomine, Monthracite chromatiques : sortie annoncée par le joueur pour la semaine du 21/12/2026.",
+    "dynamaxAdd": "Apitrini, Apireine, Maganon, Doudouvet, Farfaduvet, Psystigri, Mistigrix, Salarsen : manquants signalés par le joueur le 21/12/2026.",
+    "dynamaxForms": "Formes Dynamax une par une (clés de forme) : Sablette et Sablaireau d'Alola (sortie semaine du 21/12/2026), Salarsen Aigüe et Grave. Une espèce dont des formes sont listées ici a une case par forme dans les collections Dynamax."
   }
 }

@@ -74,6 +74,7 @@ export function spriteUrl(entry, { shiny = false } = {}) {
  * @property {boolean} shiny     version chromatique sortie
  * @property {boolean} shadow    version obscure sortie
  * @property {boolean} dynamax
+ * @property {boolean} [dynamaxByForm]  espèce dont seules certaines formes sont listées en Dynamax (une case par forme)
  * @property {boolean} mythical  fabuleux (non échangeable, donc jamais chanceux)
  * @property {boolean} legendary
  * @property {string|null} exclusive        exclusivité régionale : zone où il apparaît (null sinon)
@@ -101,6 +102,7 @@ function buildEntries() {
       shiny: s.shiny,
       shadow: s.shadow,
       dynamax: s.dynamax,
+      dynamaxByForm: Boolean(s.dynamaxByForm),
       mythical: s.mythical,
       legendary: s.legendary,
       exclusive: s.exclusive,
@@ -128,7 +130,7 @@ function buildEntries() {
       spriteId: v.spriteId,
       shiny: v.shiny ?? s.shiny,
       shadow: false, // pas de source fiable par forme
-      dynamax: false,
+      dynamax: Boolean(v.dynamax), // seulement les formes listées une par une (Salarsen Aigüe et Grave)
       mythical: s.mythical,
       legendary: s.legendary,
       exclusive: v.exclusive,
@@ -156,7 +158,7 @@ function buildEntries() {
       spriteId: f.spriteId,
       shiny: f.shiny,
       shadow: false, // aucune source fiable pour les formes obscures, on reste prudent
-      dynamax: f.form === 'gmax',
+      dynamax: f.form === 'gmax' || Boolean(f.dynamax), // Gigamax, ou forme régionale Dynamax
       mythical: s.mythical,
       legendary: s.legendary,
       exclusive: f.exclusive ?? null,

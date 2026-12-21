@@ -178,6 +178,25 @@ test('Formes de combat marquées ; Mimiqui a ses 2 formes ; Météno : noyaux ro
   assert(out.join() === '774-green,774-red,774-yellow', `Météno sortis : ${out}`);
 });
 
+test('Dynamax : 8 espèces ajoutées, Salarsen en 2 formes, Sablette et Sablaireau d\'Alola avec l\'option régionale', () => {
+  const keys = (opts) => entriesFor(makeCollection({ type: 'dynamax', ...opts })).map((e) => e.key);
+  const plain = keys({});
+  for (const k of ['415', '416', '467', '546', '547', '677', '678']) assert(plain.includes(k), `${k} absent`);
+  assert(plain.includes('849-amped') && plain.includes('849-low-key') && !plain.includes('849'), 'Salarsen : ' + plain.filter((k) => k.startsWith('849')));
+  assert(!plain.includes('27-alola'), 'formes régionales sans l\'option');
+  const regional = keys({ regional: true });
+  assert(regional.includes('27-alola') && regional.includes('28-alola'), 'Sablette/Sablaireau d\'Alola absents');
+  assert(!keys({ type: 'normal' }).includes('849-amped'), 'forme Dynamax dans une collection Normal');
+});
+
+test('Charbi, Wagomine, Monthracite chromatiques ; Axoloto de Paldea Tenue des fêtes avec l\'icône du jeu', () => {
+  const shiny = entriesFor(makeCollection({ type: 'normal', shiny: true })).map((e) => e.key);
+  assert(['837', '838', '839'].every((k) => shiny.includes(k)), 'Charbi et évolutions absents');
+  const axo = ENTRIES.find((e) => e.key === 'c-m-194-paldea-fetes');
+  assert(spriteUrl(axo).endsWith('pm194.fPALDEA_WINTER_2026_01.icon.png'), spriteUrl(axo));
+  assert(ENTRIES.some((e) => e.key === 'c-m-465-fetes' && e.form === 'costume'), 'Bouldeneu Tenue des fêtes absent');
+});
+
 test('Zarbi : 28 lettres, Spinda : 9 motifs, tous sortis et chromatiques, icônes du jeu GO Hub', () => {
   const list = entriesFor(makeCollection({ type: 'normal', variants: true }));
   const unown = list.filter((e) => e.dex === 201);
@@ -424,10 +443,10 @@ test('Options « uniquement » : formes régionales, autres formes, ou les deux 
     defaultName({ type: 'normal', regionalOnly: true, variantsOnly: true }));
 });
 
-test('Costumes : 309 images GO Hub vérifiées, les autres gardent godex ou margxt', () => {
+test('Costumes : 310 images GO Hub vérifiées, les autres gardent godex ou margxt', () => {
   const costumes = ENTRIES.filter((e) => e.form === 'costume');
   const gohub = costumes.filter((e) => spriteUrl(e).startsWith('https://db.pokemongohub.net/'));
-  assert(gohub.length === 309, `${gohub.length} costumes GO Hub`);
+  assert(gohub.length === 310, `${gohub.length} costumes GO Hub`);
   const key = (k) => costumes.find((e) => e.key === k);
   assert(spriteUrl(key('c-0150_armored')) === 'https://db.pokemongohub.net/images/pokemon/150-armored.webp', 'Mewtwo Armure');
   const clone = key('c-0006_clone');
@@ -451,7 +470,7 @@ test('Costume : 333 costumes (329 godex + 4 margxt, sans doublon), une case chac
   assert(ponyta.region === 'Galar' && ponyta.gen === 8 && ponyta.variant === 'Meloetta', 'Ponyta de Galar');
   const wooper = list.find((e) => e.key === 'c-m-194-paldea-fetes');
   assert(wooper.region === 'Paldea' && wooper.gen === 9
-    && spriteUrl(wooper, { shiny: true }) === 'https://www.margxt.fr/wp-content/uploads/2026/07/194-Axoloto-Paldea-Fete-Hiver-shiny.webp', JSON.stringify(wooper));
+    && spriteUrl(wooper, { shiny: true }) === 'https://db.pokemongohub.net/images/ingame/normal/pm194.fPALDEA_WINTER_2026_01.s.icon.png', JSON.stringify(wooper));
 });
 
 test('Stockage local : ancienne collection Purifié convertie en Obscur + Purifiés', async () => {

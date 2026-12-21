@@ -165,7 +165,8 @@ def main():
 
     released = (set(range(1, MAX_DEX + 1)) - set(snap["notReleased"]) | set(ov["releasedAdd"])) - set(ov["releasedRemove"])
     no_shiny = (set(snap["noShiny"]) | set(ov["shinyRemove"])) - set(ov["shinyAdd"])
-    dynamax = set(snap["dynamax"])
+    dynamax = (set(snap["dynamax"]) | set(ov.get("dynamaxAdd", []))) - set(ov.get("dynamaxRemove", []))
+    dynamax_forms = set(ov.get("dynamaxForms", []))
     shadow = (
         legacy
         | set(snap["bestShadows"])
@@ -357,6 +358,17 @@ def main():
     for v in variants:
         if v["key"] in BATTLE_FORMS:
             v["battle"] = True
+    # Formes Dynamax une par une (overrides.json > dynamaxForms) : formes régionales et variantes.
+    for item in [*forms, *variants]:
+        if item["key"] in dynamax_forms:
+            item["dynamax"] = True
+    split = {v["dex"] for v in variants if v.get("dynamax")}
+    for r in rows:
+        if r["dex"] in split:
+            r["dynamaxByForm"] = True   # collections Dynamax : une case par forme, pas par espèce
+    missing_dyn = dynamax_forms - {x["key"] for x in [*forms, *variants]}
+    if missing_dyn:
+        print("Formes Dynamax introuvables : " + ", ".join(sorted(missing_dyn)), file=sys.stderr)
     missing_battle = BATTLE_FORMS - {v["key"] for v in variants}
     if missing_battle:
         print("Formes de combat introuvables : " + ", ".join(sorted(missing_battle)), file=sys.stderr)
