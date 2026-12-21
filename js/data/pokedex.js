@@ -74,6 +74,7 @@ export function spriteUrl(entry, { shiny = false } = {}) {
  * @property {boolean} shiny     version chromatique sortie
  * @property {boolean} shadow    version obscure sortie
  * @property {boolean} dynamax
+ * @property {boolean} [dynamaxOnly]  sorti seulement en Dynamax (Wushours, Shifours) : « pas encore sorti » ailleurs
  * @property {boolean} [dynamaxByForm]  espèce dont seules certaines formes sont listées en Dynamax (une case par forme)
  * @property {boolean} mythical  fabuleux (non échangeable, donc jamais chanceux)
  * @property {boolean} legendary
@@ -103,6 +104,7 @@ function buildEntries() {
       shadow: s.shadow,
       dynamax: s.dynamax,
       dynamaxByForm: Boolean(s.dynamaxByForm),
+      dynamaxOnly: Boolean(s.dynamaxOnly),
       mythical: s.mythical,
       legendary: s.legendary,
       exclusive: s.exclusive,
@@ -124,6 +126,7 @@ function buildEntries() {
       goIcon: v.goIcon,
       variant: v.label,
       battle: Boolean(v.battle),
+      dynamaxOnly: Boolean(s.dynamaxOnly),
       gen: s.gen,
       types: v.types,
       form: 'variant',

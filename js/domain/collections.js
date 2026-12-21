@@ -60,6 +60,13 @@ const onlyVariants = (c) => Boolean(c.variantsOnly) && VARIANT_OPTION_TYPES.has(
 export const showsVariants = (c) => (Boolean(c.variants) || onlyVariants(c)) && VARIANT_OPTION_TYPES.has(c.type);
 
 /**
+ * Sorti dans cette collection ? Un Pokémon sorti seulement en Dynamax (Wushours, Shifours)
+ * reste « pas encore sorti » dans les autres collections.
+ */
+const releasedIn = (entry, collection) =>
+  entry.released !== false && !(entry.dynamaxOnly && collection.type !== 'dynamax');
+
+/**
  * Un Pokémon a-t-il sa place dans cette collection ?
  * @param {import('../data/pokedex.js').Entry} entry
  * @param {import('../storage/adapter.js').Collection} collection
@@ -94,13 +101,16 @@ export function isEligible(entry, collection) {
   // et hors pourcentage, comme dans les autres collections : il pourra arriver chromatique.
   // Limite : GO Hub ne dit pas quels Obscurs ou Dynamax existent en chromatique, on suit donc
   // la disponibilité chromatique générale de l'espèce (ou de la forme, Méga, Gigamax, costume).
-  if (collection.shiny && entry.shiny === false && entry.released !== false) return false;
+  if (collection.shiny && entry.shiny === false && releasedIn(entry, collection)) return false;
   return true;
 }
 
 /** Entrées d'une collection, dans l'ordre du Pokédex. */
 export function entriesFor(collection) {
-  return ENTRIES.filter((e) => isEligible(e, collection));
+  // Sorti seulement en Dynamax (Wushours, Shifours) : ailleurs il reste visible mais « pas encore
+  // sorti ». Même clé, donc une coche éventuelle est conservée le jour où il sort en normal.
+  return ENTRIES.filter((e) => isEligible(e, collection))
+    .map((e) => (e.released && !releasedIn(e, collection) ? Object.freeze({ ...e, released: false }) : e));
 }
 
 /**

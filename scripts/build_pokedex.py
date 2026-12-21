@@ -167,6 +167,7 @@ def main():
     no_shiny = (set(snap["noShiny"]) | set(ov["shinyRemove"])) - set(ov["shinyAdd"])
     dynamax = (set(snap["dynamax"]) | set(ov.get("dynamaxAdd", []))) - set(ov.get("dynamaxRemove", []))
     dynamax_forms = set(ov.get("dynamaxForms", []))
+    dynamax_only = set(ov.get("dynamaxOnly", []))
     shadow = (
         legacy
         | set(snap["bestShadows"])
@@ -195,6 +196,8 @@ def main():
             # Un fabuleux n'est jamais obscur : garde-fou contre une erreur de source.
             "shadow": rel and s["dex"] in shadow and not s["mythical"],
             "dynamax": rel and s["dex"] in dynamax,
+            # Sorti seulement en Dynamax (overrides.json > dynamaxOnly) : « pas encore sorti » ailleurs.
+            **({"dynamaxOnly": True} if s["dex"] in dynamax_only else {}),
             # Exclusivité régionale : zone où il apparaît, et si seules certaines formes le sont.
             "exclusive": excl_species.get(s["dex"], {}).get("zone"),
             "exclusiveByForm": excl_species.get(s["dex"], {}).get("byForm", False),

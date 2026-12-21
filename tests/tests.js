@@ -54,7 +54,8 @@ test('Paldea : 120 espèces dont 78 sorties (GO Hub + Virovent et Virevorreur)',
 test('Progression : les non sortis ne comptent pas', () => {
   const list = entriesFor(makeCollection({ type: 'normal' }));
   const p = progress(list, new Set(['1', '1025']));
-  assert(p.total === 960 && p.upcoming === 65 && p.owned === 1, JSON.stringify(p));
+  // 960 sortis moins Wushours et Shifours, sortis seulement en Dynamax
+  assert(p.total === 958 && p.upcoming === 67 && p.owned === 1, JSON.stringify(p));
 });
 
 test('Formes régionales toutes sorties ; variante à venir seulement si la source le dit', () => {
@@ -190,6 +191,20 @@ test('Dynamax : 8 espèces ajoutées, Salarsen en 2 formes, Sablette et Sablaire
   assert(regional.includes('27-alola') && regional.includes('28-alola'), 'Sablette/Sablaireau d\'Alola absents');
   assert(!keys({ type: 'normal' }).includes('849-amped'), 'forme Dynamax dans une collection Normal');
   assert(!plain.includes('131') && keys({ type: 'gigamax' }).includes('131-gmax'), 'Lokhlass : Gigamax oui, Dynamax non');
+});
+
+test('Wushours et Shifours : sortis en Dynamax (Shifours en 2 styles), pas encore sortis ailleurs', () => {
+  const get = (opts) => entriesFor(makeCollection({ variants: true, ...opts }));
+  const dyn = get({ type: 'dynamax' }).filter((e) => e.dex === 891 || e.dex === 892);
+  assert(dyn.map((e) => `${e.key}:${e.released}`).join() === '891:true,892-single-strike:true,892-rapid-strike:true', dyn.map((e) => e.key).join());
+  for (const type of ['normal', 'shadow', 'lucky']) {
+    const other = get({ type }).filter((e) => e.dex === 891 || e.dex === 892);
+    assert(other.every((e) => !e.released), `${type} : ${other.filter((e) => e.released).map((e) => e.key)}`);
+  }
+  const normal = get({ type: 'normal', variants: false });
+  assert(normal.some((e) => e.key === '891') && normal.some((e) => e.key === '892'), 'toujours visibles en Normal');
+  const shiny = entriesFor(makeCollection({ type: 'normal', shiny: true }));
+  assert(shiny.some((e) => e.key === '891' && !e.released), 'Chromatique : Wushours doit rester affiché, grisé');
 });
 
 test('Charbi, Wagomine, Monthracite chromatiques ; Axoloto de Paldea Tenue des fêtes avec l\'icône du jeu', () => {

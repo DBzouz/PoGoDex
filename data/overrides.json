@@ -42,7 +42,9 @@
     "27-alola",
     "28-alola",
     "849-amped",
-    "849-low-key"
+    "849-low-key",
+    "892-rapid-strike",
+    "892-single-strike"
   ],
   "gigantamaxAdd": [
     {
@@ -59,6 +61,10 @@
   "formReleasedRemove": [
     "809-gmax"
   ],
+  "dynamaxOnly": [
+    891,
+    892
+  ],
   "_notes": {
     "releasedAdd 774, 946, 947": "Météno, Virovent, Virevorreur : sortis d'après margxt.fr (liste du 19/12/2026, commentaire du 04/11/2026), GO Hub pas encore à jour. Choix validé le 19/12/2026.",
     "shinyRemove 774, 946, 947": "Aucune source ne confirme leur version chromatique : on reste prudent.",
@@ -67,6 +73,7 @@
     "dynamaxForms": "Formes Dynamax une par une (clés de forme) : Sablette et Sablaireau d'Alola (sortie semaine du 21/12/2026), Salarsen Aigüe et Grave. Une espèce dont des formes sont listées ici a une case par forme dans les collections Dynamax.",
     "gigantamaxAdd": "Pikachu Gigamax : absent de GO Hub (pas de fiche, images présentes), ajouté à la demande du joueur le 21/12/2026, chromatique confirmé par le joueur le même jour.",
     "dynamaxRemove 131": "Lokhlass : sorti en Gigamax mais pas en Dynamax, d'après le joueur le 21/12/2026.",
-    "formReleasedRemove": "Formes Méga/Gigamax pas encore sorties malgré GO Hub (clés de forme). Melmetal Gigamax : d'après le joueur le 21/12/2026."
+    "formReleasedRemove": "Formes Méga/Gigamax pas encore sorties malgré GO Hub (clés de forme). Melmetal Gigamax : d'après le joueur le 21/12/2026.",
+    "dynamaxOnly": "Sortis seulement en Dynamax (pas encore en normal) : Wushours et les deux styles de Shifours, d'après le joueur le 21/12/2026. Dans les autres collections, ils restent « pas encore sortis »."
   }
 }
