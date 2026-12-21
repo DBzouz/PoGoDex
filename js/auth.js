@@ -184,6 +184,31 @@ export function createAuth({ url, key, fetch: doFetch = fetch.bind(globalThis), 
       if (!res.ok) throw authError(res, data, 'Envoi impossible');
     },
 
+    /**
+     * Supprime définitivement le compte connecté, avec ses collections et ses coches
+     * (fonction delete_my_account de supabase/schema.sql), puis oublie la session.
+     */
+    async deleteAccount() {
+      const token = await this.getAccessToken();
+      if (!token) throw new StorageError('Ta session a expiré. Reconnecte-toi, puis réessaie.');
+      let res;
+      try {
+        res = await doFetch(`${url}/rest/v1/rpc/delete_my_account`, {
+          method: 'POST',
+          headers: { apikey: key, Authorization: `Bearer ${token}`, 'Content-Type': 'application/json' },
+          body: '{}',
+        });
+      } catch (err) {
+        throw new StorageError('Pas de connexion au serveur. Vérifie ta connexion internet.', err);
+      }
+      if (!res.ok) {
+        console.error('Supabase delete_my_account', res.status, await res.text().catch(() => ''));
+        throw new StorageError(`Suppression impossible (${res.status}). Réessaie.`);
+      }
+      // Le compte n'existe plus : sa session non plus. On l'oublie aussi sur cet appareil.
+      clear();
+    },
+
     async signOut() {
       const s = load();
       clear();

@@ -76,12 +76,41 @@ async function afterSignIn() {
 
 async function showAccount({ recovery = false } = {}) {
   const [{ openAccount }, { MIN_PASSWORD }] = await Promise.all([import('./ui/account.js'), import('./auth.js')]);
-  openAccount({ auth, minLength: MIN_PASSWORD, onSignOut: signOut, recovery });
+  openAccount({ auth, minLength: MIN_PASSWORD, onSignOut: signOut, onDeleteAccount: deleteAccount, recovery });
 }
 
 async function signOut() {
   await auth.signOut();
   toast('Tu es déconnecté.');
+  location.hash = '#/';
+  await route();
+}
+
+/** Suppression définitive du compte, après confirmation. */
+async function deleteAccount() {
+  const email = auth.email;
+  const ok = await confirmDialog({
+    title: 'Supprimer ton compte ?',
+    message: `Le compte ${email ?? ''} sera supprimé avec toutes ses collections et toutes ses coches. `
+      + 'C’est définitif : personne ne pourra les récupérer. '
+      + 'Si tu veux les garder, annule et utilise d’abord « Exporter ».',
+    confirmLabel: 'Supprimer définitivement',
+    danger: true,
+  });
+  if (!ok) return;
+  // Préférences d'affichage de ses collections, rangées sur cet appareil : on les efface aussi.
+  const ids = await store.listCollections().then((list) => list.map((c) => c.id)).catch(() => []);
+  try {
+    await auth.deleteAccount();
+  } catch (err) {
+    toast(userMessage(err), { error: true });
+    return;
+  }
+  try {
+    for (const id of ids) localStorage.removeItem(`pogodex:view:${id}`);
+    localStorage.removeItem(`pogodex:migration:${email}`);
+  } catch { /* stockage indisponible : rien à effacer */ }
+  toast('Ton compte et toutes tes données ont été supprimés.');
   location.hash = '#/';
   await route();
 }
@@ -119,6 +148,16 @@ async function offerLocalMigration() {
 async function route({ focus = true } = {}) {
   const match = location.hash.match(/^#\/c\/(.+)$/);
   root.style.removeProperty('--c');
+  // Page « Données personnelles » : lisible aussi sans être connecté (avant de créer son compte).
+  if (location.hash === '#/donnees') {
+    const { renderPrivacy } = await import('./ui/privacy.js');
+    updateAccountUi();
+    renderPrivacy(root, { remote });
+    document.title = 'Données personnelles · PoGo Dex';
+    if (focus) root.focus({ preventScroll: true });
+    window.scrollTo(0, 0);
+    return;
+  }
   if (auth && !auth.signedIn) {
     await showLogin(authError);
     authError = null;

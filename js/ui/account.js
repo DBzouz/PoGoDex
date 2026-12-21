@@ -1,12 +1,12 @@
-// Fenêtre « Compte » (mode Supabase) : e-mail connecté, mot de passe, déconnexion.
+// Fenêtre « Compte » (mode Supabase) : e-mail connecté, mot de passe, déconnexion, suppression.
 import { esc, userMessage } from './dom.js';
 
 /**
  * @param {{ auth: ReturnType<typeof import('../auth.js').createAuth>, minLength: number,
- *           onSignOut: () => void, recovery?: boolean }} ctx
+ *           onSignOut: () => void, onDeleteAccount: () => void, recovery?: boolean }} ctx
  *   recovery : ouverte après un lien « mot de passe oublié », pour en choisir un nouveau.
  */
-export function openAccount({ auth, minLength, onSignOut, recovery = false }) {
+export function openAccount({ auth, minLength, onSignOut, onDeleteAccount, recovery = false }) {
   const dlg = /** @type {HTMLDialogElement} */ (document.getElementById('account-dialog'));
   dlg.innerHTML = `
     <form method="dialog" novalidate>
@@ -28,6 +28,13 @@ export function openAccount({ auth, minLength, onSignOut, recovery = false }) {
         <input type="hidden" name="username" autocomplete="username" value="${esc(auth.email ?? '')}">
         <button type="button" class="btn btn-primary" data-action="save">Enregistrer le mot de passe</button>
         <p class="login-status" id="pw-status" role="status"></p>
+      </fieldset>
+      <fieldset class="danger-zone">
+        <legend>Supprimer mon compte</legend>
+        <p class="hint">Efface tout de suite ton e-mail, ton mot de passe, tes collections et tes coches.
+          C'est définitif : pense à « Exporter » une sauvegarde avant si tu veux les garder.
+          <a href="#/donnees" data-action="privacy">Données personnelles</a></p>
+        <button type="button" class="btn btn-danger" data-action="delete">Supprimer mon compte…</button>
       </fieldset>
       <div class="dialog-actions">
         <button type="button" class="btn btn-danger" data-action="signout">Se déconnecter</button>
@@ -77,6 +84,11 @@ export function openAccount({ auth, minLength, onSignOut, recovery = false }) {
       savePassword();
     }
   });
+  form.querySelector('[data-action="delete"]').addEventListener('click', () => {
+    dlg.close();
+    onDeleteAccount();
+  });
+  form.querySelector('[data-action="privacy"]').addEventListener('click', () => dlg.close());
   form.querySelector('[data-action="signout"]').addEventListener('click', () => {
     dlg.close();
     onSignOut();

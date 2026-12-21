@@ -398,3 +398,19 @@ input[type="checkbox"]:disabled + * , label:has(input:disabled) { opacity: .5; c
 .battle-tag svg { width: 12px; height: 12px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .battle-tag { color: #fb923c; } }
 :root[data-theme="dark"] .battle-tag { color: #fb923c; }
+
+/* Pied de page et page « Données personnelles » */
+.site-footer { display: flex; justify-content: center; padding: 0 1rem max(1.25rem, env(safe-area-inset-bottom)); font-size: .85rem; }
+.install-footer:not([hidden]) + .site-footer { margin-top: -1rem; }
+.site-footer a { color: var(--text-2); }
+.site-footer a:hover { color: var(--text); }
+.prose { max-width: 42rem; line-height: 1.6; }
+.prose h1 { margin: 0 0 .5rem; font-size: clamp(1.5rem, 3vw, 2rem); letter-spacing: -.02em; }
+.prose h2 { margin: 1.6rem 0 .4rem; font-size: 1.1rem; }
+.prose p, .prose ul { margin: .4rem 0; }
+.prose ul { padding-left: 1.2rem; }
+.prose li + li { margin-top: .25rem; }
+.prose .lead { color: var(--text-2); }
+.prose .updated { margin-top: 1.6rem; color: var(--text-2); font-size: .85rem; }
+#account-dialog .danger-zone { margin-top: 1.2rem; padding-top: 1rem; border-top: 1px solid var(--border); }
+#account-dialog .danger-zone .btn { justify-self: start; }

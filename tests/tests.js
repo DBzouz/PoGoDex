@@ -597,6 +597,36 @@ test('Mot de passe : connexion, erreurs claires, lien « oublié » reconnu', as
   assert(back.type === 'recovery' && back.session.access_token === 'a', JSON.stringify(back));
 });
 
+test('Supprimer mon compte : appel RPC avec le jeton, session oubliée ; échec : rien n\'est oublié', async () => {
+  const later = Math.floor(Date.now() / 1000) + 3600;
+  const storage = memoryStorage();
+  const f = fakeFetch(async () => [204]);
+  const auth = createAuth({ url: 'https://x.supabase.co', key: 'k', fetch: f, storage });
+  auth.setSession({ access_token: 'jeton', refresh_token: 'r', expires_at: later });
+  await auth.deleteAccount();
+  const c = f.calls[0];
+  assert(c.url === 'https://x.supabase.co/rest/v1/rpc/delete_my_account' && c.method === 'POST'
+    && c.headers.Authorization === 'Bearer jeton' && c.headers.apikey === 'k', JSON.stringify(c));
+  assert(!auth.signedIn && storage.getItem('pogodex:session') === null, 'session encore là après suppression');
+
+  const kept = memoryStorage();
+  const failing = createAuth({ url: 'https://x', key: 'k', storage: kept, fetch: fakeFetch(async () => [500, { message: 'boom' }]) });
+  failing.setSession({ access_token: 'jeton', refresh_token: 'r', expires_at: later });
+  let err;
+  try { await failing.deleteAccount(); } catch (e) { err = e; }
+  assert(err?.name === 'StorageError' && failing.signedIn, `${err} / connecté : ${failing.signedIn}`);
+});
+
+test('Page Données personnelles : en ligne et hors ligne, sans données du joueur', async () => {
+  const { renderPrivacy } = await import('../js/ui/privacy.js');
+  const box = document.createElement('div');
+  renderPrivacy(box, { remote: true });
+  const online = box.textContent;
+  assert(/Supabase/.test(online) && /Irlande/.test(online) && /Supprimer mon compte/.test(online) && /Exporter/.test(online), 'texte en ligne incomplet');
+  renderPrivacy(box, { remote: false });
+  assert(/dans ce navigateur/.test(box.textContent) && !/Supprimer mon compte/.test(box.textContent), 'texte hors ligne incorrect');
+});
+
 test('Mot de passe : définition (PUT /user avec le jeton), trop court refusé sans appel', async () => {
   const storage = memoryStorage();
   const f = fakeFetch(async () => [200, { id: 'u' }]);
