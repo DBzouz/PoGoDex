@@ -118,7 +118,7 @@ test('Variantes : une image par forme (GO Hub ou icône du jeu, sinon un seul sp
   const bad = [...new Set(pokeapi.map((e) => e.dex))]
     .filter((dex) => pokeapi.filter((e) => e.dex === dex && e.spriteId === dex).length !== 1);
   const urls = new Set(variants.map((e) => spriteUrl(e)));
-  assert(variants.length === 287 && !bad.length && urls.size === variants.length,
+  assert(variants.length === 289 && !bad.length && urls.size === variants.length,
     `${variants.length} variantes, ${urls.size} images, espèces en défaut : ${bad.join()}`);
 });
 
@@ -131,7 +131,8 @@ test('Autres formes GO Hub : Motisma 6 cases, Deoxys 4, Arceus 18 à venir, Mét
   assert(of(555).map((e) => e.key).join() === '555-standard,555-zen', 'Darumacho sans doublon');
   assert(of(150).map((e) => e.key).join() === '150', 'Mewtwo Armure est un costume');
   const minior = of(774);
-  assert(minior.length === 8 && minior.filter((e) => e.released).map((e) => e.key).join() === '774-red,774-blue'
+  // Noyaux sortis d'après le joueur (2026-12-21) : rouge, jaune, vert.
+  assert(minior.length === 8 && minior.filter((e) => e.released).map((e) => e.key).join() === '774-red,774-yellow,774-green'
     && minior.every((e) => !e.shiny) && minior[0].exclusive.startsWith('Hémisphère Nord'), minior.map((e) => e.key + (e.released ? '+' : '')).join());
   assert(spriteUrl(of(479)[1]) === 'https://db.pokemongohub.net/images/pokemon/479-fan.webp', spriteUrl(of(479)[1]));
 });
@@ -164,6 +165,17 @@ test('Chromatique : retire les sortis sans chromatique, garde les non sortis et 
     'les non sortis doivent rester affichés');
   const mega = entriesFor(makeCollection({ name: 'm', type: 'mega', shiny: true }));
   assert(mega.every((e) => e.shiny !== false || e.released === false), 'Méga chromatique sans chromatique');
+});
+
+test('Formes de combat marquées ; Mimiqui a ses 2 formes ; Météno : noyaux rouge, jaune, vert sortis', () => {
+  const battle = ENTRIES.filter((e) => e.battle).map((e) => e.key).sort();
+  const want = ['681-sword-form', '774-meteor', '778-busted', '845-gorging', '845-gulping', '877-hangry'];
+  assert(battle.join() === want.join(), `combat : ${battle}`);
+  const mimiqui = ENTRIES.filter((e) => e.dex === 778 && e.form === 'variant').map((e) => e.variant);
+  assert(mimiqui.join() === 'Forme Déguisée,Forme Démasquée', `Mimiqui : ${mimiqui}`);
+  const minior = Object.fromEntries(ENTRIES.filter((e) => e.dex === 774 && e.form === 'variant').map((e) => [e.key, e.released]));
+  const out = Object.keys(minior).filter((k) => minior[k]).sort();
+  assert(out.join() === '774-green,774-red,774-yellow', `Météno sortis : ${out}`);
 });
 
 test('Zarbi : 28 lettres, Spinda : 9 motifs, tous sortis et chromatiques, icônes du jeu GO Hub', () => {
@@ -210,13 +222,14 @@ test('Exclusivités régionales : M. Mime en Europe, Pikachu non', () => {
   assert(mime.exclusive === 'Europe' && !pika.exclusive, `${mime.exclusive} / ${pika.exclusive}`);
 });
 
-test('Option Exclusivités + Autres formes : 46 espèces + 50 formes + 3 Tauros de Paldea', () => {
+test('Option Exclusivités + Autres formes : 46 espèces + 49 formes + 3 Tauros de Paldea (Météno Noyau Bleu à venir)', () => {
   const all = entriesFor(makeCollection({ type: 'normal', exclusives: true, variants: true }));
   const list = all.filter((e) => e.released);
   const count = (f) => list.filter((e) => e.form === f).length;
-  assert(all.every((e) => e.released), 'exclusivité à venir inattendue');
+  const upcoming = all.filter((e) => !e.released).map((e) => e.key).join();
+  assert(upcoming === '774-blue', `exclusivités à venir : ${upcoming}`);
   assert(list.every((e) => e.exclusive), 'entrée non exclusive');
-  assert(count('base') === 46 && count('variant') === 50 && count('regional') === 3,
+  assert(count('base') === 46 && count('variant') === 49 && count('regional') === 3,
     `base ${count('base')}, variantes ${count('variant')}, régionales ${count('regional')}`);
 });
 
@@ -231,8 +244,8 @@ test('Variantes : une case par espèce par défaut, une par forme avec l’optio
   const sancoki = (list) => list.filter((e) => e.dex === 422).map((e) => e.key).join();
   assert(sancoki(classic) === '422', sancoki(classic));
   assert(sancoki(perForm) === '422-west,422-east', sancoki(perForm));
-  // 73 espèces (11 à formes régionales, 3 à fusions, 59 d'après GO Hub) remplacées par leurs 287 formes
-  assert(perForm.length === classic.length + 287 - 73, `${classic.length} -> ${perForm.length}`);
+  // 74 espèces (11 à formes régionales, 3 à fusions, 59 d'après GO Hub, Mimiqui) remplacées par leurs 289 formes
+  assert(perForm.length === classic.length + 289 - 74, `${classic.length} -> ${perForm.length}`);
 });
 
 test('Variantes : pas d’option pour Obscur (aucune source par forme)', () => {
@@ -398,7 +411,7 @@ test('Options « uniquement » : formes régionales, autres formes, ou les deux 
   const variants = entriesFor(makeCollection({ type: 'normal', variantsOnly: true }));
   const both = entriesFor(makeCollection({ type: 'normal', regionalOnly: true, variantsOnly: true }));
   assert(regional.length === count('regional') && regional.every((e) => e.form === 'regional'), `${regional.length} régionales`);
-  assert(variants.length === count('variant') && variants.length === 287 && variants.every((e) => e.form === 'variant'), `${variants.length} formes`);
+  assert(variants.length === count('variant') && variants.length === 289 && variants.every((e) => e.form === 'variant'), `${variants.length} formes`);
   assert(both.length === regional.length + variants.length, `${both.length} en tout`);
   const tauros = entriesFor(makeCollection({ type: 'normal', regionalOnly: true, exclusives: true }));
   assert(tauros.length === 3 && tauros.every((e) => e.dex === 128), tauros.map((e) => e.key).join());

@@ -28,6 +28,11 @@ function saveView(id, { tab, region }) {
   try { localStorage.setItem(viewKey(id), JSON.stringify({ tab, region })); } catch {}
 }
 
+/** Logo des formes qui n'apparaissent qu'en combat (épées croisées + texte lu par les lecteurs d'écran). */
+const BATTLE_TAG = `<span class="battle-tag" title="Forme réservée au combat">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4l10 10M4 4h4M4 4v4M20 4L10 14M20 4h-4M20 4v4M7 17l-3 3M17 17l3 3M8 14l2 2M16 14l-2 2"/></svg>
+  Combat<span class="sr-only"> : forme réservée au combat</span></span>`;
+
 const CHECK_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
 
 /**
@@ -168,6 +173,8 @@ export async function renderCollection(root, ctx) {
       return `<li><div class="poke is-upcoming">
         <img class="sprite" src="${spriteUrl(e)}" alt="" width="88" height="88" loading="lazy" decoding="async">
         <span class="name">${esc(e.name)}</span>
+        ${e.variant ? `<span class="variant-tag">${esc(e.variant)}</span>` : ''}
+        ${e.battle ? BATTLE_TAG : ''}
         <span class="num">${formatDex(e.dex)}</span>
         <span class="upcoming-tag">Pas encore sorti</span>
       </div></li>`;
@@ -179,6 +186,7 @@ export async function renderCollection(root, ctx) {
         <img class="sprite" src="${spriteUrl(e, { shiny: col.shiny })}" alt="" width="88" height="88" loading="lazy" decoding="async">
         <span class="name">${esc(e.name)}</span>
         ${e.variant ? `<span class="variant-tag">${esc(e.variant)}</span>` : ''}
+        ${e.battle ? BATTLE_TAG : ''}
         <span class="num">${formatDex(e.dex)}</span>
         ${e.region ? `<span class="region-tag">${esc(e.region)}</span>` : ''}
         ${e.exclusive && !(exclusiveCollection || view.exclusiveOnly) ? '<span class="exclusive-tag">🌍 Exclusif</span>' : ''}

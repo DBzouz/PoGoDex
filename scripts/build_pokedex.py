@@ -58,11 +58,21 @@ FUSION_SUFFIX = {
 # - espèce écartée : Mewtwo Armure est un costume (type Costume).
 GOHUB_FORMS_SKIP = {150}
 # - corrections forme par forme. Météno est sorti (data/overrides.json, d'après margxt.fr) mais
-#   GO Hub dit ses 8 formes non sorties. Seuls les noyaux rouge et bleu ont une zone connue
-#   (liste des exclusivités régionales GO Hub) : on les marque sortis, les autres restent à venir.
+#   GO Hub dit ses 8 formes non sorties. D'après le joueur (2026-12-21), seuls les noyaux rouge,
+#   jaune et vert sont sortis ; les autres noyaux et la Forme Météore restent à venir.
+#   Les zones des noyaux rouge et bleu viennent de la liste des exclusivités régionales GO Hub.
 GOHUB_FORM_FIX = {
     "774-Red": {"released": True, "exclusive": "Hémisphère Nord (pendant les Pluies de Météno)"},
-    "774-Blue": {"released": True, "exclusive": "Hémisphère Sud (pendant les Pluies de Météno)"},
+    "774-Yellow": {"released": True},
+    "774-Green": {"released": True},
+    "774-Blue": {"released": False, "exclusive": "Hémisphère Sud (pendant les Pluies de Météno)"},
+}
+# - formes qui n'apparaissent qu'en combat (logo « Forme réservée au combat » sur la carte).
+BATTLE_FORMS = {"681-sword-form", "877-hangry", "774-meteor", "778-busted", "845-gulping", "845-gorging"}
+# - formes absentes de GO Hub et de PokeAPI côté variantes : Mimiqui Déguisée / Démasquée.
+#   Images GO Hub vérifiées (778-disguised, 778-busted) ; sprite PokeAPI 10143 = mimikyu-busted.
+EXTRA_VARIANTS = {
+    778: [("disguised", "Forme Déguisée", 778), ("busted", "Forme Démasquée", 10143)],
 }
 # - ordre imposé quand l'ordre alphabétique n'a pas de sens.
 GOHUB_FORM_ORDER = {774: ["Red", "Orange", "Yellow", "Green", "Blue", "Indigo", "Violet", "Meteor"]}
@@ -331,6 +341,25 @@ def main():
                 "released": row["released"] and f["released"], "shiny": row["shiny"] and f["shiny"],
             })
             added_forms += 1
+
+    # Formes ajoutées à la main (EXTRA_VARIANTS), puis marquage des formes de combat.
+    for dex, items in EXTRA_VARIANTS.items():
+        if dex in {v["dex"] for v in variants}:
+            continue
+        row = next(r for r in rows if r["dex"] == dex)
+        for suffix, label, sprite in items:
+            variants.append({
+                "key": f"{dex}-{suffix}", "dex": dex, "form": "variant", "label": label,
+                "spriteId": sprite, "goHub": f"{dex}-{suffix}", "types": row["types"], "exclusive": None,
+                "released": row["released"], "shiny": row["shiny"],
+            })
+            added_forms += 1
+    for v in variants:
+        if v["key"] in BATTLE_FORMS:
+            v["battle"] = True
+    missing_battle = BATTLE_FORMS - {v["key"] for v in variants}
+    if missing_battle:
+        print("Formes de combat introuvables : " + ", ".join(sorted(missing_battle)), file=sys.stderr)
 
     # Costumes (collection godex.site) : une case par tenue. Clé tirée du nom d'image godex,
     # stable tant que godex ne renomme pas l'image : "c-0025_ash-male".

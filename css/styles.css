@@ -391,3 +391,10 @@ input[type="checkbox"]:disabled + * , label:has(input:disabled) { opacity: .5; c
 .install-footer .btn { font-size: .9rem; color: var(--text-2); }
 .install-footer svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
 .grid > li.empty { grid-column: 1 / -1; }
+.battle-tag {
+  display: inline-flex; align-items: center; gap: .2rem; padding: .05rem .45rem; border-radius: 999px;
+  background: color-mix(in srgb, #c2410c 14%, transparent); color: #c2410c; font-size: .7rem; font-weight: 700;
+}
+.battle-tag svg { width: 12px; height: 12px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .battle-tag { color: #fb923c; } }
+:root[data-theme="dark"] .battle-tag { color: #fb923c; }

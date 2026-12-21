@@ -64,6 +64,7 @@ export function spriteUrl(entry, { shiny = false } = {}) {
  * @property {'base'|'regional'|'variant'|'mega'|'gmax'|'costume'} form
  * @property {string} [variant]  variantes et costumes : nom de la forme ("Mer Orient", "Sacha")
  * @property {boolean} [hasVariants]  espèce de base dont les formes existent aussi une par une
+ * @property {boolean} [battle]  forme qui n'apparaît qu'en combat (Exagide Forme Assaut, Mimiqui Démasquée…)
  * @property {string} [region]  formes régionales uniquement : "Alola", "Galar", "Hisui", "Paldea"
  * @property {number|string} spriteId  sprite PokeAPI HOME
  * @property {string} [goHub]  image GO Hub (prioritaire) : "6-mega-x", "898-ice-rider"
@@ -120,6 +121,7 @@ function buildEntries() {
       goHub: v.goHub,
       goIcon: v.goIcon,
       variant: v.label,
+      battle: Boolean(v.battle),
       gen: s.gen,
       types: v.types,
       form: 'variant',
