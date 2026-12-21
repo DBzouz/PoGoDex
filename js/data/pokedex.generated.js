@@ -1131,6 +1131,7 @@ export const FORMS = [
   {"key": "6-gmax", "dex": 6, "form": "gmax", "name": "Dracaufeu Gigamax", "spriteId": 10196, "goHub": "6-gigantamax", "shiny": true, "released": true},
   {"key": "9-gmax", "dex": 9, "form": "gmax", "name": "Tortank Gigamax", "spriteId": 10197, "goHub": "9-gigantamax", "shiny": true, "released": true},
   {"key": "12-gmax", "dex": 12, "form": "gmax", "name": "Papilusion Gigamax", "spriteId": 10198, "goHub": "12-gigantamax", "shiny": true, "released": true},
+  {"key": "25-gmax", "dex": 25, "form": "gmax", "name": "Pikachu Gigamax", "spriteId": 10199, "goHub": "25-gigantamax", "shiny": false, "released": true},
   {"key": "52-gmax", "dex": 52, "form": "gmax", "name": "Miaouss Gigamax", "spriteId": 10200, "goHub": "52-gigantamax", "shiny": true, "released": true},
   {"key": "68-gmax", "dex": 68, "form": "gmax", "name": "Mackogneur Gigamax", "spriteId": 10201, "goHub": "68-gigantamax", "shiny": true, "released": true},
   {"key": "94-gmax", "dex": 94, "form": "gmax", "name": "Ectoplasma Gigamax", "spriteId": 10202, "goHub": "94-gigantamax", "shiny": true, "released": true},

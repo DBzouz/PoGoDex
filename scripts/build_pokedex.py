@@ -205,7 +205,8 @@ def main():
     # connues (data/legacy-form-keys.json), sinon tirée du nom GO Hub ("359-mega-z").
     legacy_keys = load("legacy-form-keys.json")["keys"]
     forms, missing_sprites = [], []
-    for kind, items in (("mega", snap["mega"]), ("gmax", snap["gigantamax"])):
+    gmax_items = sorted([*snap["gigantamax"], *ov.get("gigantamaxAdd", [])], key=lambda f: f["dex"])
+    for kind, items in (("mega", snap["mega"]), ("gmax", gmax_items)):
         for f in items:
             s = by_dex[f["dex"]]
             variant = f.get("variant", "Gigantamax")

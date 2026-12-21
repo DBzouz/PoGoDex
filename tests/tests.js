@@ -90,10 +90,12 @@ test('Méga : 98 formes dont 34 pas encore sorties (Méga-Absol Z…)', () => {
   assert(absolZ && absolZ.released === false, JSON.stringify(absolZ));
 });
 
-test('Gigamax : 32 formes dont 14 pas encore sorties (Évoli, Shifours ×2…)', () => {
+test('Gigamax : 33 formes dont 14 pas encore sorties (Évoli, Shifours ×2…), Pikachu Gigamax sorti', () => {
   const gmax = entriesFor(makeCollection({ type: 'gigamax' }));
   const upcoming = gmax.filter((e) => !e.released).map((e) => e.key);
-  assert(gmax.length === 32 && upcoming.length === 14 && upcoming.includes('133-gmax') && upcoming.includes('892-gmax-rapid-strike'),
+  const pika = gmax.find((e) => e.key === '25-gmax');
+  assert(pika && pika.released && pika.name === 'Pikachu Gigamax' && gmax.indexOf(pika) === 4, 'Pikachu Gigamax absent ou mal placé');
+  assert(gmax.length === 33 && upcoming.length === 14 && upcoming.includes('133-gmax') && upcoming.includes('892-gmax-rapid-strike'),
     `${gmax.length} formes, à venir : ${upcoming.join()}`);
 });
 
