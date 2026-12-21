@@ -90,12 +90,12 @@ test('Méga : 98 formes dont 34 pas encore sorties (Méga-Absol Z…)', () => {
   assert(absolZ && absolZ.released === false, JSON.stringify(absolZ));
 });
 
-test('Gigamax : 33 formes dont 14 pas encore sorties (Évoli, Shifours ×2…), Pikachu Gigamax sorti', () => {
+test('Gigamax : 33 formes dont 15 pas encore sorties (Évoli, Melmetal, Shifours ×2…), Pikachu Gigamax sorti', () => {
   const gmax = entriesFor(makeCollection({ type: 'gigamax' }));
   const upcoming = gmax.filter((e) => !e.released).map((e) => e.key);
   const pika = gmax.find((e) => e.key === '25-gmax');
   assert(pika && pika.released && pika.shiny && pika.name === 'Pikachu Gigamax' && gmax.indexOf(pika) === 4, 'Pikachu Gigamax absent ou mal placé');
-  assert(gmax.length === 33 && upcoming.length === 14 && upcoming.includes('133-gmax') && upcoming.includes('892-gmax-rapid-strike'),
+  assert(gmax.length === 33 && upcoming.length === 15 && upcoming.includes('133-gmax') && upcoming.includes('809-gmax') && upcoming.includes('892-gmax-rapid-strike'),
     `${gmax.length} formes, à venir : ${upcoming.join()}`);
 });
 
@@ -189,6 +189,7 @@ test('Dynamax : 8 espèces ajoutées, Salarsen en 2 formes, Sablette et Sablaire
   const regional = keys({ regional: true });
   assert(regional.includes('27-alola') && regional.includes('28-alola'), 'Sablette/Sablaireau d\'Alola absents');
   assert(!keys({ type: 'normal' }).includes('849-amped'), 'forme Dynamax dans une collection Normal');
+  assert(!plain.includes('131') && keys({ type: 'gigamax' }).includes('131-gmax'), 'Lokhlass : Gigamax oui, Dynamax non');
 });
 
 test('Charbi, Wagomine, Monthracite chromatiques ; Axoloto de Paldea Tenue des fêtes avec l\'icône du jeu', () => {

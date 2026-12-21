@@ -53,12 +53,20 @@
       "released": true
     }
   ],
+  "dynamaxRemove": [
+    131
+  ],
+  "formReleasedRemove": [
+    "809-gmax"
+  ],
   "_notes": {
     "releasedAdd 774, 946, 947": "Météno, Virovent, Virevorreur : sortis d'après margxt.fr (liste du 19/12/2026, commentaire du 04/11/2026), GO Hub pas encore à jour. Choix validé le 19/12/2026.",
     "shinyRemove 774, 946, 947": "Aucune source ne confirme leur version chromatique : on reste prudent.",
     "shinyAdd 837, 838, 839": "Charbi, Wagomine, Monthracite chromatiques : sortie annoncée par le joueur pour la semaine du 21/12/2026.",
     "dynamaxAdd": "Apitrini, Apireine, Maganon, Doudouvet, Farfaduvet, Psystigri, Mistigrix, Salarsen : manquants signalés par le joueur le 21/12/2026.",
     "dynamaxForms": "Formes Dynamax une par une (clés de forme) : Sablette et Sablaireau d'Alola (sortie semaine du 21/12/2026), Salarsen Aigüe et Grave. Une espèce dont des formes sont listées ici a une case par forme dans les collections Dynamax.",
-    "gigantamaxAdd": "Pikachu Gigamax : absent de GO Hub (pas de fiche, images présentes), ajouté à la demande du joueur le 21/12/2026, chromatique confirmé par le joueur le même jour."
+    "gigantamaxAdd": "Pikachu Gigamax : absent de GO Hub (pas de fiche, images présentes), ajouté à la demande du joueur le 21/12/2026, chromatique confirmé par le joueur le même jour.",
+    "dynamaxRemove 131": "Lokhlass : sorti en Gigamax mais pas en Dynamax, d'après le joueur le 21/12/2026.",
+    "formReleasedRemove": "Formes Méga/Gigamax pas encore sorties malgré GO Hub (clés de forme). Melmetal Gigamax : d'après le joueur le 21/12/2026."
   }
 }

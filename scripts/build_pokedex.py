@@ -204,6 +204,7 @@ def main():
     # Méga et Gigamax, sorties ou non. Image : GO Hub. Clé : figée pour les formes déjà
     # connues (data/legacy-form-keys.json), sinon tirée du nom GO Hub ("359-mega-z").
     legacy_keys = load("legacy-form-keys.json")["keys"]
+    form_unreleased = set(ov.get("formReleasedRemove", []))
     forms, missing_sprites = [], []
     gmax_items = sorted([*snap["gigantamax"], *ov.get("gigantamaxAdd", [])], key=lambda f: f["dex"])
     for kind, items in (("mega", snap["mega"]), ("gmax", gmax_items)):
@@ -217,6 +218,8 @@ def main():
                 "spriteId": pid or f["dex"], "goHub": gohub_slug(f["dex"], variant),
                 "shiny": f["shiny"], "released": f.get("released", True) and f["dex"] in released,
             })
+            if key in form_unreleased:   # overrides.json > formReleasedRemove : pas encore sortie
+                forms[-1].update(released=False, shiny=False)
 
     # Formes régionales : clé, types et génération propres.
     for f in snap.get("regional", []):
