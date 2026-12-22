@@ -58,14 +58,15 @@ FUSION_SUFFIX = {
 # - espèce écartée : Mewtwo Armure est un costume (type Costume).
 GOHUB_FORMS_SKIP = {150}
 # - corrections forme par forme. Météno est sorti (data/overrides.json, d'après margxt.fr) mais
-#   GO Hub dit ses 8 formes non sorties. D'après le joueur (2026-12-21), seuls les noyaux rouge,
-#   jaune et vert sont sortis ; les autres noyaux et la Forme Météore restent à venir.
+#   GO Hub dit ses 8 formes non sorties. D'après le joueur (2026-12-21), les noyaux rouge,
+#   jaune et vert sont sortis ; le noyau bleu aussi (2026-12-22, hémisphère Sud seulement, comme
+#   le rouge dans l'hémisphère Nord). Les autres noyaux et la Forme Météore restent à venir.
 #   Les zones des noyaux rouge et bleu viennent de la liste des exclusivités régionales GO Hub.
 GOHUB_FORM_FIX = {
     "774-Red": {"released": True, "exclusive": "Hémisphère Nord (pendant les Pluies de Météno)"},
     "774-Yellow": {"released": True},
     "774-Green": {"released": True},
-    "774-Blue": {"released": False, "exclusive": "Hémisphère Sud (pendant les Pluies de Météno)"},
+    "774-Blue": {"released": True, "exclusive": "Hémisphère Sud (pendant les Pluies de Météno)"},
 }
 # - formes qui n'apparaissent qu'en combat (logo « Forme réservée au combat » sur la carte).
 BATTLE_FORMS = {"681-sword-form", "877-hangry", "774-meteor", "778-busted", "845-gulping", "845-gorging"}

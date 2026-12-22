@@ -1417,7 +1417,7 @@ export const VARIANTS = [
   {"key": "774-orange", "dex": 774, "form": "variant", "label": "Noyau Orange", "spriteId": 10137, "goHub": "774-orange", "types": ["rock", "flying"], "exclusive": null, "released": false, "shiny": false},
   {"key": "774-yellow", "dex": 774, "form": "variant", "label": "Noyau Jaune", "spriteId": 10138, "goHub": "774-yellow", "types": ["rock", "flying"], "exclusive": null, "released": true, "shiny": false},
   {"key": "774-green", "dex": 774, "form": "variant", "label": "Noyau Vert", "spriteId": 10139, "goHub": "774-green", "types": ["rock", "flying"], "exclusive": null, "released": true, "shiny": false},
-  {"key": "774-blue", "dex": 774, "form": "variant", "label": "Noyau Bleu", "spriteId": 10140, "goHub": "774-blue", "types": ["rock", "flying"], "exclusive": "Hémisphère Sud (pendant les Pluies de Météno)", "released": false, "shiny": false},
+  {"key": "774-blue", "dex": 774, "form": "variant", "label": "Noyau Bleu", "spriteId": 10140, "goHub": "774-blue", "types": ["rock", "flying"], "exclusive": "Hémisphère Sud (pendant les Pluies de Météno)", "released": true, "shiny": false},
   {"key": "774-indigo", "dex": 774, "form": "variant", "label": "Noyau Indigo", "spriteId": 10141, "goHub": "774-indigo", "types": ["rock", "flying"], "exclusive": null, "released": false, "shiny": false},
   {"key": "774-violet", "dex": 774, "form": "variant", "label": "Noyau Violet", "spriteId": 10142, "goHub": "774-violet", "types": ["rock", "flying"], "exclusive": null, "released": false, "shiny": false},
   {"key": "774-meteor", "dex": 774, "form": "variant", "label": "Forme Météore", "spriteId": 774, "goHub": "774-meteor", "types": ["rock", "flying"], "exclusive": null, "released": false, "shiny": false, "battle": true},

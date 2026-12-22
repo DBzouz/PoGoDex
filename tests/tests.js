@@ -134,9 +134,9 @@ test('Autres formes GO Hub : Motisma 6 cases, Deoxys 4, Arceus 18 à venir, Mét
   assert(of(555).map((e) => e.key).join() === '555-standard,555-zen', 'Darumacho sans doublon');
   assert(of(150).map((e) => e.key).join() === '150', 'Mewtwo Armure est un costume');
   const minior = of(774);
-  // Noyaux sortis d'après le joueur (2026-12-21) : rouge, jaune, vert.
-  assert(minior.length === 8 && minior.filter((e) => e.released).map((e) => e.key).join() === '774-red,774-yellow,774-green'
-    && minior.every((e) => !e.shiny) && minior[0].exclusive.startsWith('Hémisphère Nord'), minior.map((e) => e.key + (e.released ? '+' : '')).join());
+  // Noyaux sortis d'après le joueur : rouge (Nord), jaune, vert, bleu (Sud).
+  assert(minior.length === 8 && minior.filter((e) => e.released).map((e) => e.key).join() === '774-red,774-yellow,774-green,774-blue'
+    && minior.every((e) => !e.shiny) && minior[0].exclusive.startsWith('Hémisphère Nord') && minior[4].exclusive.startsWith('Hémisphère Sud'), minior.map((e) => e.key + (e.released ? '+' : '')).join());
   assert(spriteUrl(of(479)[1]) === 'https://db.pokemongohub.net/images/pokemon/479-fan.webp', spriteUrl(of(479)[1]));
 });
 
@@ -178,7 +178,7 @@ test('Formes de combat marquées ; Mimiqui a ses 2 formes ; Météno : noyaux ro
   assert(mimiqui.join() === 'Forme Déguisée,Forme Démasquée', `Mimiqui : ${mimiqui}`);
   const minior = Object.fromEntries(ENTRIES.filter((e) => e.dex === 774 && e.form === 'variant').map((e) => [e.key, e.released]));
   const out = Object.keys(minior).filter((k) => minior[k]).sort();
-  assert(out.join() === '774-green,774-red,774-yellow', `Météno sortis : ${out}`);
+  assert(out.join() === '774-blue,774-green,774-red,774-yellow', `Météno sortis : ${out}`);
 });
 
 test('Dynamax : 8 espèces ajoutées, Salarsen en 2 formes, Sablette et Sablaireau d\'Alola avec l\'option régionale', () => {
@@ -259,14 +259,14 @@ test('Exclusivités régionales : M. Mime en Europe, Pikachu non', () => {
   assert(mime.exclusive === 'Europe' && !pika.exclusive, `${mime.exclusive} / ${pika.exclusive}`);
 });
 
-test('Option Exclusivités + Autres formes : 46 espèces + 49 formes + 3 Tauros de Paldea (Météno Noyau Bleu à venir)', () => {
+test('Option Exclusivités + Autres formes : 46 espèces + 50 formes + 3 Tauros de Paldea, toutes sorties', () => {
   const all = entriesFor(makeCollection({ type: 'normal', exclusives: true, variants: true }));
   const list = all.filter((e) => e.released);
   const count = (f) => list.filter((e) => e.form === f).length;
   const upcoming = all.filter((e) => !e.released).map((e) => e.key).join();
-  assert(upcoming === '774-blue', `exclusivités à venir : ${upcoming}`);
+  assert(upcoming === '', `exclusivités à venir : ${upcoming}`);
   assert(list.every((e) => e.exclusive), 'entrée non exclusive');
-  assert(count('base') === 46 && count('variant') === 49 && count('regional') === 3,
+  assert(count('base') === 46 && count('variant') === 50 && count('regional') === 3,
     `base ${count('base')}, variantes ${count('variant')}, régionales ${count('regional')}`);
 });
 
