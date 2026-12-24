@@ -285,18 +285,18 @@ test('Variantes : une case par espèce par défaut, une par forme avec l’optio
   assert(perForm.length === classic.length + 289 - 74, `${classic.length} -> ${perForm.length}`);
 });
 
-test('Obscurs : liste margxt + ajouts du joueur (460 espèces), sans Pikachu ni Évoli, avec Darkrai', () => {
+test('Obscurs : liste margxt + ajouts du joueur (473 espèces), sans Pikachu ni Évoli, avec Darkrai', () => {
   const keys = new Set(entriesFor(makeCollection({ type: 'shadow' })).map((e) => e.key));
-  assert(keys.size === 460, `${keys.size} obscurs`);
-  const missing = ['1', '163', '349', '350', '487', '644', '674', '675', '491', '577', '581', '979', '903'].filter((k) => !keys.has(k));
-  const extra = ['25', '133', '21', '865'].filter((k) => keys.has(k));
+  assert(keys.size === 473, `${keys.size} obscurs`);
+  const missing = ['1', '163', '349', '350', '487', '644', '674', '675', '865', '904', '491', '577', '581', '979', '903'].filter((k) => !keys.has(k));
+  const extra = ['25', '133', '21', '151'].filter((k) => keys.has(k));
   assert(!missing.length && !extra.length, `manquants ${missing} / en trop ${extra}`);
 });
 
 test('Obscurs : formes régionales (Rattata d\'Alola…) et formes (Giratina Alternative) avec les options', () => {
   const regional = entriesFor(makeCollection({ type: 'shadow', regional: true })).filter((e) => e.form === 'regional').map((e) => e.key);
-  assert(regional.length === 19 && regional.includes('19-alola') && regional.includes('27-alola') && regional.includes('215-hisui')
-    && !regional.includes('52-alola') && !regional.includes('83-galar'), `régionales : ${regional}`);
+  assert(regional.length === 24 && regional.includes('19-alola') && regional.includes('27-alola') && regional.includes('215-hisui')
+    && !regional.includes('52-alola') && regional.includes('83-galar') && !regional.includes('144-galar'), `régionales : ${regional}`);
   const c = makeCollection({ type: 'shadow', variants: true });
   const forms = entriesFor(c).filter((e) => e.dex === 487 || e.dex === 642 || e.dex === 555).map((e) => e.key);
   assert(c.variants === true && forms.join() === '487-altered,555-standard,642-incarnate', `formes : ${forms}`);
