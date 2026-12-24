@@ -132,7 +132,7 @@ function buildEntries() {
       form: 'variant',
       spriteId: v.spriteId,
       shiny: v.shiny ?? s.shiny,
-      shadow: false, // pas de source fiable par forme
+      shadow: Boolean(v.shadow), // data/shadow.json : Giratina Forme Alternative, Darumacho Mode Normal…
       dynamax: Boolean(v.dynamax), // seulement les formes listées une par une (Salarsen Aigüe et Grave)
       mythical: s.mythical,
       legendary: s.legendary,
@@ -160,7 +160,7 @@ function buildEntries() {
       region: f.region,
       spriteId: f.spriteId,
       shiny: f.shiny,
-      shadow: false, // aucune source fiable pour les formes obscures, on reste prudent
+      shadow: Boolean(f.shadow), // formes régionales obscures sorties (Rattata d'Alola…), d'après data/shadow.json
       dynamax: f.form === 'gmax' || Boolean(f.dynamax), // Gigamax, ou forme régionale Dynamax
       mythical: s.mythical,
       legendary: s.legendary,

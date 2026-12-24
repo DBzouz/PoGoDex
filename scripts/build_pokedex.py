@@ -3,7 +3,7 @@
 
   - PokeAPI                         noms FR, types, génération, légendaire/fabuleux, sprites des formes
   - data/pogohub-snapshot.json      disponibilités Pokémon GO (sortie, shiny, Dynamax, Méga, Gigamax)
-  - data/shadow-legacy-pogoapi.json ancienne liste d'Obscurs (jusqu'au n°591)
+  - data/shadow.json               Obscurs sortis (espèces, formes régionales, formes), d'après margxt.fr
   - data/regional-exclusives.json   exclusivités régionales (zones), d'après GO Hub
   - data/gohub-forms.json           autres formes des espèces, d'après GO Hub
   - data/gohub-images.json          images GO Hub vérifiées (espèces, formes régionales, exclusivités)
@@ -154,7 +154,7 @@ def load(name):
 def main():
     CACHE.mkdir(parents=True, exist_ok=True)
     snap = load("pogohub-snapshot.json")
-    legacy = set(load("shadow-legacy-pogoapi.json")["dex"])
+    shadow_data = load("shadow.json")
     ov = load("overrides.json")
     excl = load("regional-exclusives.json")
     excl_species = {e["dex"]: e for e in excl["species"]}
@@ -169,12 +169,8 @@ def main():
     dynamax = (set(snap["dynamax"]) | set(ov.get("dynamaxAdd", []))) - set(ov.get("dynamaxRemove", []))
     dynamax_forms = set(ov.get("dynamaxForms", []))
     dynamax_only = set(ov.get("dynamaxOnly", []))
-    shadow = (
-        legacy
-        | set(snap["bestShadows"])
-        | {s["dex"] for s in species if s["gen"] in ov["shadowAllInGens"]}
-        | set(ov["shadowAdd"])
-    ) - set(ov["shadowRemove"])
+    shadow = (set(shadow_data["species"]) | set(ov["shadowAdd"])) - set(ov["shadowRemove"])
+    shadow_forms = set(shadow_data["regional"]) | set(shadow_data["variants"])
 
     # Images GO Hub vérifiées (data/gohub-images.json) : espèces, formes régionales, exclusivités.
     gimg = load("gohub-images.json")
@@ -194,8 +190,8 @@ def main():
             "mythical": s["mythical"], "legendary": s["legendary"],
             "released": rel,
             "shiny": rel and s["dex"] not in no_shiny,
-            # Un fabuleux n'est jamais obscur : garde-fou contre une erreur de source.
-            "shadow": rel and s["dex"] in shadow and not s["mythical"],
+            # Pas de garde-fou « fabuleux » : Darkrai existe en obscur (margxt, GO Hub).
+            "shadow": rel and s["dex"] in shadow,
             "dynamax": rel and s["dex"] in dynamax,
             # Sorti seulement en Dynamax (overrides.json > dynamaxOnly) : « pas encore sorti » ailleurs.
             **({"dynamaxOnly": True} if s["dex"] in dynamax_only else {}),
@@ -414,6 +410,14 @@ def main():
             c.update({"goIcon": v[5:]} if v.startswith("icon:") else {"goHub": v[6:]})
         if c["key"] in gimg.get("costumesNoShiny", []):
             c["shiny"] = False
+
+    # Obscurs forme par forme (data/shadow.json) : Rattata d'Alola, Giratina Forme Alternative…
+    for item in (*forms, *variants):
+        if item["form"] in ("regional", "variant"):
+            item["shadow"] = item["key"] in shadow_forms and item.get("released", True) is not False
+    unknown = shadow_forms - {i["key"] for i in (*forms, *variants)}
+    if unknown:
+        raise SystemExit(f"data/shadow.json : formes inconnues {sorted(unknown)}")
 
     lines = [
         "// Fichier généré par scripts/build_pokedex.py, ne pas éditer à la main.",

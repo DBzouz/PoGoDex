@@ -1,17 +1,7 @@
 {
   "_aide": "Corrections manuelles appliquées après les données GO Hub. Numéros de Pokédex national.",
-  "shadowAllInGens": [
-    1
-  ],
   "shadowAdd": [],
-  "shadowRemove": [
-    83,
-    115,
-    122,
-    128,
-    132,
-    151
-  ],
+  "shadowRemove": [],
   "releasedAdd": [
     774,
     946,
@@ -74,6 +64,7 @@
     "gigantamaxAdd": "Pikachu Gigamax : absent de GO Hub (pas de fiche, images présentes), ajouté à la demande du joueur le 21/12/2026, chromatique confirmé par le joueur le même jour.",
     "dynamaxRemove 131": "Lokhlass : sorti en Gigamax mais pas en Dynamax, d'après le joueur le 21/12/2026.",
     "formReleasedRemove": "Formes Méga/Gigamax pas encore sorties malgré GO Hub (clés de forme). Melmetal Gigamax : d'après le joueur le 21/12/2026.",
-    "dynamaxOnly": "Sortis seulement en Dynamax (pas encore en normal) : Wushours et les deux styles de Shifours, d'après le joueur le 21/12/2026. Dans les autres collections, ils restent « pas encore sortis »."
+    "dynamaxOnly": "Sortis seulement en Dynamax (pas encore en normal) : Wushours et les deux styles de Shifours, d'après le joueur le 21/12/2026. Dans les autres collections, ils restent « pas encore sortis ».",
+    "shadowAdd / shadowRemove": "Corrections manuelles de data/shadow.json (vides le 24/12/2026 : la liste margxt suffit)."
   }
 }

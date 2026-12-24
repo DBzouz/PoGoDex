@@ -285,9 +285,23 @@ test('Variantes : une case par espèce par défaut, une par forme avec l’optio
   assert(perForm.length === classic.length + 289 - 74, `${classic.length} -> ${perForm.length}`);
 });
 
-test('Variantes : pas d’option pour Obscur (aucune source par forme)', () => {
+test('Obscurs : liste margxt (455 espèces), sans Pikachu ni Évoli, avec Darkrai et Courrousinge', () => {
+  const keys = new Set(entriesFor(makeCollection({ type: 'shadow' })).map((e) => e.key));
+  assert(keys.size === 455, `${keys.size} obscurs`);
+  const missing = ['1', '163', '487', '491', '577', '581', '979', '903'].filter((k) => !keys.has(k));
+  const extra = ['25', '133', '21', '644', '865'].filter((k) => keys.has(k));
+  assert(!missing.length && !extra.length, `manquants ${missing} / en trop ${extra}`);
+});
+
+test('Obscurs : formes régionales (Rattata d\'Alola…) et formes (Giratina Alternative) avec les options', () => {
+  const regional = entriesFor(makeCollection({ type: 'shadow', regional: true })).filter((e) => e.form === 'regional').map((e) => e.key);
+  assert(regional.length === 19 && regional.includes('19-alola') && regional.includes('27-alola') && regional.includes('215-hisui')
+    && !regional.includes('52-alola') && !regional.includes('83-galar'), `régionales : ${regional}`);
   const c = makeCollection({ type: 'shadow', variants: true });
-  assert(c.variants === false && !entriesFor(c).some((e) => e.form === 'variant'), 'option acceptée');
+  const forms = entriesFor(c).filter((e) => e.dex === 487 || e.dex === 642 || e.dex === 555).map((e) => e.key);
+  assert(c.variants === true && forms.join() === '487-altered,555-standard,642-incarnate', `formes : ${forms}`);
+  const purified = entriesFor(makeCollection({ type: 'shadow', purified: true, regional: true, variants: true }));
+  assert(purified.some((e) => e.key === '19-alola') && purified.some((e) => e.key === '487-altered'), 'purifiés sans les formes');
 });
 
 test('Exclusivités : seules les formes régionales comptent (Couafarel Cœur exclu, Reine inclus)', () => {

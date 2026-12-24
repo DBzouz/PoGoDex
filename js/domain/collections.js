@@ -49,8 +49,11 @@ export const EXCLUSIVE_OPTION_TYPES = REGIONAL_OPTION_TYPES;
 /** La collection se limite-t-elle aux exclusivités régionales ? */
 const onlyExclusives = (c) => Boolean(c.exclusives) && EXCLUSIVE_OPTION_TYPES.has(c.type);
 
-/** Types pour lesquels l'option "variantes de forme" a un sens (aucune source par forme pour Obscur/Dynamax). */
-export const VARIANT_OPTION_TYPES = new Set(['normal', 'lucky']);
+/**
+ * Types pour lesquels l'option "variantes de forme" a un sens. Obscur : seules les formes sorties
+ * en obscur (data/shadow.json) ont une case. Dynamax : pas de source par forme, sauf Salarsen.
+ */
+export const VARIANT_OPTION_TYPES = new Set(['normal', 'lucky', 'shadow']);
 
 /** Options "uniquement" : la collection ne montre que les formes régionales et/ou les autres formes. */
 const onlyRegional = (c) => Boolean(c.regionalOnly) && REGIONAL_OPTION_TYPES.has(c.type);
