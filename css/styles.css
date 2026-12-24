@@ -414,3 +414,14 @@ input[type="checkbox"]:disabled + * , label:has(input:disabled) { opacity: .5; c
 .prose .updated { margin-top: 1.6rem; color: var(--text-2); font-size: .85rem; }
 #account-dialog .danger-zone { margin-top: 1.2rem; padding-top: 1rem; border-top: 1px solid var(--border); }
 #account-dialog .danger-zone .btn { justify-self: start; }
+
+/* Renommer une collection : crayon à côté du titre, champ à la place du titre */
+.title-row { display: flex; align-items: center; gap: .35rem; min-width: 0; }
+.title-row h1 { min-width: 0; overflow-wrap: anywhere; }
+.title-row[hidden] { display: none; }
+.rename-btn { flex: none; min-width: 36px; min-height: 36px; padding: 0; border-color: transparent; background: transparent; margin-bottom: .25rem; color: var(--text-2); }
+.rename-btn:hover { color: var(--text); }
+.rename-form { display: flex; flex-wrap: wrap; gap: .5rem; margin-bottom: .4rem; }
+.rename-form[hidden] { display: none; }
+.rename-form input { flex: 1 1 12rem; min-width: 0; min-height: 44px; padding: .5rem .8rem; border-radius: 10px;
+  border: 1px solid var(--border); background: var(--bg); color: var(--text); font: inherit; font-size: 1.05rem; font-weight: 700; }

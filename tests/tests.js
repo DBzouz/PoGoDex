@@ -419,6 +419,40 @@ test('Ordre : identifiant inconnu refusé sans rien casser', () => withEmptyDb(a
   assert(threw && await names(store) === 'A', 'erreur non levée ou base modifiée');
 }));
 
+test('Renommer : crayon, Échap annule, nom vide refusé, nouveau nom enregistré', () => withEmptyDb(async (store) => {
+  const { renderCollection } = await import('../js/ui/collection.js');
+  const pageTitle = document.title;
+  const c = makeCollection({ name: 'Ancien nom', type: 'normal' });
+  await store.saveCollection(c);
+  const box = document.createElement('div');
+  box.hidden = true;
+  document.body.append(box); // un formulaire hors de la page n'est jamais envoyé
+  try {
+    await renderCollection(box, { store, id: c.id, onDelete() {} });
+    const form = box.querySelector('[data-ref="rename-form"]');
+    const input = form.elements.name;
+    box.querySelector('[data-action="rename"]').click();
+    assert(!form.hidden && input.value === 'Ancien nom', 'le champ ne s\'ouvre pas avec le nom actuel');
+    input.value = 'Brouillon';
+    input.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' }));
+    assert(form.hidden && box.querySelector('h1').textContent === 'Ancien nom', 'Échap n\'annule pas');
+    box.querySelector('[data-action="rename"]').click();
+    input.value = '   ';
+    form.requestSubmit();
+    await new Promise((r) => setTimeout(r, 0));
+    assert((await store.getCollection(c.id)).name === 'Ancien nom' && !form.hidden, 'nom vide accepté');
+    input.value = '  Mes shiny  ';
+    form.requestSubmit();
+    await new Promise((r) => setTimeout(r, 50));
+    assert((await store.getCollection(c.id)).name === 'Mes shiny' && box.querySelector('h1').textContent === 'Mes shiny' && form.hidden,
+      `enregistré : ${(await store.getCollection(c.id)).name}`);
+  } finally {
+    box.remove();
+    document.title = pageTitle;
+    localStorage.removeItem(`pogodex:view:${c.id}`);
+  }
+}));
+
 test('Stockage local : ancienne collection de type Exclusivités convertie en option', async () => {
   await withEmptyDb(async () => {
     localStorage.setItem(TEST_KEY, JSON.stringify({ version: 1, caught: { x: ['741-pau'] },

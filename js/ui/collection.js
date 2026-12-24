@@ -62,7 +62,18 @@ export async function renderCollection(root, ctx) {
     <section class="col-hero" aria-labelledby="col-title">
       ${ballIcon()}
       <div>
-        <h1 id="col-title">${esc(col.name)}</h1>
+        <div class="title-row" data-ref="title-row">
+          <h1 id="col-title">${esc(col.name)}</h1>
+          <button type="button" class="icon-btn rename-btn" data-action="rename" aria-label="Renommer la collection" title="Renommer">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16v4zM14 6l4 4"/></svg>
+          </button>
+        </div>
+        <form class="rename-form" data-ref="rename-form" hidden>
+          <label class="sr-only" for="rename-input">Nouveau nom</label>
+          <input id="rename-input" name="name" type="text" maxlength="80" autocomplete="off" enterkeyhint="done" required>
+          <button type="submit" class="btn btn-primary">Enregistrer</button>
+          <button type="button" class="btn btn-ghost" data-action="rename-cancel">Annuler</button>
+        </form>
         ${badgesHtml(col)}
       </div>
       <div class="hero-actions">
@@ -340,6 +351,44 @@ export async function renderCollection(root, ctx) {
     regionalOnly: on ? { regional: true } : {},
     variantsOnly: on ? { variants: true } : {},
   }[field] ?? {});
+  // Renommer : le crayon remplace le titre par un champ ; Entrée enregistre, Échap annule.
+  const titleRow = $('[data-ref="title-row"]');
+  const renameForm = $('[data-ref="rename-form"]');
+  const renameInput = renameForm.elements.name;
+  const closeRename = () => {
+    renameForm.hidden = true;
+    titleRow.hidden = false;
+    $('[data-action="rename"]').focus();
+  };
+  $('[data-action="rename"]').addEventListener('click', () => {
+    renameInput.value = col.name;
+    titleRow.hidden = true;
+    renameForm.hidden = false;
+    renameInput.focus();
+    renameInput.select();
+  });
+  $('[data-action="rename-cancel"]').addEventListener('click', closeRename);
+  renameInput.addEventListener('keydown', (ev) => { if (ev.key === 'Escape') { ev.preventDefault(); closeRename(); } });
+  renameForm.addEventListener('submit', async (ev) => {
+    ev.preventDefault();
+    const name = renameInput.value.trim().slice(0, 80);
+    if (!name) { toast('Le nom ne peut pas être vide.', { error: true }); renameInput.focus(); return; }
+    if (name === col.name) { closeRename(); return; }
+    renameForm.querySelectorAll('button, input').forEach((el) => { el.disabled = true; });
+    try {
+      await store.saveCollection({ ...col, name });
+      col.name = name;
+      $('#col-title').textContent = name;
+      document.title = `${name} · PoGo Dex`;
+      closeRename();
+      toast(`Collection renommée en « ${name} »`);
+    } catch (err) {
+      toast(userMessage(err), { error: true });
+    } finally {
+      renameForm.querySelectorAll('button, input').forEach((el) => { el.disabled = false; });
+    }
+  });
+
   for (const [field, [onMsg, offMsg]] of Object.entries(OPTIONS)) {
     $(`[data-action="toggle-${field}"]`)?.addEventListener('change', async (ev) => {
       const box = ev.target;
