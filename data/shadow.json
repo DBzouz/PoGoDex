@@ -6,7 +6,8 @@
   "variants": "Pour les espèces à plusieurs formes, seule la forme citée par margxt est obscure : Dialga et Palkia normaux, Giratina Forme Alternative, Darumacho Mode Normal, Boréas, Fulguris et Démétéros Forme Avatar. GO Hub indique plutôt Fulguris Forme Totémique, mais le joueur confirme la Forme Avatar (24/12/2026).",
   "gohub": "Les pages Obscur de GO Hub disent quelles versions obscures existent dans les données du jeu, pas lesquelles sont sorties (Palarticho obscur marqué « Sorti » alors que Canarticho de Galar obscur ne l'est pas). Elles servent à vérifier, pas de source.",
   "349, 350": "Barpau et Milobellus : absents de margxt, présents dans les données GO Hub, sortis d'après le joueur (24/12/2026).",
-  "644": "Zekrom : absent de margxt, présent dans les données GO Hub, sorti d'après le joueur (24/12/2026)."
+  "644": "Zekrom : absent de margxt, présent dans les données GO Hub, sorti d'après le joueur (24/12/2026).",
+  "674, 675": "Pandespiègle et Pandarbare : absents de margxt, présents dans les données GO Hub, sortis d'après le joueur (24/12/2026)."
  },
  "species": [
   1,
@@ -435,6 +436,8 @@
   661,
   662,
   663,
+  674,
+  675,
   686,
   687,
   694,
