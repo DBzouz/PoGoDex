@@ -285,10 +285,10 @@ test('Variantes : une case par espèce par défaut, une par forme avec l’optio
   assert(perForm.length === classic.length + 289 - 74, `${classic.length} -> ${perForm.length}`);
 });
 
-test('Obscurs : liste margxt (455 espèces), sans Pikachu ni Évoli, avec Darkrai et Courrousinge', () => {
+test('Obscurs : liste margxt + Barpau et Milobellus (457 espèces), sans Pikachu ni Évoli, avec Darkrai', () => {
   const keys = new Set(entriesFor(makeCollection({ type: 'shadow' })).map((e) => e.key));
-  assert(keys.size === 455, `${keys.size} obscurs`);
-  const missing = ['1', '163', '487', '491', '577', '581', '979', '903'].filter((k) => !keys.has(k));
+  assert(keys.size === 457, `${keys.size} obscurs`);
+  const missing = ['1', '163', '349', '350', '487', '491', '577', '581', '979', '903'].filter((k) => !keys.has(k));
   const extra = ['25', '133', '21', '644', '865'].filter((k) => keys.has(k));
   assert(!missing.length && !extra.length, `manquants ${missing} / en trop ${extra}`);
 });
