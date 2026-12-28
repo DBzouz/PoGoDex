@@ -539,6 +539,16 @@ test('Costume : 333 costumes (329 godex + 4 margxt, sans doublon), une case chac
     && spriteUrl(wooper, { shiny: true }) === 'https://db.pokemongohub.net/images/ingame/normal/pm194.fPALDEA_WINTER_2026_01.s.icon.png', JSON.stringify(wooper));
 });
 
+test('Costume : tenues rangées par ordre alphabétique dans chaque espèce, accents ignorés', () => {
+  const list = entriesFor(makeCollection({ type: 'costume' }));
+  const flat = (t) => t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+  const wrong = list.filter((e, i) => i > 0 && list[i - 1].dex === e.dex && flat(list[i - 1].variant) > flat(e.variant));
+  assert(wrong.length === 0, 'mal rangés : ' + wrong.map((e) => `${e.dex} ${e.variant}`).join(', '));
+  assert(list.every((e, i) => i === 0 || list[i - 1].dex <= e.dex), 'espèces dans l\'ordre du Pokédex');
+  const pika = list.filter((e) => e.dex === 25).map((e) => e.variant);
+  assert(pika[0] === 'Agrumes bleus' && pika.indexOf('Écharpe') < pika.indexOf('Ethan') && pika.at(-1) === 'WCS26', pika.slice(0, 3).join());
+});
+
 test('Stockage local : ancienne collection Purifié convertie en Obscur + Purifiés', async () => {
   await withEmptyDb(async () => {
     localStorage.setItem(TEST_KEY, JSON.stringify({ version: 1, caught: { p: ['1'] },

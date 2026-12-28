@@ -18,6 +18,7 @@ lancement est long (environ 2000 requêtes). Bibliothèque standard uniquement.
 """
 import json
 import sys
+import unicodedata
 import urllib.request
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
@@ -402,7 +403,12 @@ def main():
             "key": f"c-{key}", "dex": dex, "label": label.replace(" (Paldea)", ""), "imageUrl": image,
             "region": region, "gen": 9 if region else by_dex[dex]["gen"],
         })
-    costumes.sort(key=lambda c: c["dex"])
+    # Par numéro, puis par nom de tenue dans l'ordre alphabétique français :
+    # accents et majuscules ignorés ("Été" se range avec les E, pas après le Z).
+    def alpha(label):
+        flat = unicodedata.normalize("NFD", label)
+        return "".join(ch for ch in flat if not unicodedata.combining(ch)).casefold()
+    costumes.sort(key=lambda c: (c["dex"], alpha(c["label"]), c["label"], c["key"]))
     # Image GO Hub du costume quand elle a été retrouvée (data/gohub-images.json, "costumes").
     for c in costumes:
         v = gimg.get("costumes", {}).get(c["key"])
